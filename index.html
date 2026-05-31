@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+  <title>語音備忘錄</title>
+  <meta name="description" content="語音輸入的每日備忘錄，自動分類、截止日、重複提醒">
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#6C5CE7">
+
+  <!-- iOS 加到主畫面相關 -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="語音備忘錄">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <h1>🎙️ 語音備忘錄</h1>
+      <button id="settingsBtn" class="icon-btn" aria-label="設定">⚙️</button>
+    </header>
+
+    <div id="dailyBanner" class="banner hidden"></div>
+
+    <!-- 語音輸入區 -->
+    <section class="capture">
+      <button id="micBtn" class="mic" aria-label="點一下開始語音輸入">
+        <span class="mic-icon">🎤</span>
+        <span id="micLabel" class="mic-label">點一下開始說話</span>
+      </button>
+      <div id="liveText" class="live-text" aria-live="polite"></div>
+
+      <div class="manual-input">
+        <input id="textInput" type="text" placeholder="或直接打字／用鍵盤的麥克風口述…" autocomplete="off">
+        <button id="addBtn" class="add-btn">加入</button>
+      </div>
+
+      <div class="opts">
+        <select id="catNew" class="opt" title="分類">
+          <option value="auto">🏷️ 自動分類</option>
+        </select>
+        <input id="dueNew" class="opt" type="datetime-local" title="截止時間">
+        <select id="repNew" class="opt" title="重複">
+          <option value="none">不重複</option>
+          <option value="daily">每天</option>
+          <option value="weekly">每週</option>
+          <option value="monthly">每月</option>
+        </select>
+        <label class="imp-check"><input id="impNew" type="checkbox"> ⭐ 重要</label>
+      </div>
+      <p id="parseHint" class="parse-hint"></p>
+    </section>
+
+    <!-- 篩選 -->
+    <nav class="filters" id="stateFilters">
+      <button class="filter active" data-filter="todo">待辦</button>
+      <button class="filter" data-filter="important">⭐ 重要</button>
+      <button class="filter" data-filter="all">全部</button>
+      <button class="filter" data-filter="done">已完成</button>
+    </nav>
+    <nav class="filters cats" id="catFilters"></nav>
+
+    <ul id="list" class="list"></ul>
+    <p id="emptyHint" class="empty-hint hidden">這裡還沒有事項，點上面的麥克風說一句試試 👆</p>
+  </div>
+
+  <!-- 編輯事項 -->
+  <div id="editPanel" class="sheet hidden">
+    <div class="sheet-inner">
+      <div class="sheet-head">
+        <h2>編輯事項</h2>
+        <button id="closeEdit" class="icon-btn">✕</button>
+      </div>
+      <input id="editText" type="text" class="full-input">
+      <div class="opts">
+        <select id="editCat" class="opt"></select>
+        <input id="editDue" class="opt" type="datetime-local">
+        <select id="editRep" class="opt">
+          <option value="none">不重複</option>
+          <option value="daily">每天</option>
+          <option value="weekly">每週</option>
+          <option value="monthly">每月</option>
+        </select>
+        <label class="imp-check"><input id="editImp" type="checkbox"> ⭐ 重要</label>
+      </div>
+      <button id="saveEdit" class="primary-btn">儲存</button>
+      <button id="deleteEdit" class="ghost-btn danger">刪除這筆</button>
+    </div>
+  </div>
+
+  <!-- 設定面板 -->
+  <div id="settingsPanel" class="sheet hidden">
+    <div class="sheet-inner">
+      <div class="sheet-head">
+        <h2>設定</h2>
+        <button id="closeSettings" class="icon-btn">✕</button>
+      </div>
+
+      <label class="setting-row">
+        <span>每日提醒時間</span>
+        <input id="dailyTime" type="time" value="09:00">
+      </label>
+
+      <button id="enableNotify" class="primary-btn">開啟通知提醒</button>
+      <p id="notifyStatus" class="hint"></p>
+
+      <div class="setting-divider"></div>
+
+      <label class="setting-row col">
+        <span>背景推播伺服器網址（選填）</span>
+        <input id="serverUrl" type="url" class="full-input" placeholder="https://你的伺服器.onrender.com">
+      </label>
+      <button id="connectServer" class="primary-btn">連線並開啟背景推播</button>
+      <p id="serverStatus" class="hint"></p>
+
+      <div class="setting-divider"></div>
+
+      <button id="testNotify" class="ghost-btn">測試一則通知</button>
+      <button id="clearDone" class="ghost-btn danger">清掉已完成的項目</button>
+
+      <p class="hint small">
+        💡 沒填伺服器網址時：打開 App 才會提醒（前景）。<br>
+        填了並連線成功：iOS 16.4+ 加到主畫面後，沒打開 App 也能在背景收到提醒。
+      </p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

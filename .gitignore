@@ -1,0 +1,5 @@
+server/node_modules/
+server/.env
+server/data.json
+node_modules/
+.DS_Store
