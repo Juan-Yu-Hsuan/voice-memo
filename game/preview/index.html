@@ -45,15 +45,15 @@ nav button{width:54px;height:56px;background:var(--silk);border-radius:12px;font
 #battle{background:var(--deep);color:var(--silk);display:flex;flex-direction:column;touch-action:none;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #blade{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
 #coach{position:absolute;inset:0;z-index:6;background:#0c2830f2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px 26px}#coach b{font-size:21px;line-height:1.35}#coach p{margin:6px 0 14px;max-width:19em}#coach svg{width:min(62vw,230px)}#coach .main{min-width:180px;margin-top:4px}
-#coach .tr,#coach .ar{fill:none;stroke:#fff6dd;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}#coach .tr{stroke-dasharray:190;animation:cut 1.5s ease-out infinite}#coach .ar{stroke:#9fe0ea;stroke-width:7}#coach .fg{fill:#e2583a;offset-path:path("M0 0 C40 -14 90 -40 144 -70");animation:cutf 1.5s ease-out infinite}#coach .st{fill:#ffd98a;animation:glint .9s ease-in-out infinite alternate;transform-origin:110px 35px}
-@keyframes cut{0%{stroke-dashoffset:190}35%,70%{stroke-dashoffset:0;opacity:1}100%{opacity:0}}@keyframes cutf{0%{offset-distance:0}35%,100%{offset-distance:100%}}@keyframes glint{from{transform:scale(.7)}to{transform:scale(1.1)}}
+#coach .tr,#coach .ar{fill:none;stroke:#fff6dd;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}#coach .tr{stroke-dasharray:190;animation:cut 1.5s ease-out infinite}#coach .ar{stroke:#9fe0ea;stroke-width:7}#coach .fg{fill:#e2583a}#coach .st{fill:#ffd98a;animation:glint .9s ease-in-out infinite alternate;transform-origin:110px 35px}
+@keyframes cut{0%{stroke-dashoffset:190}35%,70%{stroke-dashoffset:0;opacity:1}100%{opacity:0}}@keyframes glint{from{transform:scale(.7)}to{transform:scale(1.1)}}
 .foot{display:flex;justify-content:center;gap:34px}#aGuard{position:relative;overflow:hidden}#aGuard i{position:absolute;left:0;bottom:0;height:5px;width:100%;background:#9fe0ea;transform-origin:left;transform:scaleX(0)}
 .foe{padding:max(10px,env(safe-area-inset-top)) 14px 8px;width:100%;max-width:560px;margin:0 auto}.foe b{font-size:20px}
 #fWay{min-height:30px;padding:0 10px;border-radius:8px;background:#22606f;font-size:15px;white-space:nowrap}#fEl{flex:1;text-align:right;font-size:15px;line-height:1.25}
 #arena{flex:1 1 40%;min-height:150px;width:100%;display:block}
 .pad{padding:8px 14px max(8px,env(safe-area-inset-bottom));width:100%;max-width:560px;margin:0 auto}
 #hint{margin:0 0 4px;text-align:center;font-weight:700;font-size:18px;min-height:1.5em}
-#arts{display:flex;gap:6px;margin:8px 0;overflow-x:auto}#arts button{flex:1 0 62px;border-radius:9px;background:var(--deep2);font-size:16px;border:2px solid transparent;line-height:1.2;padding:3px 2px}#arts .on{border-color:var(--gold);background:#22606f}#arts b,#arts small{display:block;font-size:13px}#arts b{font-size:17px}
+#arts{display:flex;gap:6px;margin:8px 0;overflow-x:auto}#arts button{flex:1 0 62px;border-radius:9px;background:var(--deep2);font-size:16px;border:2px solid transparent;line-height:1.2;padding:3px 2px}#arts .on{border-color:var(--gold);background:#22606f}#arts b,#arts small{display:block;font-size:13px}#arts b{font-size:17px}#arts button:only-child{min-height:36px}#arts button:only-child b,#arts button:only-child small{display:inline;margin:0 5px}
 .gauge{position:relative;height:20px;border-radius:6px;background:#08242c;margin:4px 0 8px;overflow:hidden}.gauge i{position:absolute;top:0;bottom:0}
 .moves{display:grid;grid-template-columns:1fr 1fr;gap:7px}.mfb{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:7px}.mfb button{min-height:60px;border-radius:10px;background:#1b5f70;border-bottom:4px solid #63b9d6;line-height:1.2;padding:5px 2px 3px}.mfb .a{background:#7c2c20;border-color:#f0703c}.mfb .no{background:none;border:2px dashed #3c6b78}.mfb b{font-size:16px;white-space:nowrap}
 #mSt{flex:1;font-style:normal;font-size:14px;color:#ffe09a;text-align:center;line-height:1.25}
@@ -145,7 +145,7 @@ label.sw{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1
 <section id="battle" hidden aria-label="戰鬥">
   <div id="bh" hidden><b>移動中，先看路</b><p>這一場會等你，停好再接著打。</p><button id="bhGo" class="main" hidden>停好了</button></div>
   <canvas id="blade" aria-hidden="true"></canvas>
-  <div id="coach" hidden><svg viewBox="0 0 220 120" aria-hidden="true"><path class="tr" d="M40 92 C80 78 130 52 184 22"/><circle class="fg" cx="40" cy="92" r="13"/></svg><b>手指在畫面上快速一劃，就是一劍</b><p>劃得越快越痛。連著劃，第五劍會心一擊。</p><svg viewBox="0 0 220 70" aria-hidden="true"><path class="ar" d="M70 35H20m14-14L20 35l14 14M150 35h50m-14-14 14 14-14 14"/><path class="st" d="M110 8l7 20 20 7-20 7-7 20-7-20-20-7 20-7z"/></svg><b>牠一閃光，就往左或往右劃</b><p>閃開後馬上反擊，一定會心。來不及就按護體。整個畫面都能劃，單手就行。</p><button id="cGo" class="main">開打</button></div>
+  <div id="coach" hidden><svg viewBox="0 0 220 112" aria-hidden="true"><path class="tr" d="M40 92 C80 78 130 52 184 22"/><circle class="fg" r="13"><animateMotion dur="1.5s" repeatCount="indefinite" path="M40 92 C80 78 130 52 184 22" keyPoints="0;1;1" keyTimes="0;.35;1" calcMode="linear"/></circle></svg><b>手指在畫面上快速一劃，就是一劍</b><p>劃得越快越痛。連著劃，第五劍會心一擊。</p><svg viewBox="0 0 220 70" aria-hidden="true"><path class="ar" d="M70 35H20m14-14L20 35l14 14M150 35h50m-14-14 14 14-14 14"/><path class="st" d="M110 8l7 20 20 7-20 7-7 20-7-20-20-7 20-7z"/></svg><b>牠一閃光，就往左或往右劃</b><p>閃開後馬上反擊，一定會心。來不及就按護體。整個畫面都能劃，單手就行。</p><button id="cGo" class="main">開打</button></div>
   <div class="foe"><div class="row"><b id="fName"></b><button id="fWay" hidden></button><span id="fEl"></span></div><div class="bar hp"><i id="fBar"></i><em id="fTxt"></em></div></div>
   <canvas id="arena"></canvas>
   <div class="pad">
@@ -1981,7 +1981,7 @@ const PFX = (() => {
 for (const k in PFX) PFX[k].d = Math.round(PFX[k].d * .86); // 三隻一起上，節奏快一點
 
 // 主程式：把定位、迷霧、規則和畫面接起來
-const VER = '22c111e2f9'; // 打包時自動填
+const VER = 'affdd6a2f4'; // 打包時自動填
 const FONT = '"LXGW WenKai TC","Kaiti TC","PingFang TC",sans-serif';
 const TILE_SRC = { // 台灣用國土測繪中心，其他地方用開放街圖
   tw: { u: 'https://wmts.nlsc.gov.tw/wmts/EMAP/default/GoogleMapsCompatible/{z}/{y}/{x}', by: '國土測繪中心', a: 'https://maps.nlsc.gov.tw/' },
