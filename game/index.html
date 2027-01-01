@@ -45,6 +45,13 @@ nav button{width:54px;height:56px;background:var(--silk);border-radius:12px;font
 #battle{background:var(--deep);color:var(--silk);display:flex;flex-direction:column;touch-action:none;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #blade{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
 #coach{position:absolute;inset:0;z-index:6;background:#0c2830f2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px 26px}#coach b{font-size:21px;line-height:1.35}#coach p{margin:6px 0 14px;max-width:19em}#coach svg{width:min(62vw,230px)}#coach .main{min-width:180px;margin-top:4px}
+#pre{position:absolute;inset:0;z-index:6;background:#0c2830e8;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:12px;padding:20px 26px;max-width:520px;margin:auto}#pre>b{font-size:24px;text-align:center}#pre>p{margin:-6px 0 4px;text-align:center}#pre>button{min-height:92px;border-radius:14px;padding:10px 16px;text-align:center;background:#1b5f70;box-shadow:none}#pre>button.main{background:var(--red)}#pre>button b{font-size:23px;display:block}#pre>button small{font-size:15px}
+#coach .cw,#coach .cs{display:flex;flex-direction:column;align-items:center}#battle:not(.sp) .cw,#battle.sp .cs{display:none!important}#coach .lt circle{fill:#f4f1de}#coach .lt text{font:700 24px system-ui,sans-serif;text-anchor:middle;fill:#10303a}.cw .tr{stroke-width:11!important;stroke:#ffd23f!important}
+#battle.sp #arts{margin:5px 0;gap:5px}#battle.sp #arts button{min-height:34px;padding:1px 2px;font-size:0}#battle.sp #arts b,#battle.sp #arts small{display:inline;font-size:15px;margin:0 3px}#battle.sp #arts small{font-size:12px}#battle.sp .moves{display:none}#battle.sp .mfb{margin:6px 0 0}#battle.sp .mfb button{min-height:50px}#battle.sp .link{min-height:36px}#battle.sp #hint{font-size:15px;margin:0}#battle.sp .pad{padding-top:4px}
+#wQ{display:flex;justify-content:center;align-items:center;gap:8px;min-height:36px;font-size:22px;line-height:1.2}#wQ.good{color:#9be89a}#wQ.skip{color:#ffd98a}#wQ.bad{animation:shk .36s}#wSay{width:44px;min-height:36px;flex:none}#wSay svg{width:26px;height:26px;fill:#9fe0ea;stroke:#9fe0ea;stroke-width:1.5;display:block;margin:auto}@keyframes shk{25%{transform:translateX(-9px)}50%{transform:translateX(8px)}75%{transform:translateX(-5px)}}
+#wB{display:flex;justify-content:center;gap:4px;height:34px}#wB i{width:min(30px,8vw);height:32px;border-radius:7px;background:#08242c;font:700 21px/31px system-ui,sans-serif;text-align:center;border-bottom:3px solid #3c6b78}#wB .tip{color:#ffd98a}
+#wR{display:grid;grid-template-columns:78px 1fr 78px;gap:6px;align-items:center;margin-top:2px}.sc{display:grid;gap:8px}.sc button{min-height:58px;border-radius:11px;background:var(--deep2);font-weight:700;line-height:1.2;font-size:16px;padding:4px 2px}.sc small{font-size:12px}#wheel{position:relative;width:min(212px,54vw,30vh);aspect-ratio:1;margin:auto;touch-action:none;border-radius:50%;background:#0a2932}#wheel svg{position:absolute;inset:0;width:100%;height:100%}#wP{fill:none;stroke:#ffd23f;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}#wLs button{position:absolute;width:var(--z);height:var(--z);min-height:0;margin:calc(var(--z)/-2) 0 0 calc(var(--z)/-2);border-radius:50%;background:var(--silk);color:var(--ink);font:700 25px/1 system-ui,sans-serif;padding-bottom:3px;pointer-events:none}#wLs .on{background:#ffd23f}
+.wbk{display:grid;gap:2px}.wbk button{display:flex;gap:10px;align-items:baseline;text-align:left;border-bottom:1px solid #d5d8bf;padding:6px 2px}.wbk b{font:700 18px system-ui,sans-serif;min-width:7.2em}.wbk span{flex:1}.wbk i{font-style:normal;color:#2a7d5a;font-weight:700}
 #nap{position:absolute;inset:0;z-index:5;background:#0c2830cc;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}#nap b{font-size:24px}#nap p{margin:6px 0 0}
 #coach .tr,#coach .ar{fill:none;stroke:#fff6dd;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}#coach .tr{stroke-dasharray:190;animation:cut 1.5s ease-out infinite}#coach .ar{stroke:#9fe0ea;stroke-width:7}#coach .fg{fill:#e2583a}#coach .st{fill:#ffd98a;animation:glint .9s ease-in-out infinite alternate;transform-origin:110px 35px}
 @keyframes cut{0%{stroke-dashoffset:190}35%,70%{stroke-dashoffset:0;opacity:1}100%{opacity:0}}@keyframes glint{from{transform:scale(.7)}to{transform:scale(1.1)}}
@@ -101,6 +108,7 @@ label.sw{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1
 @media(max-height:800px){nav{gap:5px}nav button{height:47px;min-height:44px}nav svg{width:21px;height:21px}}
 @media(max-height:700px){nav{gap:3px}nav button{height:43px;min-height:43px}}
 @media(max-height:640px){#dBtns.one button{min-height:110px}#dBtns.three button{min-height:96px}#dBtns.four button{min-height:70px}nav{gap:4px}nav button{height:42px;min-height:42px}.moves button,.mfb button{min-height:48px}.pad{padding-top:4px}.gauge{margin:3px 0 5px}.link{min-height:36px}#hint{font-size:16px}#arts{margin:5px 0}}
+@media(max-height:740px){#battle.sp #arena{min-height:100px}#battle.sp #wheel{width:min(182px,50vw)}#battle.sp .sc button{min-height:50px}#battle.sp .foot .link{min-height:30px;padding-top:2px;padding-bottom:2px}}@media(max-height:600px){#battle.sp #arena{min-height:72px}#battle.sp #wheel{width:156px}#battle.sp .sc{gap:5px}#battle.sp .sc button{min-height:44px}#battle.sp #arts button{min-height:28px}#battle.sp #arts{margin:2px 0}#battle.sp .mfb button{min-height:42px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.gi::after{display:var(--x,block)}.gi.g2::after,.gi.g3::after{opacity:0}}
 </style>
 </head>
@@ -146,14 +154,17 @@ label.sw{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1
 <section id="battle" hidden aria-label="戰鬥">
   <div id="bh" hidden><b>移動中，先看路</b><p>這一場會等你，停好再接著打。</p><button id="bhGo" class="main" hidden>停好了</button></div>
   <div id="nap" hidden><b>先停在這裡</b><p>你停下來，牠也在等你。碰一下畫面接著打。</p></div>
+  <div id="pre" hidden><b id="preN"></b><p>這一場怎麼打？</p><button id="pSwipe"><b>劃劍</b><small>手指快速一劃就出劍，看到閃光往旁邊閃</small></button><button id="pSpell"><b>拼英文單字</b><small>看中文，把字母連成單字就出劍，不用趕</small></button><div class="foot"><button id="preX" class="link">先不打</button><button id="pBook" class="link"></button></div></div>
   <canvas id="blade" aria-hidden="true"></canvas>
-  <div id="coach" hidden><svg viewBox="0 0 220 112" aria-hidden="true"><path class="tr" d="M40 92 C80 78 130 52 184 22"/><circle class="fg" r="13"><animateMotion dur="1.5s" repeatCount="indefinite" path="M40 92 C80 78 130 52 184 22" keyPoints="0;1;1" keyTimes="0;.35;1" calcMode="linear"/></circle></svg><b>手指在畫面上快速一劃，就是一劍</b><p>劃得越快越痛。連著劃，第五劍會心一擊。</p><svg viewBox="0 0 220 70" aria-hidden="true"><path class="ar" d="M70 35H20m14-14L20 35l14 14M150 35h50m-14-14 14 14-14 14"/><path class="st" d="M110 8l7 20 20 7-20 7-7 20-7-20-20-7 20-7z"/></svg><b>牠一閃光，就往左或往右劃</b><p>閃開後馬上反擊，一定會心。來不及就按護體。整個畫面都能劃，單手就行。</p><button id="cGo" class="main">開打</button></div>
+  <div id="coach" hidden><div class="cw"><svg viewBox="0 0 220 130" aria-hidden="true"><path class="tr" d="M70 30 L150 34 L110 104"/><g class="lt"><circle cx="70" cy="30" r="20"/><circle cx="150" cy="34" r="20"/><circle cx="110" cy="104" r="20"/><text x="70" y="38">c</text><text x="150" y="42">u</text><text x="110" y="112">p</text></g></svg><b>看中文，把字母連成英文</b><p>手指照順序滑過字母，或一個一個點。連錯了，往回滑就好。</p><b>不用急，拼完牠才會動</b><p>字越長打越痛。沒拼錯又拼得快，就是會心一擊，還能閃開牠。</p><p>想不起來按「提示」。拼錯的字，過一陣子會再出現。</p></div><div class="cs"><svg viewBox="0 0 220 112" aria-hidden="true"><path class="tr" d="M40 92 C80 78 130 52 184 22"/><circle class="fg" r="13"><animateMotion dur="1.5s" repeatCount="indefinite" path="M40 92 C80 78 130 52 184 22" keyPoints="0;1;1" keyTimes="0;.35;1" calcMode="linear"/></circle></svg><b>手指在畫面上快速一劃，就是一劍</b><p>劃得越快越痛。連著劃，第五劍會心一擊。</p><svg viewBox="0 0 220 70" aria-hidden="true"><path class="ar" d="M70 35H20m14-14L20 35l14 14M150 35h50m-14-14 14 14-14 14"/><path class="st" d="M110 8l7 20 20 7-20 7-7 20-7-20-20-7 20-7z"/></svg><b>牠一閃光，就往左或往右劃</b><p>閃開後馬上反擊，一定會心。來不及就按護體。整個畫面都能劃，單手就行。</p></div><button id="cGo" class="main">開打</button></div>
   <div class="foe"><div class="row"><b id="fName"></b><button id="fWay" hidden></button><span id="fEl"></span></div><div class="bar hp"><i id="fBar"></i><em id="fTxt"></em></div></div>
   <canvas id="arena"></canvas>
   <div class="pad">
     <p id="hint"></p>
     <div class="row"><b>你</b><i id="mSt"></i><span id="mTxt"></span></div><div class="bar hp"><i id="mBar"></i></div><div class="bar qi"><i id="qBar"></i><em id="qTxt"></em></div>
     <div id="kit"><div id="arts" role="group" aria-label="劍式"></div>
+    <div id="spell" hidden><div id="wQ"><button id="wSay" aria-label="聽發音"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16 8c1.5 1 2 2.300 2 4s-.5 3-2 4"/></svg></button><b id="wZh"></b></div><div id="wB" aria-live="polite"></div>
+    <div id="wR"><div class="sc"><button id="wHint">提示</button><button id="wSkip">換字</button></div><div id="wheel" role="group" aria-label="字母"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline id="wP"/></svg><div id="wLs"></div></div><div class="sc" id="wG"></div></div></div>
     <div id="mfs" class="mfb" role="group" aria-label="功法"></div>
     <div class="moves"><button id="aGuard">護體<small id="gTip">擋重擊</small><i id="gCd"></i></button><button id="aPill">回春丹<small id="pTxt"></small></button></div></div>
     <div id="duel" hidden><p id="dLife"></p><div class="gauge" id="dG" hidden><i id="dZ"></i><i id="dM"></i></div><div id="dBtns" role="group" aria-label="比試"></div></div>
@@ -315,7 +326,7 @@ const NavSvc = { // 預設值。網站上的 nav.json 可以隨時關掉或換�
   foot: 'https://routing.openstreetmap.de/routed-foot/route/v1/driving/', bike: 'https://routing.openstreetmap.de/routed-bike/route/v1/driving/', car: 'https://routing.openstreetmap.de/routed-car/route/v1/driving/',
 };
 const Nav = {
-  BY: { foot: { n: '走路', max: 30e3, near: 60, now: 22 }, bike: { n: '騎車', max: 80e3, near: 130, now: 45 }, car: { n: '開車', max: 300e3, near: 300, now: 70, car: 1 } },
+  BY: { foot: { n: '走路', v: '走路', max: 30e3, near: 60, now: 22 }, bike: { n: '腳踏車', v: '騎腳踏車', max: 80e3, near: 130, now: 45 }, car: { n: '開車', v: '開車', max: 300e3, near: 300, now: 70, car: 1 } },
   // 開車看車速決定多早講：快速道路兩公里前先講一次，再來約二十秒前、五秒前
   cue: (v, d) => d <= Math.max(60, v * 5) ? 3 : d <= Math.max(250, v * 20) ? 2 : v > 18 && d <= 2100 ? 1 : 0,
   OFF: 45, GAP: 30e3, // 離路線多遠算走偏（公尺）、兩次重算最少隔多久
@@ -387,7 +398,7 @@ const Save = {
     visits: {}, chests: {}, slain: {}, beasts: {}, custom: [], today: { d: '', got: [] }, days: {}, last: null, set: { fill: true, awake: true, tiles: false }, steps: 0, tut: 0,
     pets: [], eggs: [], pet: null, team: null, petM: 0, pbag: [], // 靈寵：舊存檔沒有這幾項，讀取時自動補上
     mf: { jue: { l: 1, n: 0 } }, mfs: ['jue', null, null], mfMiss: 0, // 功法：學會的招、帶出門的三招、幾次沒掉
-    q: { d: '', day: [], all: 0, w: -1, week: [], main: 0 }, shop: { d: '', n: 0, sold: [], lure: 0, seek: 0 }, buys: 0, duels: 0, lamps: 0, lamp: '', calls: [], ways: {}, dex: {}, dexr: {}, tide: { d: '', n: 0, next: 300, on: null, won: 0 }, nav: null, navd: { d: '', n: 0, a: [] }, navh: [], navok: 0, navby: 'foot', navv: 1, // 任務、商城、霧燈、看過的打法
+    q: { d: '', day: [], all: 0, w: -1, week: [], main: 0 }, shop: { d: '', n: 0, sold: [], lure: 0, seek: 0 }, buys: 0, duels: 0, lamps: 0, lamp: '', calls: [], ways: {}, bm: 'swipe', wd: {}, wr: 0, dex: {}, dexr: {}, tide: { d: '', n: 0, next: 300, on: null, won: 0 }, nav: null, navd: { d: '', n: 0, a: [] }, navh: [], navok: 0, navby: 'foot', navv: 1, // 任務、商城、霧燈、看過的打法
   }),
   get(k) { try { return localStorage.getItem(k); } catch { this.ok = false; return this.mem[k] ?? null; } },
   put(k, v) { this.mem[k] = v; try { localStorage.setItem(k, v); this.ok = true; } catch { this.ok = false; } return this.ok; },
@@ -395,7 +406,7 @@ const Save = {
   unpack(txt) {
     const o = JSON.parse(txt); if (!o || o.v !== 1 || typeof o.lv !== 'number') throw new Error('bad');
     const fog = Fog.decode(o.fog), b = this.blank(); delete o.fog;
-    return { s: MF.fix({ ...b, ...o, set: { ...b.set, ...o.set }, q: { ...b.q, ...o.q }, shop: { ...b.shop, ...o.shop }, tide: { ...b.tide, ...o.tide } }), fog };
+    const z = MF.fix({ ...b, ...o, set: { ...b.set, ...o.set }, q: { ...b.q, ...o.q }, shop: { ...b.shop, ...o.shop }, tide: { ...b.tide, ...o.tide } }); Words.fix(z); return { s: z, fog };
   },
   load(mode) { const t = this.get(this.key(mode)); if (!t) return null; try { return this.unpack(t); } catch { this.put(this.key(mode) + '.broken', t); return null; } },
   store(mode, s, fog) { return this.put(this.key(mode), this.pack(s, fog)); },
@@ -543,6 +554,12 @@ const WAYS = { // 一息大約三秒，是牠出手一次的時間
   read: ['看穿', '牠會記住你剛劃過的兩個方向。換第三個方向，才砍得痛'],
   kettle: ['燒水', '打不太動牠。撐到水滾，再劃一下潑過去。護體時順便添柴，滾得快'],
 };
+const WAYS2 = { // 拼字打法時的說明，沒寫的用上面那一份
+  rise: '最後一下要用攻招或會心，不然牠會再站起來。拼對又快，或七個字母以上，就是會心', armor: '牠有三層皮。會心和攻招一次剝一層。拼對又快，或七個字母以上，就是會心',
+  fuse: '引線燒完會爆。那一題拼對又快就能閃開，不然先按護體', soak: '牠每三息會泡湯回血，那一題用會心或攻招打翻它', dark: '四周很暗，有一個字母看不清楚，手指碰到才會亮',
+  shell: '正面打不動。拼對又快，或先按護體，牠就會翻肚，再趁機出手', drift: '同一題拼錯兩次，牠就飄開了', fly: '牠飛高時，六個字母以上的字才打得到', twin: '每拼對一個字，會輪流砍兩個頭。砍倒一個，三息內要砍倒另一個，不然會長回來',
+  dry: '有牠在，拼字只回一半真氣', bodies: '身子越多，撲得越痛。每拼對一個字少一個', thorn: '每拼對一個字會被刺一下。功法和靈寵不會', read: '連著出一樣長的字，會被牠看穿。可以按「換字」', kettle: '打不太動牠。撐到水滾，再拼對一個字潑過去。護體時順便添柴',
+};
 const DUELS = {
   find: { n: '辨真身', need: 2, life: 2, h: '記住發光的那一隻，看牠換到哪裡' },
   react: { n: '閃招', need: 3, life: 2, h: '看到「閃」才按，也可以直接劃。太早太晚都算失手' },
@@ -576,6 +593,31 @@ const LORE = {
   diniu: '從前地震時，村裡的人會敲鍋子、學牛叫，叫牠別生氣。牠翻個身，又睡著了。', qilin: '書裡寫牠飛過時滿天都是火光。其實牠只是在找一條夠深的溪，把腳泡涼。', xiangliu: '大禹打敗牠之後，那塊地泡得種不出東西，填了三次，塌了三次，最後只好堆成高台。', zhuyin: '牠不喝、不吃，也不睡。牠吹一口氣是冬天，吐一口氣是夏天。', zouwu: '牠只在太平的年頭出來散步，連活的草都捨不得踩。',
 };
 const LAND = { coast: '海邊', plain: '平地', hill: '丘陵', mount: '高山' };
+
+// 拼字打法的單字。每行一組：[主題, 難度 1~3, '單字 中文,單字 中文,…']。全部是美式拼法，一個字 3 到 11 個字母
+// 中文要讓人一看就知道是哪個字；兩個字容易搞混時，在中文裡寫清楚
+const WORDSETS = [
+  ['生活', 1, 'water 水,food 食物,house 房子,door 門,window 窗戶,table 桌子,chair 椅子,phone 電話,money 錢,clock 時鐘,paper 紙,pen 筆,book 書,bag 袋子,shoes 鞋子,shirt 襯衫,hat 帽子,cup 杯子,bread 麵包,rice 米、飯,milk 牛奶,coffee 咖啡,fruit 水果,egg 蛋,fish 魚,meat 肉,salt 鹽,sugar 糖'],
+  ['生活', 1, 'mother 媽媽,father 爸爸,sister 姊妹,brother 兄弟,friend 朋友,child 小孩,woman 女人,family 家人,name 名字,birthday 生日,holiday 假日,weekend 週末,morning 早上,evening 傍晚,night 夜晚,today 今天,tomorrow 明天,yesterday 昨天,week 一週,month 月份,year 年,hour 小時,minute 分鐘'],
+  ['生活', 1, 'street 街道,bridge 橋,river 河流,mountain 山,beach 海灘,island 島,forest 森林,flower 花,tree 樹,animal 動物,bird 鳥,tiger 老虎,snake 蛇,cloud 雲,rain 雨,snow 雪,wind 風,fire 火,stone 石頭,moon 月亮,star 星星,north 北方,south 南方,east 東方,west 西方,left 左邊,right 右邊'],
+  ['生活', 1, 'big 大的,small 小的,long 長的,short 短的、矮的,tall 高的,fast 快的,slow 慢的,hot 熱的,cold 冷的,new 新的,old 舊的,good 好的,bad 壞的,clean 乾淨的,dirty 髒的,easy 簡單的,happy 開心的,hungry 餓的,thirsty 口渴的,tired 累的,busy 忙的,free 免費的,cheap 便宜的,heavy 重的,light 輕的,strong 強壯的,quiet 安靜的,wet 濕的,dry 乾的,full 滿的,empty 空的'],
+  ['生活', 1, 'eat 吃,drink 喝,sleep 睡覺,walk 走路,run 跑,open 打開,close 關上,start 開始,stop 停止,wait 等待,help 幫忙,write 寫,read 閱讀,speak 說某種語言,listen 仔細聽,learn 學習,teach 教,think 想,know 知道,want 想要,need 需要,like 喜歡,give 給,take 拿走,bring 帶來,buy 買,sell 賣,pay 付錢,call 打電話,meet 見面,visit 拜訪,travel 旅行,drive 開車,finish 完成,forget 忘記,remember 記得,answer 回答,ask 問'],
+  ['旅行', 1, 'airport 機場,ticket 票,hotel 飯店,train 火車,plane 飛機,taxi 計程車,station 車站,map 地圖,trip 一趟旅程,menu 菜單,bill 帳單,cash 現金,room 房間,key 鑰匙,lunch 午餐,dinner 晚餐,breakfast 早餐,camera 相機,country 國家,city 城市,language 語言'],
+  ['旅行', 2, 'passport 護照,luggage 行李,flight 班機,gate 登機門,elevator 電梯,restaurant 餐廳,weather 天氣,hospital 醫院,medicine 藥,medical 醫療的,healthy 健康的,safe 安全的,danger 危險,traffic 車流、交通,corner 轉角,address 地址,receipt 收據,discount 折扣,customs 海關,arrive 抵達,leave 離開,reserve 預訂,cancel 取消'],
+  ['辦公', 1, 'work 工作,office 辦公室,boss 老闆,email 電子郵件,meeting 會議,plan 計畫,list 清單,number 數字,question 要問的問題,idea 點子,problem 困難,price 價格,store 商店、存放,team 團隊,company 公司,computer 電腦,letter 信,photo 照片,file 檔案,date 日期'],
+  ['辦公', 2, 'report 報告,project 專案,schedule 時間表,deadline 截止日,reply 回覆,confirm 確認,attach 附上檔案,update 更新,check 檢查,discuss 討論,decide 決定,agree 同意,explain 說明,suggest 建議,improve 改善,manager 經理,worker 工人、員工,partner 合夥人,budget 預算,signature 簽名,calendar 行事曆,document 文件,contact 聯絡,website 網站,business 生意,career 職業生涯,salary 薪水,interview 面試,training 訓練'],
+  ['買賣', 1, 'order 訂單,sample 樣品,box 盒子,sale 特價拍賣,cost 花費,total 總計,offer 提供,send 寄送,ship 出貨、運送,pack 打包,brand 品牌,color 顏色,size 尺寸,weight 重量,shop 商店、逛街,gift 禮物,change 改變,return 退回,market 市場,customer 顧客'],
+  ['買賣', 2, 'delivery 交貨,product 產品,quality 品質,quantity 數量,invoice 請款用的發票,payment 付款,deposit 訂金,quote 報價,contract 合約,supplier 供應商,buyer 買家,seller 賣家,client 客戶,retail 零售,wholesale 批發,profit 利潤,margin 毛利,request 要求,catalog 型錄,design 設計,label 標籤,logo 商標,package 包裹,carton 紙箱,shipment 出貨的一批貨,freight 貨運,warehouse 倉庫,inventory 庫存,stock 現貨、存貨,container 貨櫃,pallet 棧板,import 進口,export 出口,port 港口,overseas 海外的,foreign 外國的,feedback 意見回饋,complaint 客訴,refund 退款,delay 延誤,urgent 緊急的,available 有貨的、有空的,minimum 最低限度,maximum 最高限度,exchange 交換、換貨'],
+  ['買賣', 3, 'negotiate 議價,agreement 協議,quotation 報價單,commission 佣金,currency 貨幣,tariff 關稅,insurance 保險,inspection 檢驗,approval 核准,certificate 證書,exhibition 展覽,booth 攤位,brochure 小冊子,prospect 潛在客戶,wholesaler 批發商,competitor 競爭對手,reliable 可靠的,competitive 有競爭力的,guarantee 保證,warranty 保固,forecast 預測,estimate 估計,strategy 策略,revenue 營收,transfer 轉帳,balance 餘額,expense 支出,distribute 配送、發送,distributor 經銷商'],
+  ['工廠', 1, 'factory 工廠,machine 機器,cotton 棉花,stick 棒子,swab 棉花棒,plastic 塑膠,wood 木頭,metal 金屬,glass 玻璃,tool 工具,part 零件,line 線、生產線,oil 油,power 電力,button 按鈕,screen 螢幕,test 測試,speed 速度,hand 手,ear 耳朵,skin 皮膚,baby 嬰兒,soft 柔軟的,white 白色的,black 黑色的,blue 藍色的,green 綠色的,yellow 黃色的,pink 粉紅色的'],
+  ['工廠', 2, 'bamboo 竹子,material 材料,glue 膠水,thread 縫紉用的線,fabric 布料,repair 修理,broken 壞掉的,replace 更換,install 安裝,operate 操作,adjust 調整,measure 測量,length 長度,width 寬度,height 高度,thick 厚的,thin 薄的,sharp 尖銳的,smooth 光滑的,motor 馬達,sensor 感測器,switch 開關,alarm 警報,pressure 壓力,vacuum 真空,engineer 工程師,operator 操作員,shift 輪班,output 產量,produce 生產（動詞）,process 流程,standard 標準,defect 瑕疵,waste 廢料,recycle 回收,hygiene 衛生,cosmetic 化妝用的,bottle 瓶子,cover 外罩,sticker 貼紙,organic 有機的'],
+  ['工廠', 3, 'equipment 設備,production 生產（名詞）,efficiency 效率,capacity 產能,automatic 自動的,maintain 保養,component 組件,electrical 電氣的,temperature 溫度,humidity 濕度,sterile 無菌的,disposable 拋棄式的,absorbent 吸水的,durable 耐用的,flexible 有彈性的,packaging 包裝（名詞）,assembly 組裝,cylinder 圓筒,suction 吸力,conveyor 輸送帶,specify 明確指定,tolerance 公差（允許的誤差）,compliance 符合規定,renewable 可再生的（材料、能源）'],
+  ['說明', 2, 'because 因為,before 之前,after 之後,during 在這段期間,between 在兩者中間,without 不用、沒有,about 關於,always 總是,usually 通常,often 常常,sometimes 有時候,never 從不,maybe 也許,enough 足夠的,different 不同的,same 相同的,important 重要的,possible 可能的,ready 準備好的,correct 正確的,wrong 錯的,better 更好的,cheaper 更便宜的,special 特別的,popular 受歡迎的,famous 有名的,careful 小心的,early 提早的,late 遲到的,several 好幾個,another 另一個,together 一起'],
+  ['說明', 3, 'however 然而,although 雖然,therefore 因此,instead 改成（代替）,recently 最近,currently 目前,actually 其實,especially 尤其,definitely 一定、絕對,probably 很可能,appreciate 感謝,apologize 道歉,recommend 推薦,introduce 介紹,consider 考慮,require 必須要有,provide 供應,include 包含,increase 增加,decrease 減少,compare 比較,contain 含有,prefer 比較喜歡,prevent 預防,success 成功,solution 解決辦法,advantage 優點,experience 經驗,opportunity 機會,responsible 負責的'],
+];
+// 同一組字母也能拼成的其他常用字。拼出這些不算錯，只提醒題目要的是另一個
+const WORDALT = 'arts are ate buys cheat claimed compliant could dare dear decimal ends era felt fighter finder foster garden genre grown hint lance last layer life lows mate mean mesa meta nerve notes owns panel porter post quite rats reduction reef relay resist reveals reverse seal seat signed silent sink spot tale tea thing tones tops trap tried turner peach shout thorn loot eager pots opts nope eats enlist stew untied'.split(' ');
+const WORDS = {}; for (const [th, lv, t] of WORDSETS) for (const x of t.split(',')) { const i = x.indexOf(' '); WORDS[x.slice(0, i)] = { zh: x.slice(i + 1), th, lv }; }
 
 // 遊戲規則：純計算，不碰畫面
 const RARE = ['凡', '良', '靈', '仙'], RC = ['#9fb3ad', '#3f9fd0', '#9a6bd0', '#ef9a2e'], RT = ['#52666a', '#17658c', '#6a3da0', '#a1500a']; // 品級的顏色：灰、藍、紫、橙；RT 是寫在淺底上的字
@@ -899,7 +941,7 @@ class Battle {
   _gate(tag, ev) { // 這隻妖怪吃不吃這一下
     const sk = tag === 'skill', hard = sk || tag === 'crit';
     if (this.w === 'drift' && tag === 'graze') { ev.push({ k: 'miss', m: '飄開了' }); return 0; }
-    if (this.w === 'fly' && this.air) { if (sk || this.dir === 'u') return .7; ev.push({ k: 'miss', m: '太高了，往上劃' }); return 0; }
+    if (this.w === 'fly' && this.air) { if (sk || (this.spell ? this.len > 5 : this.dir === 'u')) return .7; ev.push({ k: 'miss', m: this.spell ? '太高了，要長一點的字' : '太高了，往上劃' }); return 0; }
     if (this.armor > 0) { if (!hard) return .3; this.armor--; ev.push({ k: 'peel', n: this.armor }); return .6; }
     if (this.w === 'shell' && !this.stun) return sk ? .55 : .3;
     if (this.w === 'kettle') return .35;
@@ -981,6 +1023,16 @@ class Battle {
     if (this._own(ev).some(x => x.k === 'win' || x.k === 'next')) return ev;
     if (this.w === 'thorn' && !this.stun && ++this.sw % 3 === 0) { const d = Math.min(s.hp - 1, Math.max(1, Math.round(this.atk * .16 * 30 / (30 + this.P.def)))); if (d > 0) { s.hp -= d; ev.push({ k: 'prick', d }); } } return ev;
   }
+  // 拼對一個字。n 幾個字母；o.miss 拼錯幾次、o.hint 看了幾個提示、o.fast 拼得快。越長越痛，沒錯又快就是會心
+  word(n, o = {}) {
+    const ev = [], s = this.s; if (this.over || this.wait) return ev; if (this.pot >= 100) { ev.push({ k: 'scald' }, { k: 'win' }); this.hp = 0; this.over = 'win'; return ev; }
+    const good = !o.miss && !o.hint, crit = good && (o.fast || n > 6 || this.ctr), tag = crit ? 'crit' : o.miss > 1 ? 'graze' : 'good'; this.ctr = false; this.combo = good ? this.combo + 1 : 0; this.len = n; this.dir = ''; this.sw = 2;
+    if (this.heads && this.heads[this.tg ^ 1]) this.tg ^= 1; this.rep = this.seen.includes(n); this.seen = [n, this.seen[0]];
+    this._hitFoe((.75 + .24 * (n - 3)) * (good ? 1 : .7) * (good && o.fast ? 1.2 : 1) * (1 + Math.min(6, this.combo) * .04), ev, tag); this.boost = 0; this.bn = 0;
+    this.qi = Math.min(100, this.qi + (12 + n) * (good ? 1 : .6) * (this.w === 'dry' ? .5 : 1)); if (crit && ev.some(x => x.k === 'foe')) this.str = true;
+    if (this._own(ev).some(x => x.k === 'win' || x.k === 'next')) return ev;
+    if (this.w === 'thorn' && !this.stun) { const d = Math.min(s.hp - 1, Math.max(1, Math.round(this.atk * .26 * 30 / (30 + this.P.def)))); if (d > 0) { s.hp -= d; ev.push({ k: 'prick', d }); } } return ev;
+  }
   cast(k) {
     const ev = [], s = this.s; if (this.over || this.wait) return ev; if (!s.mfs.includes(k) || !s.mf[k]) return [{ k: 'no', m: '沒帶這招' }]; const c = MF.cost(k, MF.lv(s, k), MF.gr(s, k)); if (this.qi < c) return [{ k: 'no', m: '真氣不足' }];
     this.qi -= c; this.rep = this.mk === k; this.mk = k; this.dir = ''; const cut = this._mf(k, ev); if (ev.some(x => x.k === 'foe')) { this.boost = 0; this.str = true; } if (this.next) { this.boost = this.next; this.bn = FT.CHAIN; this.next = 0; } return this._own(ev, cut);
@@ -1003,7 +1055,7 @@ class Battle {
     else if (o.g && (big || turtle)) { this.qi = Math.min(100, this.qi + 12); this._stun(ev, 'parry'); this.after1(I); return ev; }
     else if (o.d || this.dodge) { this.qi = Math.min(100, this.qi + (o.d ? 8 : this.dodge)); if (!o.d) this.dodge = 0; this.ctr = true; this.air = false; ev.push({ k: 'dodge', me: !!o.d }); if (I === 'dive' || turtle) this._stun(ev, 'flip'); }
     else {
-      const base = this.atk * FT.ATK(this.lv) * (I === 'heavy' ? 2.3 : I === 'dive' ? 1.7 : 1) * (o.g ? .3 : 1) * (this.weak ? .6 : 1) * (this.cold > 0 ? 1 - this.coldK : 1) * (this.heads && !(this.heads[0] && this.heads[1]) ? .7 : 1) * (this.w === 'bodies' ? (this.b.boss ? .5 + this.parts * .08 : .55 + this.parts * .12) : 1) * (.9 + this.r() * .2) * 30 / (30 + this.P.def); this.weak = false; if (this.cold > 0) this.cold--;
+      const base = this.atk * FT.ATK(this.lv) * (I === 'heavy' ? 2.3 : I === 'dive' ? 1.7 : 1) * (o.g ? .3 : o.h ? .55 : 1) * (this.weak ? .6 : 1) * (this.cold > 0 ? 1 - this.coldK : 1) * (this.heads && !(this.heads[0] && this.heads[1]) ? .7 : 1) * (this.w === 'bodies' ? (this.b.boss ? .5 + this.parts * .08 : .55 + this.parts * .12) : 1) * (.9 + this.r() * .2) * 30 / (30 + this.P.def); this.weak = false; if (this.cold > 0) this.cold--;
       this.air = false; if (o.g) this.qi = Math.min(100, this.qi + 12); else this.combo = this.cn = 0; if (this._hurt(base, ev, { heavy: big, g: o.g })) return ev;
       if (this.w === 'steal' && !this.loot && this.turn >= 2 && s.stone > 0) { this.loot = Math.min(s.stone, 4 + this.lv); s.stone -= this.loot; ev.push({ k: 'steal', d: this.loot }); }
     }
@@ -1025,6 +1077,11 @@ class Battle {
   mine() { return [this.psh > 0 && `護盾 ${this.psh}`, this.dodge && '會閃過下一擊', this.refl ? '會反震' : this.half && '下一擊減半', this.boost && `出手加 ${pc(this.boost)}`, this.ctr && '反擊', this.regen > 0 && `回氣 ${this.regen} 息`].filter(Boolean).join('、'); }
   foes() { return [this.dot > 0 && `霧蝕 ${this.dot}`, this.cold > 0 && `凝霜 ${this.cold}`, this.armor > 0 && `厚皮 ${this.armor}`, this.w === 'steal' && this.cd < 20 && `${this.cd} 息後溜走`, this.heads && `左 ${this.heads[0]} 右 ${this.heads[1]}`, this.w === 'kettle' && `水溫 ${this.pot}%`, this.w === 'bodies' && `身子 ${this.parts}`, this.w === 'stack' && `蓄勢 ${this.load}/3`].filter(Boolean).join('、'); }
   hint() {
+    if (this.spell) { // 拼字的提示
+      if (this.pot >= 100) return '水滾了，拼對一個字潑過去！'; if (this.stun) return '牠露出破綻，這一下特別痛'; if (this.air) return '牠飛高了，六個字母以上才打得到';
+      if (this.w === 'fuse') return this.intent === 'heavy' ? '要爆了！拼對又快就能閃開，或先按護體' : `引線還有 ${Math.max(1, this.cd)} 息`; if (this.heads && !(this.heads[0] && this.heads[1])) return `再 ${this.cd} 息，斷頭會長回來`; if (this.w === 'stack') return this.load >= 3 ? '存滿了，下一擊很重' : `牠存了 ${this.load} / 3 份力，會心能打掉`; if (this.w === 'shell') return '殼太硬，拼對又快，牠會翻肚';
+      return { hit: '不用急，拼完牠才會動', charge: '牠在聚氣，下一擊會很重', heavy: '重擊要來了，拼對又快就能閃開，或按護體', shield: '牠想用妖氣護身，攻招能破', rise: '牠想飛上去', soak: '牠要泡湯回血，用會心或攻招打斷' }[this.intent];
+    }
     if (this.w === 'kettle' && this.pot >= 100) return '水滾了，劃下去潑牠！'; if (this.stun) return '牠露出破綻，快連劃！'; if (this.air) return this.intent === 'dive' ? '牠要俯衝了，準備閃開' : '牠飛高了，往上劃才砍得到';
     if (this.w === 'fuse') return this.intent === 'heavy' ? '要爆了，準備閃開！' : `引線還有 ${Math.max(1, this.cd)} 息`;
     if (this.heads && !(this.heads[0] && this.heads[1])) return `再 ${this.cd} 息，斷頭會長回來`;
@@ -1033,6 +1090,34 @@ class Battle {
     return { hit: '快劃，連五劍會心一擊', charge: '牠在聚氣，下一擊會很重', heavy: '重擊要來了，閃開，或護體破招', shield: '牠想用妖氣護身，攻招能破', rise: '牠拍著翅膀，想飛上去', soak: '牠要泡湯回血，用會心或攻招打斷' }[this.intent];
   }
 }
+
+// 單字的規則：出哪一個字、答錯的什麼時候再出現、單字書的獎勵。純計算，不碰畫面
+// s.wd 是 { 單字: [熟悉度 0~5, 下次出現的時間, 答對幾次, 答錯幾次] }
+const Words = {
+  GAP: [2 * 60e3, 15 * 60e3, 864e5, 3 * 864e5, 8 * 864e5, 21 * 864e5], // 熟悉度越高，隔越久才再問
+  GOAL: [10, 30, 60, 100, 160, 240, 340, 440],
+  all: Object.keys(WORDS),
+  met: s => Object.keys(s.wd).filter(w => WORDS[w] && s.wd[w][2] > 0), known: s => Object.keys(s.wd).filter(w => WORDS[w] && s.wd[w][0] >= 3),
+  tier(s) { const n = this.met(s).length; return n < 25 ? 1 : n < 90 ? 2 : 3; }, // 先簡單的，認得多了再加難的
+  // o.min 至少幾個字母；last 是剛出過的幾個字
+  pick(s, r, now, o = {}) {
+    const ok = w => w.length >= (o.min || 3) && !o.last?.includes(w), due = Object.keys(s.wd).filter(w => WORDS[w] && ok(w) && s.wd[w][1] <= now).sort((a, b) => s.wd[a][0] - s.wd[b][0] || s.wd[a][1] - s.wd[b][1]), T = this.tier(s);
+    if (due.length && r() < (due.length > 6 ? .75 : .55)) return due[Math.floor(r() * Math.min(5, due.length))];
+    let L = this.all.filter(w => !s.wd[w] && ok(w) && WORDS[w].lv <= T); const biz = L.filter(w => ['買賣', '工廠', '辦公'].includes(WORDS[w].th)), low = L.filter(w => WORDS[w].lv < T); if (biz.length && r() < .5) L = biz; else if (low.length && r() < .4) L = low;
+    if (!L.length) L = this.all.filter(w => ok(w)); return L[Math.floor(r() * L.length)];
+  },
+  mark(s, w, good, now) { // good：沒錯、沒看提示
+    const e = s.wd[w] ||= [0, 0, 0, 0], first = !e[2]; if (good) { e[0] = first && !e[3] ? 2 : Math.min(5, e[0] + 1); } else e[0] = Math.max(0, Math.min(e[0], 2) - 1); e[2]++; e[1] = now + (good ? this.GAP[e[0]] : this.GAP[0]); return first;
+  },
+  miss(s, w, now) { const e = s.wd[w] ||= [0, 0, 0, 0]; e[3]++; e[0] = Math.max(0, e[0] - 1); e[1] = now + this.GAP[0]; },
+  skip(s, w, now) { const e = s.wd[w] ||= [0, 0, 0, 0]; e[0] = 0; e[1] = now + this.GAP[0]; },
+  // 字母打散，不能剛好就是答案
+  mix(w, r) { let a = w.split(''); for (let t = 0; t < 9; t++) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1));[a[i], a[j]] = [a[j], a[i]]; } if (a.join('') !== w) break; } return a; },
+  par: n => 4 + n * 1.25, // 幾秒內拼完算快
+  due: s => Words.GOAL.filter(g => Words.met(s).length >= g).length - s.wr,
+  claim(s) { const n = Words.due(s); let c = 0; for (let i = 0; i < n; i++) c += 40 + 30 * s.wr++; s.stone += c; return c; },
+  fix(s) { const o = {}; for (const w in s.wd && typeof s.wd === 'object' ? s.wd : {}) { const e = s.wd[w]; if (/^[a-z]{3,11}$/.test(w) && Array.isArray(e)) o[w] = [0, 1, 2, 3].map(i => Number.isFinite(e[i]) ? Math.max(0, e[i]) : 0); } s.wd = o; if (!Number.isFinite(s.wr)) s.wr = 0; if (s.bm !== 'spell') s.bm = 'swipe'; },
+};
 
 // 任務和商城規則：純計算，不碰畫面
 const Q_DAY = { // 事件名: [說明, 目標(等級)]
@@ -1662,13 +1747,13 @@ class BattleScene {
     const vk = b.vis || b.key, vb = BEASTS[vk], same = vk === b.key; // 妖潮換下一隻時，畫面比規則慢一步
     const { gy } = scene(g, w, h, ter, T), s = Math.min(w * .44, h * .62), base = h * (b.pets.length > 1 && !b.D ? .85 : .9), bs = s * (vb.boss ? 1.12 : .92); if (b.tide) this.crowd(g, b, T, w, gy, s);
     const Q = this.pcast, N = Q && PFX[Q.k], qu = N ? calm ? .58 : (now - Q.a) / N.d : 2, pon = N && qu >= 0 && qu < 1;
-    const K = this.cast, M = K && MFX[K.k], ku = M ? calm ? .58 : (now - K.a) / M.d : 2, on = M && ku >= 0 && ku < 1; let S = null, hm = null;
+    const K = this.cast, M = K && MFX[K.k], ku = M ? calm ? .58 : (now - K.a) / M.d : 2, on = M && ku >= 0 && ku < 1; let S = null, hm = null, PS = null; // S 給俠客的招式，PS 給靈寵的招式，兩邊會同時演
     // 怪物
     this.fxs += (this.fxo - this.fxs) * .5; if (Math.abs(this.fxo - this.fxs) < 1) this.fxs = this.fxo; const sway = b.w === 'drift' && same && !b.tel && !b.stun && !b.D ? Math.sin(T * 1.7) * w * .05 : 0, lift = b.air && same ? h * .2 + Math.sin(T * 4) * 6 : 0, fx = w * .73 + this.fxs + sway, im = this.map.img[vk], self = b.D && duDraw(g, b, now, w, h, fx, base, bs, im);
     if (on) { S = { w, h, base, s, bs, T, c: K.c, kill: K.kill, x0: w * .25, fx, fy: base - bs * .46 - lift, text: (t, x, y, z, c) => this.map.text(g, t, x, y, z, c), ghost: (x, a) => { const p = this.map.img.hero; g.globalAlpha = a; if (p.complete) g.drawImage(p, x - s / 2, base - s * .94 - 6, s, s); g.globalAlpha = 1; } }; hm = M.hero(ku, S); this.hx = (hm.x || 0) + (hm.far || 0) * (fx - w * .25) ; S.hx = w * .25 + this.hx; this.pose = hm.pose || 'hero'; g.save(); M.back?.(g, ku, S); g.restore(); }
     g.save(); g.globalAlpha = 1 - this.dead; g.translate(fx, base - 6 - lift); if (same && b.w === 'shell' && b.stun) { g.translate(0, -bs * .8); g.rotate(Math.PI + Math.sin(T * 6) * .1); } if (b.heads && (!b.heads[0] || !b.heads[1])) g.rotate(b.heads[0] ? -.16 : .16); if (this.hurt > now) g.rotate(.09); const sq = 1 + Math.sin(T * 2.4) * .018; g.scale(1 / sq, sq); if (im.complete && !self) g.drawImage(im, -bs / 2, -bs * .94 - this.dead * 30, bs, bs); g.restore();
     if (b.tel && same && !self && !on) this.tell(g, b, vk, T, fx, base, bs, lift);
-    const PP = self ? [] : this.petPlaces(b, w, h, s); this.pp = PP; if (pon && PP[Q.i]) { const p = PP[Q.i]; S = { w, h, base, s, bs, T, x0: w * .25, fx, fy: base - bs * .46 - lift, px: p.x, py: p.y - p.ps * .45, ps: p.ps, petGhost: (x, y, a, f) => { const q = this.map.img['pet_' + b.pets[Q.i].k]; if (!q?.complete) return; g.save(); g.globalAlpha = a; g.translate(x, y); if (!f) g.scale(-1, 1); g.drawImage(q, -p.ps / 2, -p.ps * .93, p.ps, p.ps); g.restore(); } }; }
+    const PP = self ? [] : this.petPlaces(b, w, h, s); this.pp = PP; if (pon && PP[Q.i]) { const p = PP[Q.i]; PS = { w, h, base, s, bs, T, x0: w * .25, fx, fy: base - bs * .46 - lift, px: p.x, py: p.y - p.ps * .45, ps: p.ps, petGhost: (x, y, a, f) => { const q = this.map.img['pet_' + b.pets[Q.i].k]; if (!q?.complete) return; g.save(); g.globalAlpha = a; g.translate(x, y); if (!f) g.scale(-1, 1); g.drawImage(q, -p.ps / 2, -p.ps * .93, p.ps, p.ps); g.restore(); } }; }
     if (b.shield && same) { g.strokeStyle = EL[b.b.el].c; g.lineWidth = 4; g.globalAlpha = .8; g.beginPath(); g.ellipse(fx, base - bs * .48, bs * .6, bs * .58, 0, 0, 7); g.stroke(); g.globalAlpha = .18; g.fillStyle = EL[b.b.el].c; g.fill(); g.globalAlpha = 1; }
     if ((b.intent === 'heavy' || b.intent === 'dive') && !b.over) { g.fillStyle = '#cf3a24'; for (let i = 0; i < 7; i++) { const a = T * 3 + i * .9, r = bs * (.62 - (T * .8 + i / 7) % 1 * .4); g.beginPath(); g.arc(fx + Math.cos(a) * r, base - bs * .5 + Math.sin(a) * r, 4, 0, 7); g.fill(); } }
     if (same) this.ways(g, b, T, fx, base, bs, w, h, lift); if (b.stun && !b.D && same) this.map.text(g, '破綻', fx, base - bs * .98, 22, '#cf3a24', '#f4ecd6');
@@ -1677,10 +1762,10 @@ class BattleScene {
     const sw = !on && this.sw && now - this.sw < 190 ? (now - this.sw) / 190 : 2, dg = !on && this.dg ? (now - this.dg.a) / 520 : 2, ps = on ? this.pose : sw < 1 ? 'strike' : this.pose;
     const p = this.map.img[ps], pw = s * (ps === 'strike' ? 328 / 240 : 1), hx = w * .25 + this.hx + (sw < 1 ? Math.sin(sw * Math.PI) * w * .1 : 0) + (dg < 1 ? Math.sin(Math.min(1, dg * 1.25) * Math.PI) * w * (this.dg.d === 'l' ? -.15 : .1) : 0); if (p.complete) { if (b.dodge || dg < 1) for (const i of [2, 1]) { g.globalAlpha = .16 * (3 - i); g.drawImage(p, hx - s / 2 - i * s * .13 + Math.sin(T * 3 + i) * 5, base - s * .94 - 6, pw, s); } g.globalAlpha = hm?.a ?? 1; if (hm) { const q = hm.sq || 1; g.save(); g.translate(hx, base - 6 + (hm.y || 0)); g.scale((hm.flip || 1) * q, 1 / q); g.drawImage(p, -s / 2, -s * .94, pw, s); g.restore(); } else g.drawImage(p, hx - s / 2, base - s * .94 - 6, pw, s); g.globalAlpha = 1; }
     this.state(g, b, T, hx, fx, base, s, bs); if (b.gd) { const r = s * .5, y = base - s * .46, q = g.createRadialGradient(hx, y, r * .5, hx, y, r); q.addColorStop(0, 'rgba(159,224,234,0)'); q.addColorStop(1, 'rgba(159,224,234,.6)'); g.fillStyle = q; g.beginPath(); g.arc(hx, y, r, 0, 7); g.fill(); g.strokeStyle = '#dff8ff'; g.lineWidth = 4; g.stroke(); } } const hx = w * .25 + this.hx;
-    for (const i of [1, 2, 0]) if (PP[i]) this.petOne(g, b, i, T, pon && Q.i === i && N, qu, S, fx, bs);
+    for (const i of [1, 2, 0]) if (PP[i]) this.petOne(g, b, i, T, pon && Q.i === i && N, qu, PS, fx, bs);
     if (b.burn > 0 && same) { g.fillStyle = b.burnC; for (let i = 0; i < 9; i++) { const u = (T * .9 + i / 9) % 1; g.globalAlpha = 1 - u; g.beginPath(); g.arc(fx + Math.sin(i * 2.4 + T) * bs * .36, base - bs * .1 - u * bs * .9, 6 * (1 - u) + 1, 0, 7); g.fill(); } g.globalAlpha = 1; }
-    if (b.tel && same && !self && !on) this.tellSay(g, b, T, w, h);
-    if (on) { g.save(); M.front(g, ku, S); g.restore(); } if (pon && S) { g.save(); N.front(g, qu, S); g.restore(); } if (!b.over && !b.D && !pon && !on) PP.forEach((p, i) => this.petTag(g, b, i, p, pon));
+    if (b.tel && !b.spell && same && !self && !on) this.tellSay(g, b, T, w, h);
+    if (on) { g.save(); M.front(g, ku, S); g.restore(); } if (pon && PS) { g.save(); N.front(g, qu, PS); g.restore(); } if (!b.over && !b.D && !pon && !on) PP.forEach((p, i) => this.petTag(g, b, i, p, pon));
     for (const f of this.fx) { const a = (now - f.a) / (f.t ? 900 : 320); if (a > 1 || a < 0) continue; const q = f.side > 2 && PP[f.side - 3], x = q ? Math.max(f.t.length * 11, q.x) : f.side === 2 ? w * .45 : f.side ? fx + (f.row ? [0, -.16, .16][f.row] * bs : 0) : hx, y = (q ? q.y - q.ps * .85 : f.side === 2 ? base - s * .42 : base - s * .6) + f.row * 24 + (f.jy || 0);
       if (f.cut) { const R = bs * (f.big ? .78 : .6), u = Math.min(1, a * 3.2), th = bs * (f.big ? .1 : .055) * (1 - a); g.save(); g.translate(fx, base - bs * .47 - lift + (f.jy || 0)); g.rotate(f.ang); g.beginPath(); g.rect(-R * 1.1, -bs, R * 2.2 * u, bs * 2); g.clip(); g.globalAlpha = 1 - a ** 3; for (const [k, c] of [[1.9, '#0c2830'], [1.25, f.c], [.6, '#fff']]) { g.fillStyle = c; g.beginPath(); g.moveTo(-R, 0); g.quadraticCurveTo(0, -th * 2.2 * k - bs * .05, R, 0); g.quadraticCurveTo(0, th * k * .9 - bs * .05, -R, 0); g.fill(); } g.restore(); continue; }
       if (f.slash) { g.save(); g.translate(x, y + s * .1); g.rotate(-.6); g.globalAlpha = 1 - a; g.fillStyle = f.c; const R = s * (.35 + a * .4); g.beginPath(); g.arc(0, 0, R, -1.3, 1.3); g.arc(-R * .35, 0, R * .92, 1.1, -1.1, true); g.fill(); g.restore(); }
@@ -1987,7 +2072,7 @@ const PFX = (() => {
 for (const k in PFX) PFX[k].d = Math.round(PFX[k].d * .86); // 三隻一起上，節奏快一點
 
 // 主程式：把定位、迷霧、規則和畫面接起來
-const VER = '91344d87b1'; // 打包時自動填
+const VER = 'f6a66d9690'; // 打包時自動填
 const FONT = '"LXGW WenKai TC","Kaiti TC","PingFang TC",sans-serif';
 const TILE_SRC = { // 台灣用國土測繪中心，其他地方用開放街圖
   tw: { u: 'https://wmts.nlsc.gov.tw/wmts/EMAP/default/GoogleMapsCompatible/{z}/{y}/{x}', by: '國土測繪中心', a: 'https://maps.nlsc.gov.tw/' },
@@ -2130,7 +2215,7 @@ let B = null, busy = false; // busy：正在演功法或比試，這時不能劃
 const wait = ms => new Promise(r => setTimeout(r, calm ? ms / 3 : ms));
 function fight(e) {
   B = new Battle(A.s, e.foe.b, e.foe.lv, e.id + Date.now(), e.tide ? { tide: e.tide.L, at: e.tide.i } : {}); B.e = e; B.vis = B.key; B.vi = B.tide?.i; arena.px = [0, 0, 0]; arena.pcast = null; B.ter = World.at(A.pos.lat, A.pos.lng)?.ter || 'hill'; $('battle').hidden = false; arena.size(); arena.fx = []; arena.cast = null; arena.dead = 0; arena.pose = 'hero'; arena.hx = arena.fxo = 0; busy = false; if (e.place && B.w === 'steal') B.cd = 99; A.s.ways ||= {}; $('kit').hidden = false; $('duel').hidden = true;
-  meet(e.foe.b); foeName(); rtStart(B); bui(); if (!B.b.duel && !A.s.ways.swipe) coach(() => wayBtn(1)); else wayBtn(1);
+  meet(e.foe.b); foeName(); rtStart(B); kitMode(false); bui(); if (!B.b.duel || B.tide) pre(B); else wayBtn(1);
 }
 function meet(k) { const s = A.s; if (s.beasts[k] == null) { s.beasts[k] = 0; A.newB = k; } } // 第一次遇見，圖鑑記一筆
 const foeName = () => { const t = B.tide; $('fName').textContent = t ? `${B.b.n}　${t.i + 1} / ${t.L.length}` : `${B.b.n}　第 ${B.lv} 重`; };
@@ -2146,12 +2231,12 @@ function bui(lite) {
     $('mfs').innerHTML = s.mfs.map((k, i) => { if (!k) return '<button disabled class="no"><b>空著</b><small>到「功法」配招</small></button>'; const M = MFS[k], gr = MF.gr(s, k); return `<button id="m${i}" data-m="${k}" data-c="${cost(k)}" class="${M.t} q g${gr}">${apic(k, gr)}<span><b>${M.n}</b><small>真氣 ${cost(k)}</small></span></button>`; }).join('');
   }
   if (!B.b.duel) { if (!V || !TK.lanes) V = { f: B.hp, m: s.hp, M: B.mhp }; vbar(); if (!lite) put('hint', TK.say > performance.now() ? $('hint').textContent : B.hint()); } else { $('mBar').style.width = s.hp / B.P.hp * 100 + '%'; put('mTxt', `氣血 ${s.hp} / ${B.P.hp}`); }
-  const qi = Math.floor(B.qi); $('qBar').style.width = qi + '%'; put('qTxt', '真氣 ' + qi); put('gTip', B.w === 'kettle' ? '順便添柴' : B.w === 'shell' ? '讓牠翻肚' : '擋住下一擊'); put('pTxt', `剩 ${s.pill} 顆`);
+  const qi = Math.floor(B.qi); $('qBar').style.width = qi + '%'; put('qTxt', '真氣 ' + qi); put('gTip', B.spell && B.gd ? '準備好了' : B.w === 'kettle' ? '順便添柴' : B.w === 'shell' ? '讓牠翻肚' : '擋住下一擊'); put('pTxt', `剩 ${s.pill} 顆`);
   put('mSt', B.mine()); const fs = B.foes(), weak = Object.keys(EL).find(k => EL[k].beat === B.b.el); put('fEl', `屬${EL[B.b.el].n}，怕${EL[weak].n}${fs ? '，' + fs : ''}`);
-  for (const b of $('mfs').querySelectorAll('[data-m]')) b.disabled = busy || qi < +b.dataset.c; $('aGuard').disabled = busy || TK.t < TK.gc; $('aPill').disabled = busy || s.pill < 1;
+  for (const b of $('mfs').querySelectorAll('[data-m]')) b.disabled = busy || qi < +b.dataset.c; $('aGuard').disabled = busy || (B.spell ? B.gd || WD.gc > 0 : TK.t < TK.gc); $('aPill').disabled = busy || s.pill < 1;
 }
 // 血條跟著畫面走：招式打中了才扣，不先洩漏結果。V 是血條現在顯示的氣血，演完再用 bui 對齊真正的數字
-let V = null; const PAU = () => !B || busy || B.over || B.wait || B.D || !$('coach').hidden || !$('nap').hidden || !$('sheet').hidden || !$('bh').hidden || (B.tide && B.vi !== B.tide.i);
+let V = null; const PAU = () => !B || busy || B.over || B.wait || B.D || !$('pre').hidden || !$('coach').hidden || !$('nap').hidden || !$('sheet').hidden || !$('bh').hidden || (B.tide && B.vi !== B.tide.i);
 function vbar() { const X = V.M || B.mhp; V.f = Math.max(0, Math.min(X, V.f)); V.m = Math.max(0, Math.min(B.P.hp, V.m)); $('fBar').style.width = V.f / X * 100 + '%'; $('fTxt').textContent = `${V.f} / ${X}`; $('mBar').style.width = V.m / B.P.hp * 100 + '%'; $('mTxt').textContent = `氣血 ${V.m} / ${B.P.hp}`; }
 function vhit(x, ms = 0) { const v = V, k = x.k; if (!v) return; const f = ['foe', 'pet', 'burn', 'dot', 'refl', 'scald'].includes(k) ? -1 : k === 'soak' ? 1 : 0, m = k === 'me' || k === 'prick' ? -1 : k === 'heal' ? 1 : 0; if (k === 'rise') v.f = B.hp; else if (k === 'win') v.f = 0; else if (!(x.d > 0) || !(f || m)) return; const go = () => { if (V !== v || !B) return; v.f += f * (x.d || 0); v.m += m * (x.d || 0); vbar(); }; ms ? setTimeout(go, calm ? ms / 3 : ms) : go(); }
 async function play(ev) {
@@ -2213,12 +2298,12 @@ async function play(ev) {
 function finish(b) {
   const s = A.s, e = b.e; $('battle').hidden = true; B = null; if (b.tide) return tideEnd(b);
   if (b.over === 'flee') { gone(e); scan(); hud(); save(true); return sheet('讓牠溜了', `<img class="hero" src="${pic(b.key)}" alt=""><p>${b.b.n}${b.loot ? `帶著你的 ${b.loot} 靈石` : ''}鑽進霧裡。下次趁早下重手。</p><div class="act"><button class="main" data-x>可惡</button></div>`); }
-  if (b.over === 'lose') { s.hp = Math.max(1, Math.round(Rules.stats(s).hp * .35)); hud(); save(true); return sheet('被打退了', `<img class="hero" src="${pic(b.key)}" alt=""><p>${b.b.n}把你趕了出來。東西沒丟，氣血剩三成。</p><p>走一段路會回復氣血，${b.b.duel ? '再來一次，你會更熟。' : '換個相剋的劍式，或牠一閃光就往旁邊劃。'}</p><div class="act"><button class="main" data-x>調息</button></div>`); }
+  if (b.over === 'lose') { s.hp = Math.max(1, Math.round(Rules.stats(s).hp * .35)); hud(); save(true); return sheet('被打退了', `<img class="hero" src="${pic(b.key)}" alt=""><p>${b.b.n}把你趕了出來。東西沒丟，氣血剩三成。</p><p>走一段路會回復氣血，${b.b.duel ? '再來一次，你會更熟。' : b.spell ? '換個相剋的劍式，或先按護體再拼長的字。' : '換個相剋的劍式，或牠一閃光就往旁邊劃。'}</p><div class="act"><button class="main" data-x>調息</button></div>`); }
   s.beasts[b.key] = (s.beasts[b.key] || 0) + 1; dayLog().b++; if (e.place) { const k = s.slain[e.id]; s.slain[e.id] = { d: today(), n: (k ? k.n : 0) + 1 }; } else gone(e);
   const xp = Math.round((14 + b.lv * 6) * (b.b.boss ? 2.2 : 1)), up = exp(xp), pu = petUps(Pets.train(s, xp * .5)), fresh = A.newB === b.key || s.beasts[b.key] === 1, out = Rules.loot(s, e.id + today() + s.beasts[b.key], b.b.boss ? 3 : b.last?.tier ?? (b.b.duel ? 1 : 0)), money = Rules.coin(b.lv, b.b.boss) + (b.last?.back || 0) + b.loot; s.stone += money; out[0].n += money; out[0].m = b.loot ? `連同搶回來的 ${b.loot}` : '';
   qhit('beast'); if (b.b.boss) qhit('boss'); if (b.b.duel) { s.duels++; qhit('duel'); } scan(); hud(); save(true);
   const c = e.place && A.ents.find(x => x.id === e.id);
-  sheet(b.b.duel === 'gift' ? `${b.b.n}跟你交了朋友` : b.b.duel ? `贏了${b.b.n}` : `斬了${b.b.n}`, `<img class="hero" src="${pic('strike')}" alt=""><p>修為加 ${xp}${up ? `，突破到第 ${s.lv} 重，${Rules.realm(s.lv)}` : ''}。${pu}${fresh ? `<br>圖鑑記下了${b.b.n}。` : ''}</p>${out.map(lootLi).join('')}<div class="act">${c?.show?.startsWith('chest') ? '<button class="main" id="nx">開牠守著的寶箱</button>' : '<button class="main" data-x>收劍</button>'}</div>`); if ($('nx')) $('nx').onclick = () => { close(); open(c); };
+  sheet(b.b.duel === 'gift' ? `${b.b.n}跟你交了朋友` : b.b.duel ? `贏了${b.b.n}` : `斬了${b.b.n}`, `<img class="hero" src="${pic('strike')}" alt=""><p>修為加 ${xp}${up ? `，突破到第 ${s.lv} 重，${Rules.realm(s.lv)}` : ''}。${pu}${fresh ? `<br>圖鑑記下了${b.b.n}。` : ''}</p>${wordSum(b)}${out.map(lootLi).join('')}<div class="act">${c?.show?.startsWith('chest') ? '<button class="main" id="nx">開牠守著的寶箱</button>' : '<button class="main" data-x>收劍</button>'}</div>`); if ($('nx')) $('nx').onclick = () => { close(); open(c); };
 }
 
 /* ---------- 面板 ---------- */
@@ -2339,9 +2424,10 @@ notes(); requestAnimationFrame(frame);
 // 手指劃劍：計時、讀手指、把打中的樣子演出來。規則在 game-battle.js
 // 時間單位是秒，只在能打的時候走；開著說明、切到別的 App、移動太快、放功法時都停著
 const TK = { t: 0, k: 1, next: 0, pet: 0, gd: 0, gc: 0, dg: false, lanes: 0, last: 0, say: 0, up: false, vi: 0, st: 0, tel: -9, miss: 0 };
-function rtStart(b) { b.combo = 0; b.tel = null; b.gd = false; Object.assign(TK, { t: 0, next: 1.2 + b.gap, pet: 1.6, gd: 0, gc: 0, dg: false, lanes: 0, last: performance.now(), say: 0, up: false, vi: b.vi, st: 0, tel: -9, miss: 0, act: performance.now() }); $('nap').hidden = true; V = null; arena.sw = arena.dg = null; arena.fxs = 0; ST.id = null; TR.length = 0; }
+function rtStart(b) { b.combo = 0; b.tel = null; b.gd = false; Object.assign(TK, { t: 0, next: 1.2 + b.gap, pet: 1.6, gd: 0, gc: 0, dg: false, lanes: 0, last: performance.now(), say: 0, up: false, vi: b.vi, st: 0, tel: -9, miss: 0, act: performance.now() }); $('nap').hidden = true; b.spell = false; V = null; arena.sw = arena.dg = null; arena.fxs = 0; ST.id = null; TR.length = 0; }
 function rtTick(now) {
   const b = B; if (!b || (b.b.duel && !b.tide)) return; const gone = now - TK.last; TK.last = now;
+  if (b.spell) { if (!PAU()) TK.t += Math.min(.25, gone / 1000); return; } // 拼字沒有倒數，只記拼多快
   if (PAU()) { if (!busy) TK.up = false; if (b.tel && !busy) { b.tel = null; arena.fxo = 0; } return; }
   if (!TK.up || gone > 600) { TK.up = true; b.tel = null; arena.fxo = TK.lanes ? arena.fxo : 0; TK.next = Math.max(TK.next, TK.t + b.lead + .9); if (gone > 600) { ST.id = null; told('接著打'); } } // 剛回來，先讓你看清楚
   if (gone > 600) TK.act = now;
@@ -2372,17 +2458,17 @@ async function useArt(k) {
   const b = B; if (PAU()) return; const ev = b.cast(k); if (ev[0]?.k === 'no') return told(ev[0].m); busy = true; qhit('mf'); if (!V) V = { f: b.hp, m: A.s.hp, M: b.mhp }; TK.lanes++; bui();
   try { await play(ev); } catch (e) { if (e !== 'quit') throw e; } finally { if (!B || B === b) { busy = false; if (B) TK.lanes--; } } if (B === b) { b.lt = Math.max(b.lt, performance.now() - 300); settle(b); if (B === b) bui(); }
 }
-function useGuard() { if (PAU() || TK.gc) return; B.guard(); TK.gd = TK.t + 1.4; TK.gc = TK.t + 3.4; arena.pop('護體', 0, '#9fe0ea'); bui(1); }
+function useGuard() { if (PAU() || (B.spell ? B.gd || WD.gc : TK.gc)) return; if (B.spell) { B.guard(); B.gd = true; WD.gc = 3; told('護體準備好了，擋牠下一擊', 1100); return bui(1); } B.guard(); TK.gd = TK.t + 1.4; TK.gc = TK.t + 3.4; arena.pop('護體', 0, '#9fe0ea'); bui(1); }
 function usePill() { if (PAU()) return; const ev = B.pill(); if (ev[0]?.k === 'no') return told(ev[0].m); lane(ev); }
 const press = (id, f) => { const e = $(id); e.addEventListener('pointerdown', ev => { const b = ev.target.closest('button'); if (b && !b.disabled) { b._p = performance.now(); f(b); } }); e.addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b || b.disabled) return; if (b._p && performance.now() - b._p < 900) { b._p = 0; return; } f(b); }); }; // 手指一碰就算
 press('mfs', b => b.dataset.m && useArt(b.dataset.m)); press('aGuard', useGuard); press('aPill', usePill);
 press('arts', b => { if (B && !busy && b.dataset.a) { A.s.art = b.dataset.a; bui(); } });
 $('aRun').onclick = () => { if (busy && !B?.D) return; duStop(); busy = false; $('battle').hidden = true; const b = B; B = null; if (b?.tide) { b.over = 'run'; return tideEnd(b); } banner('走為上策，改日再來'); hud(); save(true); };
 let coached = null; function coach(f) { coached = f; $('coach').hidden = false; }
-$('cGo').onclick = () => { $('coach').hidden = true; if (A.s) { A.s.ways.swipe = 1; save(); } const f = coached; coached = null; f?.(); }; $('aHow').onclick = () => { if (B && !busy && !B.D) { if (B.tel) { B.tel = null; arena.fxo = 0; } coach(null); } };
+$('cGo').onclick = () => { $('coach').hidden = true; if (A.s) { A.s.ways[B?.spell ? 'spell' : 'swipe'] = 1; save(); } const f = coached; coached = null; f?.(); }; $('aHow').onclick = () => { if (B && !busy && !B.D) { if (B.tel) { B.tel = null; arena.fxo = 0; } coach(null); } };
 /* ---------- 手指 ---------- */
 const ST = { id: null }, TR = [], FAR = 52; // 劃超過 52 點算一劍；手指不放開，來回劃也算
-const zone = $('battle'), off = e => e.target.closest?.('button,#coach,#bh,#fWay');
+const zone = $('battle'), off = e => e.target.closest?.('button,#coach,#pre,#bh,#fWay,#wheel');
 zone.addEventListener('touchstart', e => { if (!off(e) && e.cancelable) e.preventDefault(); }, { passive: false }); zone.addEventListener('touchmove', e => { if (e.cancelable) e.preventDefault(); }, { passive: false });
 for (const k of ['gesturestart', 'dblclick', 'contextmenu', 'selectstart']) zone.addEventListener(k, e => e.preventDefault());
 zone.addEventListener('pointerdown', () => { TK.act = performance.now(); if (!$('nap').hidden) { $('nap').hidden = true; TK.up = false; } }, true);
@@ -2404,7 +2490,7 @@ function poke(x, y) { if (!B || busy || B.D) return; const q = $('arena').getBou
 function stroke(S, v, x, y) {
   const b = B, { ux, uy } = S; if (!b) return; const side = Math.abs(ux) > Math.abs(uy), dir = side ? ux < 0 ? 'l' : 'r' : uy < 0 ? 'u' : 'd';
   if (b.D) { if (b.D.k === 'rps') duPress({ d: 0, l: 1, r: 1, u: 2 }[dir]); else if (b.D.k === 'react' || b.D.k === 'tug') duPress(1); return; } // 比試也能用劃的
-  if (PAU()) return; const now = performance.now(); if (b.tel && side && !TK.dg) { if (S.t0 >= TK.tel - 40) { TK.dg = true; arena.dg = { a: now, d: dir }; told('閃開了，馬上反擊！', 700); return; } told('放開手指，再往旁邊劃', 600); }
+  if (PAU() || b.spell) return; const now = performance.now(); if (b.tel && side && !TK.dg) { if (S.t0 >= TK.tel - 40) { TK.dg = true; arena.dg = { a: now, d: dir }; told('閃開了，馬上反擊！', 700); return; } told('放開手指，再往旁邊劃', 600); }
   if (now - b.lt < 140) return; const q = Math.max(0, Math.min(1, v - .2)); slash(b.swipe(q, dir, now), Math.atan2(uy, ux), q);
 }
 function slash(ev, ang, q) { // 一劍的樣子，不用等
@@ -2423,6 +2509,79 @@ function trail(now) { // 手指劃過的劍光
   const cv = $('blade'), g = cv.getContext('2d'), d = Math.min(2, devicePixelRatio || 1), w = innerWidth, h = innerHeight; while (TR.length && now - TR[0].t > 170) TR.shift(); if (!TR.length && !cv._on) return; if (cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); }
   g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h); cv._on = TR.length > 1; if (TR.length < 3) return; const n = TR.length, z = cv.getBoundingClientRect(), c = EL[A.s.art].c;
   for (const [k, col, a] of [[15, c, .45], [9, c, .9], [4.5, '#ffffff', 1]]) { const L = [], R = []; for (let i = 0; i < n; i++) { const p = TR[i], o = TR[Math.max(0, i - 1)], e = TR[Math.min(n - 1, i + 1)], dx = e.x - o.x, dy = e.y - o.y, m = Math.hypot(dx, dy) || 1, r = k * (i / (n - 1)) ** .8 * (1 - Math.max(0, i / (n - 1) - .85) * 5) * (1 - (now - p.t) / 190); L.push([p.x - z.left - dy / m * r, p.y - z.top + dx / m * r]); R.unshift([p.x - z.left + dy / m * r, p.y - z.top - dx / m * r]); } g.globalAlpha = a; g.fillStyle = col; g.beginPath(); for (const q of [...L, ...R]) g.lineTo(q[0], q[1]); g.fill(); } g.globalAlpha = 1;
+}
+
+// 拼字打法：看中文，把字母連成英文單字，拼對就出劍。規則在 game-words.js 和 Battle.word()
+// 沒有倒數，拼完一個字牠才會動一次；拼得快、沒拼錯，就能閃開牠
+const WD = { w: '', L: [], on: [], miss: 0, tip: 0, t: 0, busy: null, log: [], gc: 0, last: [], dark: -1, pid: null, done: false };
+/* ---------- 選打法 ---------- */
+function pre(b, go) { // 開打前選，記住上次選的
+  const s = A.s; $('preN').textContent = b.tide ? `妖潮，還有 ${b.tide.L.length - b.tide.i} 隻` : `${b.b.n}　第 ${b.lv} 重`; $('pSwipe').className = s.bm === 'spell' ? 'btn' : 'main'; $('pSpell').className = s.bm === 'spell' ? 'main' : 'btn'; $('pre').hidden = false; $('pBook').textContent = `單字書　${Words.met(s).length} / ${Words.all.length}`;
+  const f = m => () => { if (B !== b) return; s.bm = m; b.spell = m === 'spell'; $('pre').hidden = true; kitMode(b.spell); if (b.spell) wordStart(); bui(); const k = b.spell ? 'spell' : 'swipe', n = () => wayBtn(1); if (!s.ways[k]) coach(n); else n(); }; $('pSwipe').onclick = f('swipe'); $('pSpell').onclick = f('spell');
+}
+$('pBook').onclick = () => wordBook(); $('preX').onclick = () => $('aRun').onclick();
+function kitMode(on) { $('battle').classList.toggle('sp', on); $('spell').hidden = !on; const to = on ? $('wG') : document.querySelector('#kit .moves'); if ($('aGuard').parentNode !== to) { to.append($('aGuard'), $('aPill')); } arena.size(); }
+/* ---------- 出題 ---------- */
+function wordStart() { Object.assign(WD, { w: '', busy: null, log: [], gc: 0, last: [], done: false }); speakWake(); wordNew(); }
+function wordNew() {
+  const s = A.s, b = B, air = b.air || b.intent === 'rise'; let w = ''; for (let i = 0; i < 6; i++) { w = Words.pick(s, Math.random, Date.now(), { min: air ? 6 : 3, last: WD.last }); if (b.w !== 'read' || !b.seen.includes(w.length)) break; }
+  WD.last = [w, ...WD.last].slice(0, 6); Object.assign(WD, { w, L: Words.mix(w, Math.random), on: [], miss: 0, tip: 0, t: TK.t, done: false, dark: b.w === 'dark' && !b.stun ? Math.floor(Math.random() * w.length) : -1 }); $('wQ').className = ''; wordDraw(1);
+}
+function wordDraw(all) {
+  const W = WD, n = W.w.length; if (all) { // 字母排成一圈
+    $('wZh').textContent = WORDS[W.w].zh; const R = 50 - (n > 9 ? 11 : n > 6 ? 12.5 : 15), z = n > 9 ? 40 : n > 7 ? 44 : 50; $('wheel').style.setProperty('--z', z + 'px');
+    $('wLs').innerHTML = W.L.map((c, i) => { const a = i / n * Math.PI * 2 - Math.PI / 2; return `<button data-i="${i}" style="left:${(50 + Math.cos(a) * R).toFixed(1)}%;top:${(50 + Math.sin(a) * R).toFixed(1)}%">${c}</button>`; }).join('');
+  }
+  $('wLs').querySelectorAll('button').forEach((e, i) => { const k = W.on.indexOf(i); e.className = k >= 0 ? 'on' : ''; e.textContent = i === W.dark && k < 0 ? '?' : W.L[i]; e.setAttribute('aria-pressed', k >= 0); });
+  $('wB').innerHTML = W.w.split('').map((c, i) => `<i class="${i < W.tip ? 'tip' : ''}">${W.done ? c : W.on[i] != null ? W.L[W.on[i]] : i < W.tip ? c : ''}</i>`).join(''); wordLine();
+}
+function wordLine(x, y) { const q = $('wheel').getBoundingClientRect(), P = WD.on.map(i => { const e = $('wLs').children[i]; return e ? `${parseFloat(e.style.left)},${parseFloat(e.style.top)}` : ''; }); if (x != null && P.length) P.push(`${(x - q.left) / q.width * 100},${(y - q.top) / q.height * 100}`); $('wP').setAttribute('points', P.join(' ')); }
+const wordOff = () => PAU() || WD.done || !B?.spell;
+function wordAdd(i) { // 加一個字母；碰前一個字母是退回去
+  const o = WD.on, k = o.indexOf(i); if (k >= 0) { if (k === o.length - 2) { o.pop(); wordDraw(); } return; } if (o.length >= WD.w.length) return; o.push(i); if (i === WD.dark) WD.dark = -1; wordDraw(); if (o.length === WD.w.length) wordTry();
+}
+function wordTry() {
+  const W = WD, t = W.on.map(i => W.L[i]).join(''), s = A.s; if (t === W.w) return wordHit();
+  $('wQ').className = 'bad'; setTimeout(() => { if (WD.w === W.w && !WD.done) $('wQ').className = ''; }, 420); W.on = []; W.pid = null;
+  if (WORDS[t] || WORDALT.includes(t)) told(WORDS[t] ? `${t} 是「${WORDS[t].zh}」，再想想` : `${t} 也是一個字，這題不是它`, 1900); else { W.miss++; if (W.miss === 1) Words.miss(s, W.w, Date.now()); told(W.miss > 1 ? '想不起來就按「提示」' : '順序不對，再試一次', 1700); } wordDraw();
+}
+function wordHit() {
+  const W = WD, b = B, s = A.s, n = W.w.length, good = !W.miss && !W.tip, fast = good && TK.t - W.t <= Words.par(n); W.done = true; W.pid = null; const first = Words.mark(s, W.w, good, Date.now()); W.log.push([W.w, good]); qhit('word'); $('wQ').className = 'good'; $('wZh').textContent = `${W.w}　${WORDS[W.w].zh}`; wordDraw(); speakWord(W.w); if (first) told('新單字，收進單字書', 1200);
+  const go = async () => { if (W.busy) await W.busy; if (B === b && !b.over) await wordTurn(b, n, { miss: W.miss, hint: W.tip, fast }, good); }; const p = go(); W.busy = p; p.finally(() => { if (W.busy === p) W.busy = null; }); setTimeout(() => { if (B === b && !b.over && W.done) { wordNew(); save(); } }, calm ? 700 : 1150);
+}
+async function wordTurn(b, n, o, good) { // 你出劍 → 靈寵 → 牠
+  const live = () => B === b && !b.over, free = async () => { while (live() && (PAU() || TK.lanes)) await wait(60); return live(); };
+  if (!await free()) return; const ev = b.word(n, o), c = ev.find(x => x.k === 'foe')?.tag === 'crit'; b.lt = performance.now(); if (c) qhit('crit'); await lane(ev); if (!await free()) return;
+  if (b.pets.length || b.burn > 0) { await lane(b.petBeat()); if (!await free()) return; } await wordFoe(b, good && o.fast, good);
+}
+async function wordFoe(b, dodge, half) {
+  if (B !== b || b.over) return; const q = { g: !!b.gd, d: dodge && b.lunge, h: half }; if (b.lunge) { const t0 = performance.now(), big = b.intent !== 'hit', D = calm ? 220 : big ? 760 : 560; for (let u = 0; u < 1 && B === b && !b.over;) { u = Math.min(1, (performance.now() - t0) / D); b.tel = { u, big }; if (u > .8) arena.fxo = -arena.w * .28 * (u - .8) / .2; await new Promise(r => requestAnimationFrame(r)); } if (B !== b) return; b.tel = null; if (q.d) arena.dg = { a: performance.now(), d: 'l' }; }
+  const ev = b.beat(q); b.gd = false; if (WD.gc > 0) WD.gc--; await lane(ev); if (B === b) bui();
+}
+/* ---------- 提示、換字 ---------- */
+$('wHint').onclick = () => { if (wordOff()) return; const W = WD; if (W.tip >= W.w.length - 1) return; W.tip++; const on = []; for (let j = 0; j < W.tip; j++) on.push(W.L.findIndex((c, i) => c === W.w[j] && !on.includes(i))); W.on = on; if (on.includes(W.dark)) W.dark = -1; if (W.tip === 1) Words.miss(A.s, W.w, Date.now()); wordDraw(); };
+$('wSkip').onclick = async () => { if (wordOff() || TK.lanes) return; const b = B, W = WD; W.done = true; Words.skip(A.s, W.w, Date.now()); W.log.push([W.w, false]); $('wQ').className = 'skip'; $('wZh').textContent = `${W.w}　${WORDS[W.w].zh}`; wordDraw(); speakWord(W.w); await wait(1100); if (B !== b || b.over) return; await wordFoe(b, false, false); if (B === b && !b.over) wordNew(); };
+$('wSay').onclick = () => { if (WD.w) speakWord(WD.w) || told('這支手機沒有英文語音', 1500); };
+/* ---------- 手指連字母，也可以一個一個點 ---------- */
+const wordAt = (x, y, k = 1) => { const q = $('wheel').getBoundingClientRect(); let b = -1, d = 27 * k; for (const e of $('wLs').children) { const z = Math.hypot(q.left + parseFloat(e.style.left) / 100 * q.width - x, q.top + parseFloat(e.style.top) / 100 * q.height - y); if (z < d) { d = z; b = +e.dataset.i; } } return b; };
+$('wheel').addEventListener('pointerdown', e => { if (wordOff()) return; const i = wordAt(e.clientX, e.clientY, 1.2); if (i < 0) return; e.preventDefault(); try { $('wheel').setPointerCapture(e.pointerId); } catch { } const o = WD.on, k = o.indexOf(i); WD.pid = e.pointerId; WD.x = e.clientX; WD.y = e.clientY; WD.tap = performance.now(); if (k >= 0 && k >= WD.tip) { o.length = k + 1; WD.re = k; wordDraw(); } else if (k < 0) { WD.re = -1; wordAdd(i); } });
+$('wheel').addEventListener('pointermove', e => { if (e.pointerId !== WD.pid || wordOff()) return; const n = Math.max(1, Math.ceil(Math.hypot(e.clientX - WD.x, e.clientY - WD.y) / 12)), x0 = WD.x, y0 = WD.y; for (let j = 1; j <= n && !WD.done && WD.pid != null; j++) { const i = wordAt(x0 + (e.clientX - x0) * j / n, y0 + (e.clientY - y0) * j / n, .92); if (i >= 0 && i !== WD.on[WD.on.length - 1]) { WD.re = -1; wordAdd(i); } } WD.x = e.clientX; WD.y = e.clientY; if (WD.pid != null && !WD.done) wordLine(e.clientX, e.clientY); });
+const wordUp = e => { if (e.pointerId !== WD.pid) return; WD.pid = null; if (WD.re >= 0 && !WD.done && performance.now() - WD.tap < 400) { WD.on.length = WD.re; wordDraw(); } else wordLine(); }; $('wheel').addEventListener('pointerup', wordUp); $('wheel').addEventListener('pointercancel', wordUp); // 再點一次已經連上的字母，就從那裡拿掉
+$('wheel').addEventListener('click', e => { if (e.detail) return; const b = e.target.closest('[data-i]'); if (b && !wordOff()) wordAdd(+b.dataset.i); }); // 鍵盤選到按鈕時
+addEventListener('keydown', e => { if (!B?.spell || wordOff() || e.metaKey || e.ctrlKey) return; if (e.key === 'Backspace') { if (WD.on.length > WD.tip) { WD.on.pop(); wordDraw(); } } else if (/^[a-z]$/i.test(e.key)) { const i = WD.L.findIndex((c, j) => c === e.key.toLowerCase() && !WD.on.includes(j)); if (i >= 0) wordAdd(i); } });
+/* ---------- 唸英文 ---------- */
+let voice; const findVoice = () => { const L = window.speechSynthesis?.getVoices?.() || []; return voice = L.find(v => /^en[-_]US/i.test(v.lang) && /samantha|ava|allison|google/i.test(v.name)) || L.find(v => /^en[-_]US/i.test(v.lang)) || L.find(v => /^en/i.test(v.lang)) || null; };
+function speakWake() { try { findVoice(); const u = new SpeechSynthesisUtterance(' '); u.volume = 0; u.lang = 'en-US'; speechSynthesis.speak(u); } catch { } } // 手機要先在按鈕裡出過聲，之後才准自己唸
+function speakWord(w) { if (!window.speechSynthesis) return false; try { if (!voice) findVoice(); if (!voice && speechSynthesis.getVoices().length) return false; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(w); u.lang = 'en-US'; if (voice) u.voice = voice; u.rate = .85; speechSynthesis.speak(u); return true; } catch { return false; } }
+/* ---------- 單字書、打完的整理 ---------- */
+const wordSum = b => { if (!b.spell || !WD.log.length) return ''; const ok = WD.log.filter(x => x[1]).length, bad = [...new Set(WD.log.filter(x => !x[1]).map(x => x[0]))]; return `<p>這一場拼了 ${WD.log.length} 個字，${ok} 個一次就對。${bad.length ? `再記一下：${bad.slice(0, 6).map(w => `<b>${w}</b> ${WORDS[w].zh}`).join('、')}。` : ''}</p>`; };
+let bookT = 'all';
+function wordBook(t = bookT) {
+  bookT = t; const s = A.s, met = Words.met(s), kn = new Set(Words.known(s)), bad = Object.keys(s.wd).filter(w => WORDS[w] && s.wd[w][0] < 2), due = Words.due(s), next = Words.GOAL.find(g => g > met.length), L = (t === 'bad' ? bad : t === 'all' ? met : met.filter(w => WORDS[w].th === t)).slice().sort(), ths = [...new Set(WORDSETS.map(x => x[0]))], noV = window.speechSynthesis?.getVoices?.().length && !findVoice() || !window.speechSynthesis;
+  sheet('單字書', `<div class="nums"><div><b>${met.length} / ${Words.all.length}</b>拼對過</div><div><b>${kn.size}</b>記熟了</div><div><b>${bad.length}</b>要再記</div></div>${due > 0 ? `<div class="act"><button class="main" id="wGet">領 ${due} 份獎勵</button></div>` : next ? `<p>再收 ${next - met.length} 個字，有 ${40 + 30 * s.wr} 靈石。</p>` : ''}
+  <div class="dexf" role="group" aria-label="篩選">${[['all', '全部'], ['bad', '要再記'], ...ths.map(x => [x, x])].map(([k, n]) => `<button data-f="${k}" class="${k === t ? 'on' : ''}" aria-pressed="${k === t}">${n}</button>`).join('')}</div>${noV ? '<p>這支手機沒有英文語音，只能看字。</p>' : '<p>點單字會唸給你聽。拼錯的字過一陣子會再出現。</p>'}
+  <div class="wbk">${L.map(w => `<button data-w="${w}"><b>${w}</b><span>${WORDS[w].zh}</span><i>${kn.has(w) ? '熟' : ''}</i></button>`).join('') || `<p>${t === 'bad' ? '沒有要再記的字。' : '還沒有字。用「拼字」打一場，拼對的字會收進來。'}</p>`}</div>`);
+  for (const b of $('shB').querySelectorAll('[data-f]')) b.onclick = () => wordBook(b.dataset.f); for (const b of $('shB').querySelectorAll('[data-w]')) b.onclick = () => speakWord(b.dataset.w); if ($('wGet')) $('wGet').onclick = () => { const c = Words.claim(s); save(true); hud(); wordBook(t); banner(`領到 ${c} 靈石`); };
 }
 
 // 比試：不靠扣血分勝負的打法。全部跟著畫面的時間走，切到別的 App 會自己停
@@ -2474,7 +2633,7 @@ const RUN = { // 每一回合回傳過不過
 };
 // 第一次遇到一種打法，先說明
 function teach(k, again) {
-  const s = A.s, [n, h] = DUELS[k] ? [DUELS[k].n, DUELS[k].h] : WAYS[k] || []; if (!n || (s.ways[k] && !again)) return Promise.resolve(); s.ways[k] = 1;
+  const s = A.s, [n, h] = DUELS[k] ? [DUELS[k].n, DUELS[k].h] : WAYS[k] ? [WAYS[k][0], B?.spell && WAYS2[k] || WAYS[k][1]] : []; if (!n || (s.ways[k] && !again)) return Promise.resolve(); s.ways[k] = 1;
   return new Promise(ok => { sheet(`打法：${n}`, `<p>${h}。</p>${DUELS[k] && !['gift', 'quiz'].includes(k) ? `<p>${DUELS[k].need > 1 ? '要連過好幾關' : '過一關就贏'}，失手幾次還沒關係。帶著靈寵多一次機會。</p>` : ''}<div class="act"><button class="main" data-x>知道了</button></div>`); A.onclose = ok; });
 }
 async function duel(k, o = {}) { // 跑完一場比試，回傳贏沒贏
@@ -2673,7 +2832,7 @@ function tideEnd(b) { // 打完、遁走或被打退，都從這裡結帳
   if (win) tideOver(); scan(); hud(); save(true); tideChip(); const n = [...new Set(fresh)];
   const gain = `${xp ? `修為加 ${xp}${up ? `，突破到第 ${s.lv} 重，${Rules.realm(s.lv)}` : ''}。${pu}` : ''}${n.length ? `<br>圖鑑記下了${n.join('、')}。` : ''}`;
   if (!win && !dead.length && b.over === 'run') return banner('先退一步\n時間到之前，隨時可以回來打');
-  sheet(win ? '打退妖潮' : b.over === 'run' ? '先退一步' : '被打退了', `<img class="hero" src="${pic(win ? 'strike' : b.vis || b.key)}" alt=""><p>${win ? `這一場打倒 ${dead.length} 隻，霧裡安靜下來了。` : `打倒了 ${dead.length} 隻，還剩 ${Tide.left(o)} 隻。${b.over === 'lose' ? '東西沒丟，氣血剩三成。' : ''}時間到之前，可以回來接著打。`}</p><p>${gain}</p>${out.map(lootLi).join('')}<div class="act"><button class="main" data-x>${win ? '收劍' : '調息'}</button></div>`);
+  sheet(win ? '打退妖潮' : b.over === 'run' ? '先退一步' : '被打退了', `<img class="hero" src="${pic(win ? 'strike' : b.vis || b.key)}" alt=""><p>${win ? `這一場打倒 ${dead.length} 隻，霧裡安靜下來了。` : `打倒了 ${dead.length} 隻，還剩 ${Tide.left(o)} 隻。${b.over === 'lose' ? '東西沒丟，氣血剩三成。' : ''}時間到之前，可以回來接著打。`}</p><p>${gain}</p>${wordSum(b)}${out.map(lootLi).join('')}<div class="act"><button class="main" data-x>${win ? '收劍' : '調息'}</button></div>`);
 }
 $('bT').onclick = tideSheet;
 
@@ -2708,7 +2867,7 @@ function navSheet() {
 async function navPlan(to, by) {
   const s = A.s; if (!navReady(() => navPlan(to, by))) return; by ||= s.navby || 'foot'; const g = ++navGen, d = Geo.dist(to, A.pos), B = Nav.BY[by];
   const head = `<div class="tabs">${Object.entries(Nav.BY).map(([k, v]) => `<button data-by="${k}" class="${k === by ? 'on' : ''}">${v.n}</button>`).join('')}</div>`, show = h => { sheet(to.n, head + h + NAVBY); for (const b of $('shB').querySelectorAll('[data-by]')) b.onclick = () => navPlan(to, b.dataset.by); };
-  if (d > B.max) return show(`<p>直線就有 ${Geo.fmt(d)}，${B.n}太遠了。${by === 'foot' ? '可以改成騎車或開車，或坐車到附近再開始導航。' : by === 'bike' ? '可以改成開車，或坐車到附近再開始導航。' : '坐車到附近再開始導航會比較好。'}</p>`);
+  if (d > B.max) return show(`<p>直線就有 ${Geo.fmt(d)}，${B.v}太遠了。${by === 'foot' ? '可以改成腳踏車或開車，或坐車到附近再開始導航。' : by === 'bike' ? '可以改成開車，或坐車到附近再開始導航。' : '坐車到附近再開始導航會比較好。'}</p>`);
   show('<p>正在找路…</p>'); let R = null, err; try { await navCfg(); if (!NavSvc.on) throw new Error('off'); R = await Nav.route(A.pos, to, by); } catch (e) { err = e.message; }
   if (g !== navGen || $('sheet').hidden) return; if (!R) return show(`<p>${err === 'off' ? '路線服務暫時停用，其他功能都能照常玩。' : err === 'noroute' ? '找不到走得到的路，換一個附近的地點試試。' : '路線服務沒有回應，等一下再試。'}</p><div class="act"><button class="btn" data-x>關閉</button></div>`);
   s.navby = by; if (B.car) {
@@ -2721,7 +2880,7 @@ async function navPlan(to, by) {
   const n = navCount(R.tot);
   show(`<div class="nums"><div><b>${navM(R.tot)}</b>路程</div><div><b>${navT(R.sec)}</b>大約</div><div><b>${n}</b>沿路多的妖怪寶箱</div></div>
   <label class="sw"><input type="checkbox" id="nV" ${s.navv ? 'checked' : ''}><span><b>用講的提醒轉彎</b><small>快到路口時出聲，不用一直看螢幕</small></span></label>
-  <p>自己走到或騎到，有到達獎。騎車、坐車時只顯示路線，停好才能打妖怪。</p><p>這裡不會算即時路況，路線也可能和現場不同，請照現場的標誌走。</p><div class="act"><button class="btn" id="nB">換個地方</button><button class="main" id="nS">出發</button></div>`);
+  <p>自己走到或騎腳踏車到，有到達獎。移動中只顯示路線，停好才能打妖怪。</p><p>這裡不會算即時路況，路線也可能和現場不同，請照現場的標誌走。</p><div class="act"><button class="btn" id="nB">換個地方</button><button class="main" id="nS">出發</button></div>`);
   $('nV').onchange = e => { s.navv = e.target.checked ? 1 : 0; save(); }; $('nB').onclick = navSheet; $('nS').onclick = () => navStart(to, by, R);
 }
 /* ---------- 出發、沿路的東西、到達 ---------- */
@@ -2736,7 +2895,7 @@ function navDrops(nav, n, k0 = 0) {
 function navStart(to, by, R) {
   const s = A.s, D = navDay(), T = { n: to.n, lat: to.lat, lng: to.lng }; s.navh = [T, ...s.navh.filter(p => Geo.dist(p, T) > 30)].slice(0, 6);
   s.nav = { id: Date.now().toString(36), to: T, by, ...R, m: 0, walk: 0, re: 0, L: [] }; navLoad(); const car = Nav.BY[by].car, n = car ? 0 : navCount(R.tot); s.nav.L = navDrops(s.nav, n); D.n += n; A.navAuto = A.mode === 'spirit'; A.follow = true; map.track = null; if (car) map.z = 15.6; else if (map.z < 15) map.z = 16.3; map.center(A.pos);
-  close(); awake(); save(true); if (car && A.mode === 'real') { A.rider = false; A.gate.drive(true); gateSee(); } navSay(`出發，${Nav.BY[by].n}到${to.n}，全程${navM(R.tot)}${car ? '。請看路牌，小心開車' : ''}`); scan(); navSee(A.pos); if (!navigator.wakeLock && A.mode === 'real') banner('這支手機不能自動保持螢幕亮著\n到「設定」把自動鎖定改成永不');
+  close(); awake(); save(true); if (car && A.mode === 'real') { A.rider = false; A.gate.drive(true); gateSee(); } navSay(`出發，${Nav.BY[by].v}到${to.n}，全程${navM(R.tot)}${car ? '。請看路牌，小心開車' : ''}`); scan(); navSee(A.pos); if (!navigator.wakeLock && A.mode === 'real') banner('這支手機不能自動保持螢幕亮著\n到「設定」把自動鎖定改成永不');
 }
 function navLoad() { const v = A.s?.nav; A.nav = null; if (v) try { A.nav = { P: Nav.line(v.g), d: 0, off: 0, offT: 0, ask: Date.now(), said: {}, arr: false }; if (v.by === 'car' && !v.park && A.mode === 'real') A.gate.drive(true); if (A.nav.P.length < 2) throw 0; } catch { A.s.nav = null; A.nav = null; } navDraw(); }
 function navStop() { const s = A.s; if (A.gate?.lock) { A.gate.lock = false; A.gate.slow = 0; } s.nav = null; A.nav = null; A.navAuto = false; if (A.src?.sim || A.mode === 'spirit') A.src.target = null; try { speechSynthesis.cancel(); } catch { } navDraw(); awake(); scan(); save(true); }
@@ -2769,7 +2928,7 @@ function navDraw() {
 }
 function navNow() {
   const s = A.s, v = s.nav, i = Nav.next(v.st, v.m);
-  sheet(v.to.n, `<p>還有 ${navM(Math.max(0, v.tot - v.m))}，${Nav.BY[v.by].n}大約 ${navT(v.sec * Math.max(0, v.tot - v.m) / Math.max(1, v.tot))}。</p>
+  sheet(v.to.n, `<p>還有 ${navM(Math.max(0, v.tot - v.m))}，${Nav.BY[v.by].v}大約 ${navT(v.sec * Math.max(0, v.tot - v.m) / Math.max(1, v.tot))}。</p>
   <div class="act">${A.mode === 'spirit' ? `<button class="main" id="nA">${A.navAuto ? '先停在這裡' : '沿路線走'}</button>` : ''}<button class="btn" id="nF">看整條路</button><button class="btn" id="nX">停止導航</button></div>
   <label class="sw"><input type="checkbox" id="nV" ${s.navv ? 'checked' : ''}><span><b>用講的提醒轉彎</b></span></label>
   <h3>接下來</h3>${v.st.slice(i < 0 ? v.st.length : i, (i < 0 ? 0 : i) + 12).map(t => `<div class="li"><span class="ni">${navIco(t[1])}</span><div><b>${esc(t[2])}</b><span>${navM(Math.max(0, t[0] - v.m))}後${t[3] ? `，${esc(t[3])}` : ''}</span></div></div>`).join('')}${NAVBY}`);
@@ -2799,13 +2958,13 @@ let dexF = 'all', dexY = 0;
 function dexSheet(f = dexF, keep) {
   dexF = f; const s = A.s, all = Object.keys(BEASTS), met = Dex.met(s), won = all.filter(k => s.beasts[k] > 0).length, { a, b } = Dex.due(s), due = a.length + b.length, show = all.filter(k => f === 'all' || (f === 'boss' ? BEASTS[k].boss : f === 'no' ? s.beasts[k] == null : BEASTS[k].el === f));
   sheet('圖鑑', `<div class="nums"><div><b>${met} / ${all.length}</b>遇見過</div><div><b>${won} / ${all.length}</b>打敗過</div><div><b>${all.filter(k => Dex.tier(s, k) > 2).length}</b>看破</div></div>
-  ${due ? `<div class="act"><button class="main" id="dxGet">領 ${due} 份獎勵</button></div>` : ''}
+  <div class="act"><button class="btn" id="dxW">單字書　${Words.met(s).length} / ${Words.all.length}</button></div>${due ? `<div class="act"><button class="main" id="dxGet">領 ${due} 份獎勵</button></div>` : ''}
   <div class="dexf" role="group" aria-label="篩選">${[['all', '全部'], ...Object.keys(EL).map(e => [e, EL[e].n]), ['boss', '頭目'], ['no', '還沒見']].map(([k, n]) => `<button data-f="${k}" class="${k === f ? 'on' : ''}" aria-pressed="${k === f}">${n}</button>`).join('')}</div>
   <div class="dex">${show.map(k => { const B = BEASTS[k], m = s.beasts[k] != null, t = Dex.tier(s, k); return `<button data-k="${k}" class="${m ? '' : 'no'} ${B.boss ? 'boss' : ''} t${t}"><em style="background:${EL[B.el].c}">${EL[B.el].n}</em><img src="${thumb(k)}" alt="" loading="lazy"><b>${m ? B.n : '？？？'}</b><span class="pips" aria-label="${m ? Dex.TN[t] : '還沒見'}">${[1, 2, 3].map(i => `<i class="${i <= t ? 'on' : ''}"></i>`).join('')}</span></button>`; }).join('') || '<p>這一類都見過了。</p>'}</div>
   <h3>熟了比較好打</h3><p>打敗 1 次是斬過，5 次熟悉，15 次看破。頭目只要 1、3、8 次。熟悉後你的傷害多 8%，看破多 15%，受傷再少 10%。每升一級都有獎勵，以前打過的都算。</p>
   <h3>收集獎</h3>${Dex.SETS.map(S => { const p = Dex.prog(s, S), got = s.dexr[S.id]; return `<div class="li qrow ${p.ok && !got ? 'done' : ''} ${got ? 'dim' : ''}"><div><b>${S.n}</b><span>${S.d}。${prize(S.r)}</span><div class="bar"><i style="width:${p.v / p.g * 100}%"></i><em>${p.v} / ${p.g}</em></div></div>${got ? '<span>領過了</span>' : ''}</div>`; }).join('')}`);
   if (keep) $('shB').scrollTop = dexY; for (const x of $('shB').querySelectorAll('[data-f]')) x.onclick = () => dexSheet(x.dataset.f); for (const x of $('shB').querySelectorAll('[data-k]')) x.onclick = () => { dexY = $('shB').scrollTop; dexOne(x.dataset.k); };
-  if ($('dxGet')) $('dxGet').onclick = () => { const r = Dex.claim(s, Date.now()); if (!r) return dexSheet(); save(true); hud(); sheet('圖鑑獎勵', `<img class="hero" src="${pic('chestOpen')}" alt=""><p>領了 ${r.n} 份${r.sets.length ? `，包括${r.sets.map(x => x.n).join('、')}` : ''}。</p>${r.out.map(lootLi).join('')}<div class="act"><button class="main" id="dxOk">收下</button></div>`); $('dxOk').onclick = () => dexSheet(); };
+  $('dxW').onclick = () => wordBook(); if ($('dxGet')) $('dxGet').onclick = () => { const r = Dex.claim(s, Date.now()); if (!r) return dexSheet(); save(true); hud(); sheet('圖鑑獎勵', `<img class="hero" src="${pic('chestOpen')}" alt=""><p>領了 ${r.n} 份${r.sets.length ? `，包括${r.sets.map(x => x.n).join('、')}` : ''}。</p>${r.out.map(lootLi).join('')}<div class="act"><button class="main" id="dxOk">收下</button></div>`); $('dxOk').onclick = () => dexSheet(); };
 }
 function dexOne(k) {
   const s = A.s, b = BEASTS[k], m = s.beasts[k] != null, n = s.beasts[k] || 0, t = Dex.tier(s, k), G = Dex.goal(k), weak = Object.keys(EL).find(e => EL[e].beat === b.el), w = b.duel || b.way, W = DUELS[b.duel] ? [DUELS[b.duel].n, DUELS[b.duel].h] : WAYS[b.way], next = G[t];
