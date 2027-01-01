@@ -45,6 +45,7 @@ nav button{width:54px;height:56px;background:var(--silk);border-radius:12px;font
 #battle{background:var(--deep);color:var(--silk);display:flex;flex-direction:column;touch-action:none;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #blade{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
 #coach{position:absolute;inset:0;z-index:6;background:#0c2830f2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px 26px}#coach b{font-size:21px;line-height:1.35}#coach p{margin:6px 0 14px;max-width:19em}#coach svg{width:min(62vw,230px)}#coach .main{min-width:180px;margin-top:4px}
+#nap{position:absolute;inset:0;z-index:5;background:#0c2830cc;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}#nap b{font-size:24px}#nap p{margin:6px 0 0}
 #coach .tr,#coach .ar{fill:none;stroke:#fff6dd;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}#coach .tr{stroke-dasharray:190;animation:cut 1.5s ease-out infinite}#coach .ar{stroke:#9fe0ea;stroke-width:7}#coach .fg{fill:#e2583a}#coach .st{fill:#ffd98a;animation:glint .9s ease-in-out infinite alternate;transform-origin:110px 35px}
 @keyframes cut{0%{stroke-dashoffset:190}35%,70%{stroke-dashoffset:0;opacity:1}100%{opacity:0}}@keyframes glint{from{transform:scale(.7)}to{transform:scale(1.1)}}
 .foot{display:flex;justify-content:center;gap:34px}#aGuard{position:relative;overflow:hidden}#aGuard i{position:absolute;left:0;bottom:0;height:5px;width:100%;background:#9fe0ea;transform-origin:left;transform:scaleX(0)}
@@ -144,6 +145,7 @@ label.sw{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1
 </section>
 <section id="battle" hidden aria-label="戰鬥">
   <div id="bh" hidden><b>移動中，先看路</b><p>這一場會等你，停好再接著打。</p><button id="bhGo" class="main" hidden>停好了</button></div>
+  <div id="nap" hidden><b>先停在這裡</b><p>十秒沒動，牠也在等你。碰一下畫面接著打。</p></div>
   <canvas id="blade" aria-hidden="true"></canvas>
   <div id="coach" hidden><svg viewBox="0 0 220 112" aria-hidden="true"><path class="tr" d="M40 92 C80 78 130 52 184 22"/><circle class="fg" r="13"><animateMotion dur="1.5s" repeatCount="indefinite" path="M40 92 C80 78 130 52 184 22" keyPoints="0;1;1" keyTimes="0;.35;1" calcMode="linear"/></circle></svg><b>手指在畫面上快速一劃，就是一劍</b><p>劃得越快越痛。連著劃，第五劍會心一擊。</p><svg viewBox="0 0 220 70" aria-hidden="true"><path class="ar" d="M70 35H20m14-14L20 35l14 14M150 35h50m-14-14 14 14-14 14"/><path class="st" d="M110 8l7 20 20 7-20 7-7 20-7-20-20-7 20-7z"/></svg><b>牠一閃光，就往左或往右劃</b><p>閃開後馬上反擊，一定會心。來不及就按護體。整個畫面都能劃，單手就行。</p><button id="cGo" class="main">開打</button></div>
   <div class="foe"><div class="row"><b id="fName"></b><button id="fWay" hidden></button><span id="fEl"></span></div><div class="bar hp"><i id="fBar"></i><em id="fTxt"></em></div></div>
@@ -1981,7 +1983,7 @@ const PFX = (() => {
 for (const k in PFX) PFX[k].d = Math.round(PFX[k].d * .86); // 三隻一起上，節奏快一點
 
 // 主程式：把定位、迷霧、規則和畫面接起來
-const VER = 'affdd6a2f4'; // 打包時自動填
+const VER = '552cba5651'; // 打包時自動填
 const FONT = '"LXGW WenKai TC","Kaiti TC","PingFang TC",sans-serif';
 const TILE_SRC = { // 台灣用國土測繪中心，其他地方用開放街圖
   tw: { u: 'https://wmts.nlsc.gov.tw/wmts/EMAP/default/GoogleMapsCompatible/{z}/{y}/{x}', by: '國土測繪中心', a: 'https://maps.nlsc.gov.tw/' },
@@ -2145,7 +2147,7 @@ function bui(lite) {
   for (const b of $('mfs').querySelectorAll('[data-m]')) b.disabled = busy || qi < +b.dataset.c; $('aGuard').disabled = busy || TK.t < TK.gc; $('aPill').disabled = busy || s.pill < 1;
 }
 // 血條跟著畫面走：招式打中了才扣，不先洩漏結果。V 是血條現在顯示的氣血，演完再用 bui 對齊真正的數字
-let V = null; const PAU = () => !B || busy || B.over || B.wait || B.D || !$('coach').hidden || !$('sheet').hidden || !$('bh').hidden || (B.tide && B.vi !== B.tide.i);
+let V = null; const PAU = () => !B || busy || B.over || B.wait || B.D || !$('coach').hidden || !$('nap').hidden || !$('sheet').hidden || !$('bh').hidden || (B.tide && B.vi !== B.tide.i);
 function vbar() { const X = V.M || B.mhp; V.f = Math.max(0, Math.min(X, V.f)); V.m = Math.max(0, Math.min(B.P.hp, V.m)); $('fBar').style.width = V.f / X * 100 + '%'; $('fTxt').textContent = `${V.f} / ${X}`; $('mBar').style.width = V.m / B.P.hp * 100 + '%'; $('mTxt').textContent = `氣血 ${V.m} / ${B.P.hp}`; }
 function vhit(x, ms = 0) { const v = V, k = x.k; if (!v) return; const f = ['foe', 'pet', 'burn', 'dot', 'refl', 'scald'].includes(k) ? -1 : k === 'soak' ? 1 : 0, m = k === 'me' || k === 'prick' ? -1 : k === 'heal' ? 1 : 0; if (k === 'rise') v.f = B.hp; else if (k === 'win') v.f = 0; else if (!(x.d > 0) || !(f || m)) return; const go = () => { if (V !== v || !B) return; v.f += f * (x.d || 0); v.m += m * (x.d || 0); vbar(); }; ms ? setTimeout(go, calm ? ms / 3 : ms) : go(); }
 async function play(ev) {
@@ -2333,11 +2335,13 @@ notes(); requestAnimationFrame(frame);
 // 手指劃劍：計時、讀手指、把打中的樣子演出來。規則在 game-battle.js
 // 時間單位是秒，只在能打的時候走；開著說明、切到別的 App、移動太快、放功法時都停著
 const TK = { t: 0, k: 1, next: 0, pet: 0, gd: 0, gc: 0, dg: false, lanes: 0, last: 0, say: 0, up: false, vi: 0, st: 0, tel: -9, miss: 0 };
-function rtStart(b) { b.combo = 0; b.tel = null; b.gd = false; Object.assign(TK, { t: 0, next: 1.2 + b.gap, pet: 1.6, gd: 0, gc: 0, dg: false, lanes: 0, last: performance.now(), say: 0, up: false, vi: b.vi, st: 0, tel: -9, miss: 0 }); V = null; arena.sw = arena.dg = null; arena.fxs = 0; ST.id = null; TR.length = 0; }
+function rtStart(b) { b.combo = 0; b.tel = null; b.gd = false; Object.assign(TK, { t: 0, next: 1.2 + b.gap, pet: 1.6, gd: 0, gc: 0, dg: false, lanes: 0, last: performance.now(), say: 0, up: false, vi: b.vi, st: 0, tel: -9, miss: 0, act: performance.now() }); $('nap').hidden = true; V = null; arena.sw = arena.dg = null; arena.fxs = 0; ST.id = null; TR.length = 0; }
 function rtTick(now) {
   const b = B; if (!b || (b.b.duel && !b.tide)) return; const gone = now - TK.last; TK.last = now;
   if (PAU()) { if (!busy) TK.up = false; if (b.tel && !busy) { b.tel = null; arena.fxo = 0; } return; }
   if (!TK.up || gone > 600) { TK.up = true; b.tel = null; arena.fxo = TK.lanes ? arena.fxo : 0; TK.next = Math.max(TK.next, TK.t + b.lead + .9); if (gone > 600) { ST.id = null; told('接著打'); } } // 剛回來，先讓你看清楚
+  if (gone > 600) TK.act = now;
+  if (now - TK.act > 10000 && !TK.lanes) { $('nap').hidden = false; b.tel = null; arena.fxo = 0; return; } // 放著沒動就停，走路時不會白白挨打
   if (b.vi !== TK.vi) { TK.vi = b.vi; TK.next = TK.t + b.gap + .4; }
   TK.t += Math.min(.1, gone / 1000) * TK.k; if (b.stun && !TK.st) TK.next = TK.t + 2.8; TK.st = b.stun;
   const gd = TK.t < TK.gd; if (gd !== b.gd) b.gd = gd; if (TK.gc && TK.t >= TK.gc) { TK.gc = 0; bui(1); } cool();
@@ -2377,6 +2381,8 @@ const ST = { id: null }, TR = [], FAR = 52; // 劃超過 52 點算一劍；手�
 const zone = $('battle'), off = e => e.target.closest?.('button,#coach,#bh,#fWay');
 zone.addEventListener('touchstart', e => { if (!off(e) && e.cancelable) e.preventDefault(); }, { passive: false }); zone.addEventListener('touchmove', e => { if (e.cancelable) e.preventDefault(); }, { passive: false });
 for (const k of ['gesturestart', 'dblclick', 'contextmenu', 'selectstart']) zone.addEventListener(k, e => e.preventDefault());
+zone.addEventListener('pointerdown', () => { TK.act = performance.now(); if (!$('nap').hidden) { $('nap').hidden = true; TK.up = false; } }, true);
+zone.addEventListener('pointermove', () => { TK.act = performance.now(); }, true); zone.addEventListener('click', () => { TK.act = performance.now(); }, true);
 zone.addEventListener('pointerdown', e => { if (off(e) || (ST.id != null && performance.now() - ST.t < 1500)) return; const t = performance.now(), x = e.clientX, y = e.clientY; Object.assign(ST, { id: e.pointerId, t, t0: t, x, y, ax: x, ay: y, at: t, arm: true, far: 0, px: x, py: y }); });
 zone.addEventListener('pointermove', e => {
   if (e.pointerId !== ST.id) return; const t = performance.now(), x = e.clientX, y = e.clientY, S = ST; S.far = Math.max(S.far, Math.hypot(x - S.px, y - S.py)); TR.push({ x, y, t }); if (TR.length > 40) TR.shift();
