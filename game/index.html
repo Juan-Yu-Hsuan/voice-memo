@@ -64,6 +64,7 @@ nav button{width:54px;height:56px;background:var(--silk);border-radius:12px;font
 .slots .gi{margin:0 auto 5px;width:58px;height:58px}.mfb button{display:flex;align-items:center;justify-content:center;gap:5px}.mfb .gi{width:38px;height:38px;border-width:2px;border-radius:9px}.mfb button>span:last-child{min-width:0}.sf{font-style:normal;font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}.qt{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
 .price{color:var(--red);font-weight:700}.li .btn .no{opacity:.8}.qrow .bar{background:#c3c9b2;margin-top:5px}.qrow .bar i{background:var(--gold)}.qrow .bar em{color:var(--ink)}.qrow.done{background:rgba(224,173,63,.2);border-radius:10px;padding-left:8px;padding-right:8px}.main.sm{padding:6px 10px}
 #bQ{position:absolute;left:10px;top:calc(max(10px,env(safe-area-inset-top)) + 84px);display:flex;align-items:center;gap:8px;background:var(--silk);border-radius:12px;padding:5px 12px 5px 8px;text-align:left;box-shadow:0 2px 0 #9fb3ad;max-width:calc(100% - 90px);font-size:16px;line-height:1.2}#bQ:has(#qDot:not([hidden])){padding-right:24px}#bQ svg{width:26px;height:26px;fill:var(--ink);flex:none}#bQ b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bU{position:absolute;left:50%;transform:translateX(-50%);top:calc(max(10px,env(safe-area-inset-top)) + 200px);background:#e0ad3f;color:#10303a;border-radius:12px;padding:9px 16px;font-weight:700;font-size:17px;box-shadow:0 2px 0 #8a6012;white-space:nowrap}
 #bT{position:absolute;left:10px;top:calc(max(10px,env(safe-area-inset-top)) + 142px);display:flex;align-items:center;gap:7px;background:#98250f;color:#fff;border-radius:12px;padding:3px 12px 3px 6px;text-align:left;box-shadow:0 2px 0 #5d1408;font-size:16px;line-height:1.2;max-width:calc(100% - 90px)}#bT img{width:38px;height:38px;object-fit:contain}#bT b{display:block}
 .team{margin:2px 0 12px}.team img{width:56px;height:56px;object-fit:contain;display:block;margin:0 auto 2px}.team b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.team .sel{outline:3px solid var(--red);outline-offset:1px}.team button:disabled{border-style:dashed;opacity:.8}
 .foes{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin:4px 0 10px}.foes img{width:52px;height:52px;object-fit:contain}.foes .big{width:86px;height:86px}
@@ -121,6 +122,7 @@ label.sw{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1
   </nav>
   <button id="bQ"><svg viewBox="0 0 40 40"><path d="M9 3h22c4 0 6 3 6 6h-6v22c0 4-3 6-6 6H8c-4 0-5-4-5-7h5V9c0-2-1-3-3-3 0-2 2-3 4-3zM14 12v4h12v-4zM14 20v4h12v-4z"/></svg><span><b id="qT"></b><small id="qN"></small></span><i id="qDot" hidden></i></button>
   <button id="bT" hidden><img id="tImg" alt=""><span><b id="tT"></b><small id="tN"></small></span></button>
+  <button id="bU" hidden>有新版，點這裡更新</button>
   <div id="banner" role="status"></div>
   <footer>
     <div id="spiritBar" role="group" aria-label="神遊速度"><button data-v="12">步行</button><button data-v="90">輕功</button><button data-v="700">御劍</button></div><a id="credit" target="_blank" rel="noopener" hidden></a>
@@ -493,7 +495,7 @@ const LAND = { coast: '海邊', plain: '平地', hill: '丘陵', mount: '高山'
 // 遊戲規則：純計算，不碰畫面
 const RARE = ['凡', '良', '靈', '仙'], RC = ['#9fb3ad', '#3f9fd0', '#9a6bd0', '#ef9a2e'], RT = ['#52666a', '#17658c', '#6a3da0', '#a1500a']; // 品級的顏色：灰、藍、紫、橙；RT 是寫在淺底上的字
 const Rules = {
-  REACH: 150, WILD: 70, SENSE: 350,
+  REACH: 160, WILD: 120, SENSE: 450, LAMP: 800, // 出手範圍、野外出手範圍、感覺得到多遠、點燈後多遠（公尺）
   realm(lv) {
     for (const [a, n, w] of [[34, '化神', 6], [25, '元嬰', 9], [17, '結丹', 8], [10, '築基', 7], [4, '練氣', 6], [1, '凡俠', 3]])
       if (lv >= a) return n + ['初期', '中期', '後期'][Math.min(2, Math.floor((lv - a) / w * 3))];
@@ -524,11 +526,22 @@ const Rules = {
     const c = 5 + g.v; s.stone += c; return { worn: false, sold: g, c };
   },
   forgeCost: g => Math.round(20 * (g.p + 1) ** 1.5 * (1 + g.r * .4)),
+  requal(g, q, k = .45) { const v = g.v / (1 + g.r * k); g.r = q; g.v = Math.round(v * (1 + q * k)); return g; }, // 改品級，數字跟著改
+  // 寶箱品級：0 凡 1 良 2 靈 3 仙。每 550 公尺見方大約四個凡品；其他加起來不到一個，八成一是良品，靈品一成六，仙品百分之三
+  grade: id => { const u = rng('grade' + id)(); return u < .03 ? 3 : u < .19 ? 2 : 1; },
+  // 野外寶箱。凡品只給小東西，最高良品；靈品、仙品才保證有好東西
+  chest(s, seed, q) {
+    const r = rng('box' + seed), out = [], st = Math.round((8 + r() * 10 + s.lv * 1.5) * [.5, 1.3, 4, 10][q]), g = (lo, hi) => { const g = this.gear(r, s.lv + q); this.requal(g, Math.min(hi, Math.max(lo, g.r))); out.push({ t: 'gear', g, res: this.take(s, g) }); }, u = r();
+    s.stone += st; out.push({ t: 'stone', n: st }); const pill = n => { s.pill += n; out.push({ t: 'pill', n }); };
+    if (q === 0) { if (u < .2) pill(1); else if (u < .32) g(0, 1); else if (u < .44) out.push(...MF.drop(s, seed, 0, 0, 1)); else if (u < .58) out.push(...Pets.drop(s, seed, 0, 0, 1)); }
+    else if (q === 1) { if (u < .5) pill(1); if (r() < .4) g(0, 2); out.push(...MF.drop(s, seed, 0, 0, 2), ...Pets.drop(s, seed, 0, 0, 2)); }
+    else { pill(q); if (q > 2) { s.lamps++; out.push({ t: 'lamp', n: 1 }); } g(q === 2 && u < .1 ? 3 : q, 3); out.push(...MF.drop(s, seed, 2, q, 3), ...Pets.drop(s, seed, q, q, 3)); } return out;
+  },
   loot(s, seed, tier) { // tier 0 野外 1 每日 2 景點首開 3 頭目
     const r = rng(seed), out = [], st = Math.round((8 + r() * 10 + s.lv * 1.5) * [1, 1.2, 2.5, 3][tier]);
     s.stone += st; out.push({ t: 'stone', n: st });
     if (r() < [.5, .6, 1, 1][tier]) { const n = tier >= 2 ? 2 : 1; s.pill += n; out.push({ t: 'pill', n }); }
-    if (r() < [.35, .4, .8, 1][tier]) { const g = this.gear(r, s.lv + tier); out.push({ t: 'gear', g, res: this.take(s, g) }); }
+    if (r() < [.35, .4, .8, 1][tier]) { const g = this.gear(r, s.lv + tier); if (!tier && g.r > 1 && r() < .5) this.requal(g, 1); out.push({ t: 'gear', g, res: this.take(s, g) }); } // 小妖變多了，掉靈品、仙品的機會減半
     return out.concat(MF.drop(s, seed, tier), Pets.drop(s, seed, tier));
   },
   learn(s, el) {
@@ -551,9 +564,14 @@ const Rules = {
       const x = (tx + .08 + r() * .84) / N, y = (ty + .08 + r() * .84) / N, m = r() < .58;
       out.push({ id: `w${tx}.${ty}.${i}`, wild: true, type: m ? 'beast' : 'chest', b: m ? pool[Math.floor(r() * pool.length)] : null, dl: Math.floor(r() * 4) - 2, lat: Geo.lat(y), lng: Geo.lng(x) });
     }
-    for (let i = 0, k = r() < .5 ? 1 : 2; i < k; i++) out.push({ id: `x${tx}.${ty}.${i}`, wild: true, type: 'beast', b: pool[Math.floor(r() * pool.length)], dl: Math.floor(r() * 4) - 2, lat: Geo.lat((ty + .08 + r() * .84) / N), lng: Geo.lng((tx + .08 + r() * .84) / N) }); // 多出來的妖怪
-    return out;
+    return out.concat(this.more(tx, ty, day, pool, out, N));
   },
+  // 多出來的妖怪和路邊小寶箱：每格切成 4×4 小塊，一塊最多一個，才不會擠在一起。每四小時換一批
+  more(tx, ty, day, pool, old, N) {
+    const sl = this.slot(), r = rng(`more${day}/${sl}/${tx}/${ty}`), used = new Set(old.map(e => Math.floor((Geo.x(e.lng) * N - tx) * 4) + 4 * Math.floor((Geo.y(e.lat) * N - ty) * 4))), free = [...Array(16).keys()].filter(i => !used.has(i)), out = [], nb = 6 + Math.floor(r() * 2), n = Math.min(free.length, nb + 4);
+    for (let i = 0; i < n; i++) { const c = free.splice(Math.floor(r() * free.length), 1)[0], x = (tx + (c % 4 + .15 + r() * .7) / 4) / N, y = (ty + ((c >> 2) + .15 + r() * .7) / 4) / N, m = i < nb; out.push({ id: `y${sl}.${tx}.${ty}.${i}`, wild: true, q: 0, type: m ? 'beast' : 'chest', b: m ? pool[Math.floor(r() * pool.length)] : null, dl: Math.floor(r() * 4) - 2, lat: Geo.lat(y), lng: Geo.lng(x) }); } return out;
+  },
+  slot: () => Math.floor(new Date().getHours() / 4),
 };
 // 圖鑑：打過幾次算幾分熟，熟了比較好打。只看存檔裡的次數，以前打過的都算
 const Dex = {
@@ -686,10 +704,10 @@ const Pets = {
   off(s, p, k) { if (p.gear[k]) { s.pbag.push(p.gear[k]); p.gear[k] = null; } },
   best(s, p) { let n = 0; for (const k in PG) { let b = -1; s.pbag.forEach((g, i) => { if (g.k === k && this.val(g) > this.val(p.gear[k]) && (b < 0 || this.val(g) > this.val(s.pbag[b]))) b = i; }); if (b >= 0) { this.wear(s, p, b); n++; } } return n; },
   // 開箱和斬妖的額外掉落
-  drop(s, seed, tier) {
+  drop(s, seed, tier, lo = 0, hi = 3) {
     const r = rng('pet' + seed), out = [];
     if (!this.any(s) || r() < [.06, .1, .3, .3][tier]) { const e = s.eggs.length < 3 && this.egg(s); if (e) out.push({ t: 'egg', e }); }
-    if (this.any(s) && r() < [.25, .35, .75, .8][tier]) { const g = this.gear(r, s.lv + tier); this.stash(s, g); out.push({ t: 'pgear', g }); }
+    if (this.any(s) && r() < [.25, .35, .75, .8][tier]) { const g = this.gear(r, s.lv + tier); Rules.requal(g, Math.min(hi, Math.max(lo, g.r))); this.stash(s, g); out.push({ t: 'pgear', g }); }
     return out;
   },
 };
@@ -721,7 +739,7 @@ const MF = {
   gr: (s, k) => s.mf[k]?.g || 0,
   pow(l, g = 0) { return (1 + .1 * (l - 1)) * this.GP[g]; }, // 每層威力加一成，品級再往上乘
   cost(k, l, g = 0) { return Math.max(10, MFS[k].c - (l >= 7 ? 10 : l >= 4 ? 5 : 0) - this.GC[g]); }, // 第四層、第七層各省 5 點真氣
-  roll(r, tier) { const u = r(); return u < [.02, .03, .09, .12, .08][tier] ? 3 : u < [.1, .13, .32, .38, .38][tier] ? 2 : u < [.38, .42, .75, .8, 1][tier] ? 1 : 0; }, // 最後一欄是商城，至少良品
+  roll(r, tier) { const u = r(); return u < [.01, .03, .09, .12, .08][tier] ? 3 : u < [.06, .13, .32, .38, .38][tier] ? 2 : u < [.38, .42, .75, .8, 1][tier] ? 1 : 0; }, // 最後一欄是商城，至少良品
   need: l => l,                                     // 第 l 層升下一層要幾本
   desc(s, k, l = this.lv(s, k) || 1) { return MFS[k].f(this.pow(l, this.gr(s, k))); },
   can(s, k) { const m = s.mf[k]; return !!m && m.l < this.MAX && m.n >= this.need(m.l); },
@@ -739,12 +757,12 @@ const MF = {
     m.n += this.GN[g]; return { t: 'mf', k, g, up, add: this.GN[g], l: m.l, n: m.n, need: this.need(m.l) };
   },
   // 掉落：第一本必得，而且是守招；正在帶的招比較容易掉；連續三次沒掉，下一次必掉
-  drop(s, seed, tier) {
+  drop(s, seed, tier, lo = 0, hi = 3) { // lo、hi 是最低和最高品級
     const r = rng('mf' + seed), first = Object.keys(s.mf).length < 2;
     if (!first && s.mfMiss < 3 && r() >= [.35, .45, 1, 1][tier]) { s.mfMiss++; return []; }
     s.mfMiss = 0; const pool = Object.keys(MFS).filter(k => first ? ['zhong', 'bu', 'fan'].includes(k) : true), w = k => s.mfs.includes(k) ? 4 : s.mf[k] ? 2 : 3;
     let t = r() * pool.reduce((a, k) => a + w(k), 0), k = pool[0]; for (const q of pool) { k = q; t -= w(q); if (t <= 0) break; }
-    return [this.get(s, k, first ? 0 : this.roll(r, tier))];
+    return [this.get(s, k, Math.min(hi, Math.max(lo, first ? 0 : this.roll(r, tier))))];
   },
   // 讀檔時整理：舊存檔沒有功法，壞掉的格子清空
   fix(s) {
@@ -980,7 +998,7 @@ const Shop = {
   },
   GOODS: { // 一直有的
     pill: { n: '回春丹', d: '戰鬥中回復一半氣血', c: s => 16 + s.lv * 2 },
-    lamp: { n: '照霧燈', d: '點著走，今天 600 公尺內的寶箱和妖怪都感應得到', c: () => 70 },
+    lamp: { n: '照霧燈', d: '點著走，今天 800 公尺內的寶箱和妖怪都感應得到', c: () => 70 },
     lure: { n: '引妖香', d: '引一隻妖怪到你附近，今天有效', c: () => 35 },
     seek: { n: '尋寶符', d: '讓附近冒出一個寶箱，今天有效', c: () => 60 },
   },
@@ -1242,6 +1260,10 @@ const GA = (() => {
 const gpic = g => `<span class="gi g${g.r}">${GA.gear(g)}</span>`, goodPic = k => `<span class="gi gx">${GA.good(k)}</span>`;
 const apic = (k, r = 0, o = '') => `<span class="gi ai g${r} ${o}">${GA.mf(k)}${r > 1 ? '<u></u>' : ''}</span>`;
 
+// 四種品級的寶箱：同一個箱子換木頭和包邊的顏色
+for (const [q, [b, bd, l, ld, hi, t, td, tl, tk]] of [['8b7355', '66533c', 'a38a68', '7b6649', 'cdb994', '9fb3ad', '6f857f', 'c2d0cb', '8aa09a'], ['2f7fae', '1f5a80', '4fa3d0', '2b6d97', 'a9dcf2', 'dfe9ec', '9db4bd', 'f8fcfd', 'b9ccd3'], ['7b4bb3', '56308a', '9d6fd2', '693c9f', 'd3b5f5', 'e0ad3f', 'b07e22', 'f2cf73', 'c9922c'], ['d9772a', 'a3501a', 'f3a53f', 'c4681f', 'ffe6ae', 'ffe58a', 'd9a52e', 'fff6cf', 'edc04c']].entries())
+  for (const k of ['chest', 'chestOpen']) { let s = ART[k]; const M = { a9432a: b, '7d2a18': bd, c85838: l, '98371f': ld, eb9070: hi, e0ad3f: t, b07e22: td, f2cf73: tl, c9922c: tk }; ART[k + '_' + q] = s.replace(/#([0-9a-f]{6})/g, (m, h) => '#' + (M[h] || h)); }
+
 // 靈寵二十四招的小圖示（40×40），框的顏色跟著學會的先後：灰、藍、紫、橙
 const PSI = (() => {
   const K = '#0c2830', P = (d, f) => `<path d="${d}" fill="${f}"/>`, L = (d, c, w = 3) => `<path d="${d}" stroke="${K}" stroke-width="${w + 2.6}" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`, I = (d, f) => `<path d="${d}" fill="${f}" stroke="${K}" stroke-width="1.8" stroke-linejoin="round"/>`, O = (x, y, r, f) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${K}" stroke-width="1.8"/>`, o = (x, y, r, f) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
@@ -1482,7 +1504,11 @@ class MapView {
       return;
     }
     if (this.z < 14) return; const s = near ? 54 : 44, b = Math.sin(T * 3 + e.lng * 9e4) * 2;
-    if (dim) { g.fillStyle = 'rgba(224,173,63,.28)'; g.beginPath(); g.arc(x, y - 12, 17 + Math.sin(T * 3) * 2, 0, 7); g.fill(); if (e.roam) { g.fillStyle = 'rgba(207,58,36,.3)'; g.beginPath(); g.arc(x, y - 14, 27 + Math.sin(T * 4) * 4, 0, 7); g.fill(); } this.text(g, e.roam ? '王' : e.type === 'chest' ? '寶' : '妖', x, y - 5, e.roam ? 28 : 19, e.type === 'chest' ? '#8a6012' : '#98250f', '#f4f6ef'); }
+    if (e.type === 'chest' && e.q > 1) { // 好寶箱：一道光沖上天
+      const H = e.q > 2 ? 190 : 125, W = (e.q > 2 ? 13 : 9) + Math.sin(T * 3 + x) * 1.5, c = e.q > 2 ? '255,176,40' : '158,96,224', q = g.createLinearGradient(0, y, 0, y - H); q.addColorStop(0, `rgba(${c},.85)`); q.addColorStop(.5, `rgba(${c},.45)`); q.addColorStop(1, `rgba(${c},0)`); g.fillStyle = q; g.beginPath(); g.moveTo(x - W * .6, y); g.lineTo(x - W * 1.5, y - H); g.lineTo(x + W * 1.5, y - H); g.lineTo(x + W * .6, y); g.fill();
+      g.fillStyle = `rgba(${c},.45)`; g.beginPath(); g.ellipse(x, y, 30 + Math.sin(T * 3) * 3, 11, 0, 0, 7); g.fill(); g.fillStyle = e.q > 2 ? '#fff3c0' : '#eadcff'; for (let i = 0; i < 3 + e.q; i++) { const k = (T * .35 + i * .27) % 1; g.globalAlpha = 1 - k; g.beginPath(); g.arc(x + Math.sin(i * 2.4 + T) * W * 1.3, y - k * H * .8, 2.4, 0, 7); g.fill(); } g.globalAlpha = 1;
+    }
+    if (dim) { g.fillStyle = e.type === 'chest' ? RC[e.q ?? 1] + '66' : 'rgba(224,173,63,.28)'; g.beginPath(); g.arc(x, y - 12, 17 + Math.sin(T * 3) * 2, 0, 7); g.fill(); if (e.roam) { g.fillStyle = 'rgba(207,58,36,.3)'; g.beginPath(); g.arc(x, y - 14, 27 + Math.sin(T * 4) * 4, 0, 7); g.fill(); } this.text(g, e.roam ? '王' : e.type === 'chest' ? '寶' : '妖', x, y - 5, e.roam ? 28 : 19, e.type === 'chest' ? RT[e.q ?? 1] : '#98250f', '#f4f6ef'); }
     else if (im?.complete) { let q = e.roam ? s * 1.5 : s; const v = e.at ? (now - e.at) / 650 : 1; if (v < 1) { const k = Math.max(0, v); q *= Math.min(1, k * 1.5) * (1 + Math.sin(k * 3.14) * .3); g.globalAlpha = .5 * (1 - k); g.fillStyle = '#f4fbf9'; for (let i = 0; i < 6; i++) { g.beginPath(); g.arc(x + Math.cos(i * 1.05) * k * 30, y - 12 + Math.sin(i * 1.05) * k * 16, 11 * (1 - k) + 2, 0, 7); g.fill(); } g.globalAlpha = 1; } g.drawImage(im, x - q / 2, y - q * .9 + b, q, q); }
   }
 }
@@ -1837,6 +1863,7 @@ const PFX = (() => {
 for (const k in PFX) PFX[k].d = Math.round(PFX[k].d * .86); // 三隻一起上，節奏快一點
 
 // 主程式：把定位、迷霧、規則和畫面接起來
+const VER = 'fe29089068'; // 打包時自動填
 const FONT = '"LXGW WenKai TC","Kaiti TC","PingFang TC",sans-serif';
 const TILE_SRC = { // 台灣用國土測繪中心，其他地方用開放街圖
   tw: { u: 'https://wmts.nlsc.gov.tw/wmts/EMAP/default/GoogleMapsCompatible/{z}/{y}/{x}', by: '國土測繪中心', a: 'https://maps.nlsc.gov.tw/' },
@@ -1850,7 +1877,7 @@ const pics = {}, pic = k => { // 面板用的圖和地圖同一張，還沒畫�
 };
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 World.init();
-const map = new MapView($('map')), arena = new BattleScene($('arena'), map), A = { mode: null, s: null, fog: null, trk: new Tracker(), src: null, pos: null, follow: true, near: null, ents: [], tilesOk: false, lastMove: 0, left: false, wild: new Map(), pop: [] };
+const map = new MapView($('map')), arena = new BattleScene($('arena'), map), A = { mode: null, s: null, fog: null, trk: new Tracker(), src: null, pos: null, follow: true, near: null, ents: [], tilesOk: false, lastMove: 0, left: false, wild: new Map(), pop: [], beam: new Set() };
 const today = () => Day.key();
 // 遊戲的一天：飛到別的時區、日期倒退一天時，不重發寶箱和任務
 const gday = () => { const t = today(), l = A.s?.today.d; return l && l > t && Day.idx(l) - Day.idx(t) < 3 ? l : t; };
@@ -1877,7 +1904,7 @@ function begin(mode) {
   if (Quest.roll(A.s, gday())) save(); A.src.start(); hud(); qDraw(); awake(); if (!L) setTimeout(intro, 400); try { navigator.storage?.persist?.(); } catch { }
 }
 function intro() {
-  sheet('少俠，留步', `<img class="hero" src="${pic('hero')}" alt=""><p>大霧蓋住了山河，只有走過的路會散開。</p><p><b>寶箱：</b>景點和路邊都有，走近就能開。<br><b>妖怪：</b>每種打法不同，第一次遇到會教你。<br><b>靈石：</b>打妖、開箱、做任務會拿到，到商城花。<br><b>足跡：</b>去過哪裡、哪天去的，都替你記著。</p><p>${A.mode === 'real' ? '畫面要開著才記得到路。走路時請先看路，再看妖。' : '神遊時點一下地圖，俠客就會走過去。'}</p><div class="act"><button class="main" data-x>上路</button></div>`);
+  sheet('少俠，留步', `<img class="hero" src="${pic('hero')}" alt=""><p>大霧蓋住了山河，只有走過的路會散開。</p><p><b>寶箱：</b>路邊的多半是凡品，遠遠看到光柱就是好東西。<br><b>妖怪：</b>每種打法不同，第一次遇到會教你。<br><b>靈石：</b>打妖、開箱、做任務會拿到，到商城花。<br><b>足跡：</b>去過哪裡、哪天去的，都替你記著。</p><p>${A.mode === 'real' ? '畫面要開著才記得到路。走路時請先看路，再看妖。' : '神遊時點一下地圖，俠客就會走過去。'}</p><div class="act"><button class="main" data-x>上路</button></div>`);
 }
 function gpsErr(e) {
   if (e.code === 3 && A.pos) return; if (e.code === 2 || e.code === 3) { if (!A.pos) dock({ img: 'hero', n: '訊號還沒到', t: '走到空曠的地方試試，我會繼續找' }); return; }
@@ -1922,30 +1949,31 @@ const got = id => A.s.today.d === gday() && A.s.today.got.includes(id);
 const gone = e => { if (e.pop) A.pop = A.pop.filter(x => x.id !== e.id); else mark(e.id); }; // 打完或溜走的不再出現
 function mark(id) { if (A.s.today.d !== gday()) A.s.today = { d: gday(), got: [] }; A.s.today.got.push(id); }
 function guard(p) { if (!p.g) return null; const k = A.s.slain[p.id]; if (k && Day.idx(today()) - Day.idx(k.d) < 7) return null; return { b: p.g[0], lv: p.g[1] + (k ? k.n * 2 : 0) }; }
-// 地圖上野外的東西最多留近的二十個，不然擠成一團
-function thin(L) { const w = L.filter(e => !e.place); if (w.length <= 20) return L; const keep = new Set(w.sort((a, b) => a.d - b.d).slice(0, 20)); return L.filter(e => e.place || e.roam || keep.has(e)); }
+// 地圖上野外的東西最多留近的二十六個，不然擠成一團
+function thin(L) { const w = L.filter(e => !e.place); if (w.length <= 26) return L; const keep = new Set(w.sort((a, b) => a.d - b.d).slice(0, 26)); return L.filter(e => e.place || e.roam || e.q > 1 || keep.has(e)); }
 function scan() {
   let out = [];
-  const P = A.pos, D = gday(), lamp = A.s.lamp === D;
+  const P = A.pos, D = gday(), lamp = A.s.lamp === D, sl = Rules.slot();
   for (const p of allPlaces()) { const g = guard(p), open = A.s.chests[p.id] && got(p.id); out.push({ ...p, place: true, been: !!A.s.visits[p.id], foe: g, show: g ? g.b : open ? null : 'chest', r: Rules.REACH }); }
   if (P) {
     const n = 65536, tx = Math.floor(Geo.x(P.lng) * n), ty = Math.floor(Geo.y(P.lat) * n);
-    for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) { const k = D + (tx + i) + '/' + (ty + j); let w = A.wild.get(k); if (!w) { const t = World.at(Geo.lat((ty + j + .5) / n), Geo.lng((tx + i + .5) / n)); w = t ? Rules.wild(tx + i, ty + j, D, t.ter) : []; if (A.wild.size > 400) A.wild.clear(); A.wild.set(k, w); } for (const e of w) near(e); }
+    for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) { const k = D + '.' + sl + '.' + (tx + i) + '/' + (ty + j); let w = A.wild.get(k); if (!w) { const t = World.at(Geo.lat((ty + j + .5) / n), Geo.lng((tx + i + .5) / n)); w = t ? Rules.wild(tx + i, ty + j, D, t.ter) : []; if (A.wild.size > 400) A.wild.clear(); A.wild.set(k, w); } for (const e of w) near(e); }
     if (A.s.lv >= 3) { const m = 16384, rx = Math.floor(Geo.x(P.lng) * m), ry = Math.floor(Geo.y(P.lat) * m); for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) { const k = 'R' + D + (rx + i) + '/' + (ry + j); let e = A.wild.get(k); if (e === undefined) { const t = World.at(Geo.lat((ry + j + .5) / m), Geo.lng((rx + i + .5) / m)); e = t && Rules.roam(rx + i, ry + j, D, t.ter); A.wild.set(k, e || null); } if (e) near(e); } }
     for (const e of A.pop) near(e);
     for (const e of A.s.calls) if (e.d === D) near({ ...e, wild: true });
     if (!A.s.tut || A.tut) { A.tut ||= [['t1', 'chest', 40, 45], ['t2', 'beast', 320, 120]].map(([id, type, dg, m]) => ({ id, type, wild: true, b: type === 'beast' ? 'fox' : null, dl: -2, ...Geo.move(P, dg, m) })); A.s.tut = 1; for (const e of A.tut) near(e); }
   }
-  function near(e) { if (got(e.id)) return; const d = Geo.dist(e, P); if (d < (e.roam ? 1000 : lamp ? 600 : Rules.SENSE) || A.fog.clear(e)) out.push({ ...e, lit: e.pop || d < (e.roam ? 260 : 110) || A.fog.clear(e), foe: e.type === 'beast' ? { b: e.b, lv: Math.max(1, A.s.lv + e.dl) } : null, show: e.type === 'beast' ? e.b : 'chest', r: e.roam ? 110 : e.pop ? 140 : Rules.WILD }); }
+  function near(e) { if (got(e.id)) return; if (e.type === 'chest') e.q ??= e.id[0] === 'w' ? Rules.grade(D + e.id) : 1; const d = Geo.dist(e, P); if (d < (e.roam || e.q > 2 ? 1000 : e.q > 1 ? 700 : lamp ? Rules.LAMP : Rules.SENSE) || A.fog.clear(e)) out.push({ ...e, lit: e.pop || d < (e.roam ? 260 : 170) || A.fog.clear(e), foe: e.type === 'beast' ? { b: e.b, lv: Math.max(1, A.s.lv + e.dl) } : null, show: e.type === 'beast' ? e.b : 'chest_' + (e.q ?? 1), r: e.roam || e.pop ? 150 : Rules.WILD }); }
   if (P) for (const e of out) e.d = Geo.dist(e, P); A.ents = out = thin(out); if (!P) return;
   const live = out.filter(e => e.show); A.near = live.filter(e => e.d <= e.r).sort((a, b) => a.d - b.d)[0] || null;
+  for (const e of live) if (e.q > 1 && !A.beam.has(e.id)) { A.beam.add(e.id); if (e.d > e.r && !got(e.id)) { banner(`${Geo.compass(Geo.bearing(A.pos, e))}方有${label({ ...e, lit: 0 })}\n${Geo.fmt(e.d)}外，有個好寶箱`); break; } } // 好寶箱遠遠就看得到光，每個只提醒一次
   const e = A.near || live.sort((a, b) => a.d - b.d)[0]; if (e && e.d < 80000) dockEnt(e); else dock({ img: 'hero', n: '四周很安靜', t: '往前走，寶箱和妖怪會冒出來' });
 }
-const label = e => e.place ? e.n : e.type === 'beast' ? (e.lit ? BEASTS[e.b].n : e.roam ? '好重的妖氣' : '一股妖氣') : (e.lit ? '野外寶箱' : '寶光隱隱');
+const label = e => e.place ? e.n : e.type === 'beast' ? (e.lit ? BEASTS[e.b].n : e.roam ? '好重的妖氣' : '一股妖氣') : (e.lit ? RARE[e.q ?? 1] + '品寶箱' : ['寶光隱隱', '寶光隱隱', '紫光沖天', '金光沖天'][e.q ?? 1]);
 function dockEnt(e) {
   const inr = e.d <= e.r, fly = A.trk.flying; const what = e.foe ? `${e.place ? BEASTS[e.foe.b].n + '　' : ''}第 ${e.foe.lv} 重，屬${EL[BEASTS[e.foe.b].el].n}` : e.place ? (A.s.chests[e.id] ? '今天的機緣' : '景點寶箱') : '';
   const more = inr && !fly ? A.ents.filter(x => x !== e && x.show && !x.place && x.d <= x.r).length : 0;
-  dock({ img: e.lit || e.place ? e.show : e.type === 'beast' ? 'wisp' : 'chest', n: label(e), t: fly ? '御劍中，停下來才能出手' : inr ? (what && what !== label(e) ? what : '就在身邊') + (more ? `，旁邊還有 ${more} 個` : '') : `${Geo.compass(Geo.bearing(A.pos, e))}方 ${Geo.fmt(e.d)}${e.place && e.foe ? '，有' + BEASTS[e.foe.b].n : ''}`, go: fly ? null : inr ? (e.foe ? '拔劍' : '開箱') : '看看', main: inr, e });
+  dock({ img: e.lit || e.place ? e.show : e.type === 'beast' ? 'wisp' : e.show, n: label(e), t: fly ? '御劍中，停下來才能出手' : inr ? (what && what !== label(e) ? what : '就在身邊') + (more ? `，旁邊還有 ${more} 個` : '') : `${Geo.compass(Geo.bearing(A.pos, e))}方 ${Geo.fmt(e.d)}${e.place && e.foe ? '，有' + BEASTS[e.foe.b].n : ''}`, go: fly ? null : inr ? (e.foe ? '拔劍' : '開箱') : '看看', main: inr, e });
 }
 function dock(o) { const sig = JSON.stringify([o.img, o.n, o.t, o.go]); A.dockE = o.e; A.dockIn = o.main; if (sig === A.dockSig) return; A.dockSig = sig; $('dImg').src = pic(o.img); $('dName').textContent = o.n; $('dTxt').textContent = o.t; $('dGo').hidden = !o.go; $('dGo').textContent = o.go || ''; $('dGo').className = o.main ? 'main' : 'btn'; }
 $('dGo').onclick = () => { const e = A.dockE; if (!e) return; A.dockIn ? act(e) : place(e); };
@@ -1966,8 +1994,8 @@ function lootLi(o) {
 function open(e) {
   const s = A.s, D = today(), first = e.place && !s.chests[e.id], out = []; const P = e.place && PLACES.find(p => p.id === e.id);
   if (first) { s.chests[e.id] = D; if (P) out.push({ t: 'relic', n: P.relic[0], d: P.relic[1] }); if (P?.art) out.push(Rules.learn(s, P.art)); if (P?.gift) { const r = rng(e.id + s.lv), g = Rules.gear(r, s.lv + 4, 'sword'); g.r = 3; g.v = Math.round((6 + s.lv) * 2.35); g.n = '井月劍'; out.push({ t: 'gear', g, res: Rules.take(s, g) }); } }
-  mark(e.id); dayLog(D).x++; qhit('chest'); out.push(...Rules.loot(s, `${D}${e.id}${s.lv}`, !e.place ? 0 : first ? 2 : 1)); exp(first ? 25 + s.lv * 5 : 8 + s.lv * 2); scan(); hud(); save(true);
-  sheet(e.place ? e.n : '野外寶箱', `<img class="hero" src="${pic('chestOpen')}" alt="打開的寶箱">${out.map(lootLi).join('')}<div class="act"><button class="main" data-x>收下</button></div>`);
+  mark(e.id); dayLog(D).x++; qhit('chest'); out.push(...e.place ? Rules.loot(s, `${D}${e.id}${s.lv}`, first ? 2 : 1) : Rules.chest(s, D + e.id, e.q ?? 1)); exp(first ? 25 + s.lv * 5 : e.place ? 8 + s.lv * 2 : Math.round((4 + s.lv) * [1, 2, 5, 12][e.q ?? 1])); scan(); hud(); save(true);
+  sheet(e.place ? e.n : label({ ...e, lit: 1 }), `<img class="hero" src="${pic(e.place ? 'chestOpen' : 'chestOpen_' + (e.q ?? 1))}" alt="打開的寶箱">${out.map(lootLi).join('')}<div class="act"><button class="main" data-x>收下</button></div>`);
 }
 
 /* ---------- 戰鬥 ---------- */
@@ -2067,7 +2095,7 @@ function finish(b) {
   const xp = Math.round((14 + b.lv * 6) * (b.b.boss ? 2.2 : 1)), up = exp(xp), pu = petUps(Pets.train(s, xp * .5)), fresh = A.newB === b.key || s.beasts[b.key] === 1, out = Rules.loot(s, e.id + today() + s.beasts[b.key], b.b.boss ? 3 : b.last?.tier ?? (b.b.duel ? 1 : 0)), money = Rules.coin(b.lv, b.b.boss) + (b.last?.back || 0) + b.loot; s.stone += money; out[0].n += money; out[0].m = b.loot ? `連同搶回來的 ${b.loot}` : '';
   qhit('beast'); if (b.b.boss) qhit('boss'); if (b.b.duel) { s.duels++; qhit('duel'); } scan(); hud(); save(true);
   const c = e.place && A.ents.find(x => x.id === e.id);
-  sheet(b.b.duel === 'gift' ? `${b.b.n}跟你交了朋友` : b.b.duel ? `贏了${b.b.n}` : `斬了${b.b.n}`, `<img class="hero" src="${pic('strike')}" alt=""><p>修為加 ${xp}${up ? `，突破到第 ${s.lv} 重，${Rules.realm(s.lv)}` : ''}。${pu}${fresh ? `<br>圖鑑記下了${b.b.n}。` : ''}</p>${out.map(lootLi).join('')}<div class="act">${c?.show === 'chest' ? '<button class="main" id="nx">開牠守著的寶箱</button>' : '<button class="main" data-x>收劍</button>'}</div>`); if ($('nx')) $('nx').onclick = () => { close(); open(c); };
+  sheet(b.b.duel === 'gift' ? `${b.b.n}跟你交了朋友` : b.b.duel ? `贏了${b.b.n}` : `斬了${b.b.n}`, `<img class="hero" src="${pic('strike')}" alt=""><p>修為加 ${xp}${up ? `，突破到第 ${s.lv} 重，${Rules.realm(s.lv)}` : ''}。${pu}${fresh ? `<br>圖鑑記下了${b.b.n}。` : ''}</p>${out.map(lootLi).join('')}<div class="act">${c?.show?.startsWith('chest') ? '<button class="main" id="nx">開牠守著的寶箱</button>' : '<button class="main" data-x>收劍</button>'}</div>`); if ($('nx')) $('nx').onclick = () => { close(); open(c); };
 }
 
 /* ---------- 面板 ---------- */
@@ -2090,7 +2118,7 @@ function bag() {
   const s = A.s, P = Rules.stats(s), g = s.gear, nm = { sword: '劍', robe: '袍', charm: '佩' };
   sheet('行囊', `<p><b>${Rules.realm(s.lv)}，第 ${s.lv} 重。</b>離突破還差 ${Rules.need(s.lv) - s.exp} 修為。</p><div class="nums"><div><b>${Math.round(P.atk)}</b>攻擊</div><div><b>${Math.round(P.def)}</b>防禦</div><div><b>${P.hp}</b>氣血上限</div><div><b>${s.stone}</b>靈石</div><div><b>${s.pill}</b>回春丹</div><div><b>${Object.values(s.beasts).reduce((a, b) => a + b, 0)}</b>斬妖</div></div>
   <h3>裝備</h3>${LEGEND}${Object.keys(nm).map(k => { const x = g[k]; return x ? `<div class="li q g${x.r}">${gpic({ ...x, k })}<div><b>${qt(x.r)}${esc(x.n)}${x.p ? ' +' + x.p : ''}</b><span>${{ sword: '攻擊', robe: '防禦', charm: '氣血' }[k]} ${(x.v + x.p * (1 + x.r)) * (k === 'charm' ? 4 : 1)}</span></div><button class="btn" data-f="${k}" ${s.stone < Rules.forgeCost(x) ? 'disabled' : ''}>鍛造<small>${Rules.forgeCost(x)} 靈石</small></button></div>` : `<div class="li dim"><div><b>還沒有${nm[k]}</b><span>開寶箱或斬妖會掉</span></div></div>`; }).join('')}
-  ${s.lamps || s.lamp === gday() ? `<h3>照霧燈</h3><div class="li">${goodPic('lamp')}<div><b>還有 ${s.lamps} 盞</b><span>${s.lamp === gday() ? '今天的燈亮著' : '點了以後，今天 600 公尺內的動靜都看得到'}</span></div>${s.lamp === gday() ? '' : '<button class="btn" id="gLamp">點亮</button>'}</div>` : ''}
+  ${s.lamps || s.lamp === gday() ? `<h3>照霧燈</h3><div class="li">${goodPic('lamp')}<div><b>還有 ${s.lamps} 盞</b><span>${s.lamp === gday() ? '今天的燈亮著' : '點了以後，今天 ${Rules.LAMP} 公尺內的動靜都看得到'}</span></div>${s.lamp === gday() ? '' : '<button class="btn" id="gLamp">點亮</button>'}</div>` : ''}
   <div class="act"><button class="btn" id="gMf">看功法和劍式</button><button class="btn" id="gShop">去商城</button></div>`); $('gShop').onclick = shopSheet; if ($('gLamp')) $('gLamp').onclick = () => { lampOn(); save(true); bag(); }; $('gMf').onclick = () => { mfSel = -1; mfSheet(); };
   for (const b of $('shB').querySelectorAll('[data-f]')) b.onclick = () => { const x = g[b.dataset.f], c = Rules.forgeCost(x); if (s.stone < c) return; s.stone -= c; x.p++; save(true); const y = $('shB').scrollTop; bag(); $('shB').scrollTop = y; hud(); };
 }
@@ -2164,6 +2192,23 @@ document.fonts?.ready?.then(() => { map.sig = ''; });
 $('goReal').onclick = () => begin('real'); $('goSpirit').onclick = () => begin('spirit');
 A.tilesOk = !FRAMED;
 if (!FRAMED && location.protocol === 'https:') navigator.serviceWorker?.register('sw.js').catch(() => { });
+/* ---------- 新版本 ---------- */
+// 主畫面上的遊戲會一直留在記憶體裡，不會自己換新版。所以打開、切回來、每十分鐘各問一次 ver.json
+let verAt = -1e9, verNew = null;
+async function verCheck() {
+  if (FRAMED || location.protocol !== 'https:' || document.hidden || performance.now() - verAt < 60e3) return; verAt = performance.now();
+  try {
+    const r = await fetch('ver.json?' + Date.now(), { cache: 'no-store' }); if (!r.ok) return; const v = (await r.json()).v; if (!v || v === VER) return; verNew = v; $('bU').hidden = false;
+    if (!$('home').hidden && $('sheet').hidden && sessionStorage.getItem('ver') !== v) { sessionStorage.setItem('ver', v); verGo(); } // 還在首頁就直接換，同一版只自動換一次
+  } catch { }
+}
+async function verGo() { // 先確定真的拿得到新版，放進離線備份，再重新打開；拿不到就照舊玩
+  if (!$('battle').hidden) return banner('先打完這一場，再更新'); try {
+    const r = await fetch('./?' + Date.now(), { cache: 'no-store' }), t = r.ok ? await r.clone().text() : ''; if (!t.includes(`const VER = '${verNew}'`)) return banner('新版還沒傳到，晚一點再點一次');
+    if (self.caches) { const c = await caches.open('taowuxing-v1'); await c.put(new URL('./', location.href).href, r); } save(true); location.reload();
+  } catch { banner('現在訊號不好，晚一點再更新\n可以先照常玩'); }
+}
+$('bU').onclick = verGo; document.addEventListener('visibilitychange', verCheck); setInterval(verCheck, 10 * 60e3); setTimeout(verCheck, 1200);
 notes(); requestAnimationFrame(frame);
 
 // 比試：不靠扣血分勝負的打法。全部跟著畫面的時間走，切到別的 App 會自己停
@@ -2360,7 +2405,7 @@ function shopSheet() {
   $('shAgain').onclick = () => { if (Shop.turn(s)) again('貨郎翻了翻擔子'); }; if ($('shLamp')) $('shLamp').onclick = () => { lampOn(); again(); };
 }
 $('bShop').onclick = shopSheet;
-function lampOn() { const s = A.s; if (!s.lamps || s.lamp === gday()) return; s.lamps--; s.lamp = gday(); scan(); banner('燈亮了\n今天看得到 600 公尺內的動靜'); }
+function lampOn() { const s = A.s; if (!s.lamps || s.lamp === gday()) return; s.lamps--; s.lamp = gday(); scan(); banner(`燈亮了\n今天看得到 ${Rules.LAMP} 公尺內的動靜`); }
 function call(type) { // 引妖香、尋寶符叫來的，記在存檔裡
   const s = A.s, D = gday(), t = World.at(A.pos.lat, A.pos.lng), p = Geo.move(A.pos, Math.random() * 360, 60 + Math.random() * 80), pool = Object.keys(BEASTS).filter(k => !BEASTS[k].boss && BEASTS[k].where.includes(t.ter));
   const e = { id: 'k' + Date.now().toString(36), type, b: type === 'beast' ? pool[ri(pool.length)] : null, dl: ri(3) - 1, lat: +p.lat.toFixed(5), lng: +p.lng.toFixed(5), d: D }; s.calls = [...s.calls.filter(c => c.d === D), e]; scan(); return e;
@@ -2380,8 +2425,8 @@ function roamTick(dt) { // 每秒看一次。開著面板、御劍、在海上�
   if ((A.popT -= t) <= 0) popOne();
 }
 function popOne() { // 身邊太擠就先不來；同一個地方待越久，來得越慢一點
-  const s = A.s, close = A.ents.filter(e => e.type === 'beast' && e.show && e.d < 140).length; if (close >= 4) { A.popT = 12; return; }
-  const q = randLand(45, 125); A.popT = 60 + Math.random() * 45 + Math.min(110, A.popN * 9); if (!q) return; A.popN++;
+  const s = A.s, close = A.ents.filter(e => e.type === 'beast' && e.show && e.d < 140).length; if (close >= 5) { A.popT = 12; return; }
+  const q = randLand(40, 115); A.popT = 60 + Math.random() * 45 + Math.min(110, A.popN * 9); if (!q) return; A.popN++;
   const pool = Object.keys(BEASTS).filter(k => !BEASTS[k].boss && BEASTS[k].where.includes(q.ter)), fresh = pool.filter(k => s.beasts[k] == null), b = fresh.length && Math.random() < .4 ? fresh[Math.floor(Math.random() * fresh.length)] : pool[Math.floor(Math.random() * pool.length)]; // 四成機會來一隻沒見過的
   A.pop.push({ id: 'p' + Date.now().toString(36) + A.popN, type: 'beast', wild: true, pop: 1, b, dl: Math.floor(Math.random() * 4) - 2, lat: q.lat, lng: q.lng, at: performance.now(), until: Date.now() + 20 * 60e3 }); scan();
 }
