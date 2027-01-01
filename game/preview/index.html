@@ -63,7 +63,7 @@ nav button{width:54px;height:56px;background:var(--silk);border-radius:12px;font
 .gi.un{border-color:#7f9aa0;background:#12404c}.gi.un svg{filter:saturate(.72) brightness(.78)}.gi.un::after{content:"未學";position:absolute;left:0;right:0;bottom:0;background:rgba(8,32,42,.82);color:#ffe7a8;font-size:13px;line-height:19px;text-align:center}.li.un b{color:var(--ink)}
 .slots .gi{margin:0 auto 5px;width:58px;height:58px}.mfb button{display:flex;align-items:center;justify-content:center;gap:5px}.mfb .gi{width:38px;height:38px;border-width:2px;border-radius:9px}.mfb button>span:last-child{min-width:0}.sf{font-style:normal;font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}.qt{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
 .price{color:var(--red);font-weight:700}.li .btn .no{opacity:.8}.qrow .bar{background:#c3c9b2;margin-top:5px}.qrow .bar i{background:var(--gold)}.qrow .bar em{color:var(--ink)}.qrow.done{background:rgba(224,173,63,.2);border-radius:10px;padding-left:8px;padding-right:8px}.main.sm{padding:6px 10px}
-#bQ{position:absolute;left:10px;top:calc(max(10px,env(safe-area-inset-top)) + 84px);display:flex;align-items:center;gap:8px;background:var(--silk);border-radius:12px;padding:5px 12px 5px 8px;text-align:left;box-shadow:0 2px 0 #9fb3ad;max-width:calc(100% - 90px);font-size:16px;line-height:1.2}#bQ svg{width:26px;height:26px;fill:var(--ink);flex:none}#bQ b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bQ{position:absolute;left:10px;top:calc(max(10px,env(safe-area-inset-top)) + 84px);display:flex;align-items:center;gap:8px;background:var(--silk);border-radius:12px;padding:5px 12px 5px 8px;text-align:left;box-shadow:0 2px 0 #9fb3ad;max-width:calc(100% - 90px);font-size:16px;line-height:1.2}#bQ:has(#qDot:not([hidden])){padding-right:24px}#bQ svg{width:26px;height:26px;fill:var(--ink);flex:none}#bQ b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #bT{position:absolute;left:10px;top:calc(max(10px,env(safe-area-inset-top)) + 142px);display:flex;align-items:center;gap:7px;background:#98250f;color:#fff;border-radius:12px;padding:3px 12px 3px 6px;text-align:left;box-shadow:0 2px 0 #5d1408;font-size:16px;line-height:1.2;max-width:calc(100% - 90px)}#bT img{width:38px;height:38px;object-fit:contain}#bT b{display:block}
 .team{margin:2px 0 12px}.team img{width:56px;height:56px;object-fit:contain;display:block;margin:0 auto 2px}.team b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.team .sel{outline:3px solid var(--red);outline-offset:1px}.team button:disabled{border-style:dashed;opacity:.8}
 .foes{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin:4px 0 10px}.foes img{width:52px;height:52px;object-fit:contain}.foes .big{width:86px;height:86px}
@@ -1556,7 +1556,7 @@ class BattleScene {
     g.save(); g.globalAlpha = a; g.translate(x, y); g.scale(-1, 1); if (m.rot) { g.translate(0, -ps * .45); g.rotate(-m.rot); g.translate(0, ps * .45); } const k = (m.sq || 1) * (1 + Math.sin(T * 2.8 + 1 + i * 2) * .02); g.scale(k, 1 / k); g.drawImage(im, -ps / 2, -ps * .93, ps, ps); g.restore();
   }
   petTag(g, b, i, p, busy) { // 三個點是蓄力，滿了寫出下一招的名字
-    const n = b.petNext(i); if (!n || p.y > this.h) return; const y = Math.min(this.h - 7, p.y + 5), c = EL[b.pets[i].el].c; for (let j = 0; j < 3; j++) { const x = p.x + (j - 1) * 10; g.beginPath(); g.arc(x, y, 4, 0, 7); g.fillStyle = '#0c2830'; g.fill(); g.beginPath(); g.arc(x, y, 2.6, 0, 7); g.fillStyle = j < 4 - n.in ? c : '#48616a'; g.fill(); }
+    const n = b.petNext(i); if (!n || p.y > this.h || this.px[i]) return; const y = Math.min(this.h - 7, p.y + 5), c = EL[b.pets[i].el].c; for (let j = 0; j < 3; j++) { const x = p.x + (j - 1) * 10; g.beginPath(); g.arc(x, y, 4, 0, 7); g.fillStyle = '#0c2830'; g.fill(); g.beginPath(); g.arc(x, y, 2.6, 0, 7); g.fillStyle = j < 4 - n.in ? c : '#48616a'; g.fill(); }
     if (n.in === 1 && !busy && !this.pcast) this.map.text(g, n.n, Math.max(n.n.length * 8 + 2, p.x), p.y - p.ps * .9, 15, c, '#0c2830');
   }
   crowd(g, b, T, w, gy, s) { // 後面還有誰在等
@@ -2266,7 +2266,7 @@ function petHatch() { // 沒在戰鬥、沒開面板時才跳出來
 function petDot() { const s = A.s, T = Pets.team(s); $('petDot').hidden = !(T.some(p => s.pbag.some(g => Pets.val(g) > Pets.val(p.gear[g.k]))) || (T.length < Pets.TEAM && s.pets.length > T.length)); }
 const gearLine = g => `${PG[g.k].w} ${Pets.val(g)}`;
 function petSheet(id) {
-  const s = A.s, p = s.pets.find(x => x.id === id) || Pets.active(s) || s.pets[0]; T0 = Pets.team(s); let h = '';
+  const s = A.s, p = s.pets.find(x => x.id === id) || Pets.active(s) || s.pets[0], T0 = Pets.team(s); let h = '';
   const again = i => { const y = $('shB').scrollTop; save(true); hud(); petSheet(i || p?.id); $('shB').scrollTop = y; };
   if (p) {
     const sp = PETS[p.k], st = Pets.stats(s, p), nd = Pets.need(p.lv), capped = p.lv >= Pets.cap(s) && p.exp >= nd, T = Pets.team(s), on = T.includes(p), c = Pets.feedCost(p);
@@ -2386,7 +2386,7 @@ function popOne() { // 身邊太擠就先不來；同一個地方待越久，來
 }
 /* ---------- 妖潮 ---------- */
 function tideCome() {
-  const s = A.s, q = randLand(70, 170); if (!q) { s.tide.next = 90; return; }
+  const s = A.s, q = randLand(95, 180); if (!q) { s.tide.next = 90; return; }
   s.tide.n++; const L = Tide.list(s.lv, q.ter); s.tide.on = { id: 't' + Date.now().toString(36), lat: +q.lat.toFixed(6), lng: +q.lng.toFixed(6), until: Date.now() + Tide.LAST * 1000, L, i: 0 };
   save(true); tideChip(); banner(`妖潮來了！一共 ${L.length} 隻\n要打就點左上角，不理牠們，過一陣子會散`);
 }
@@ -2430,7 +2430,7 @@ function dexSheet(f = dexF, keep) {
   sheet('圖鑑', `<div class="nums"><div><b>${met} / ${all.length}</b>遇見過</div><div><b>${won} / ${all.length}</b>打敗過</div><div><b>${all.filter(k => Dex.tier(s, k) > 2).length}</b>看破</div></div>
   ${due ? `<div class="act"><button class="main" id="dxGet">領 ${due} 份獎勵</button></div>` : ''}
   <div class="dexf" role="group" aria-label="篩選">${[['all', '全部'], ...Object.keys(EL).map(e => [e, EL[e].n]), ['boss', '頭目'], ['no', '還沒見']].map(([k, n]) => `<button data-f="${k}" class="${k === f ? 'on' : ''}" aria-pressed="${k === f}">${n}</button>`).join('')}</div>
-  <div class="dex">${show.map(k => { const B = BEASTS[k], m = s.beasts[k] != null, t = Dex.tier(s, k); return `<button data-k="${k}" class="${m ? '' : 'no'} ${B.boss ? 'boss' : ''} t${t}"><em style="background:${EL[B.el].c}">${EL[B.el].n}</em><img src="${thumb(k)}" alt="" loading="lazy"><b>${m ? B.n : '？？？'}</b><span class="pips" aria-label="${Dex.TN[t]}">${[1, 2, 3].map(i => `<i class="${i <= t ? 'on' : ''}"></i>`).join('')}</span></button>`; }).join('') || '<p>這一類都見過了。</p>'}</div>
+  <div class="dex">${show.map(k => { const B = BEASTS[k], m = s.beasts[k] != null, t = Dex.tier(s, k); return `<button data-k="${k}" class="${m ? '' : 'no'} ${B.boss ? 'boss' : ''} t${t}"><em style="background:${EL[B.el].c}">${EL[B.el].n}</em><img src="${thumb(k)}" alt="" loading="lazy"><b>${m ? B.n : '？？？'}</b><span class="pips" aria-label="${m ? Dex.TN[t] : '還沒見'}">${[1, 2, 3].map(i => `<i class="${i <= t ? 'on' : ''}"></i>`).join('')}</span></button>`; }).join('') || '<p>這一類都見過了。</p>'}</div>
   <h3>熟了比較好打</h3><p>打敗 1 次是斬過，5 次熟悉，15 次看破。頭目只要 1、3、8 次。熟悉後你的傷害多 8%，看破多 15%，受傷再少 10%。每升一級都有獎勵，以前打過的都算。</p>
   <h3>收集獎</h3>${Dex.SETS.map(S => { const p = Dex.prog(s, S), got = s.dexr[S.id]; return `<div class="li qrow ${p.ok && !got ? 'done' : ''} ${got ? 'dim' : ''}"><div><b>${S.n}</b><span>${S.d}。${prize(S.r)}</span><div class="bar"><i style="width:${p.v / p.g * 100}%"></i><em>${p.v} / ${p.g}</em></div></div>${got ? '<span>領過了</span>' : ''}</div>`; }).join('')}`);
   if (keep) $('shB').scrollTop = dexY; for (const x of $('shB').querySelectorAll('[data-f]')) x.onclick = () => dexSheet(x.dataset.f); for (const x of $('shB').querySelectorAll('[data-k]')) x.onclick = () => { dexY = $('shB').scrollTop; dexOne(x.dataset.k); };
