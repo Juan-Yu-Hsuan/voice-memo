@@ -113,6 +113,7 @@ label.sw{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1
 
 .mini{display:flex;gap:6px;margin-top:6px}.mini button{flex:1;min-height:44px;border-radius:9px;background:#dfe3cd;font-size:15px;padding:0 4px}.mini [disabled]{opacity:.45}.fu .qt,.li .qt{margin-right:4px}.made{width:132px;margin:10px auto}.made .gi{width:132px;height:132px;animation:made .55s cubic-bezier(.2,1.6,.4,1)}@keyframes made{0%{transform:scale(.2) rotate(-25deg);opacity:0}100%{transform:none;opacity:1}}
 .tabs.bk button{position:relative}.tabs.bk i{position:absolute;right:6px;top:5px;width:9px;height:9px;border-radius:50%;background:var(--red)}.dex>div{background:#e6e8d2;border:2px solid #b9c2a4;border-radius:12px;padding:6px 2px;line-height:1.25;text-align:center}.gb .gi{width:62px;height:62px;margin:0 auto 3px}.gb>.no .gi svg{filter:brightness(0) opacity(.28)}.gb>.no{background:#cfd6c6;border-style:dashed}.mfk>.no .gi svg{filter:saturate(.5) brightness(.7)}.gb small{font-size:13px;display:block}.dex>div[class^=g]{border-color:var(--q)}.q4 i{width:10px;height:10px;border-radius:50%}.q4 .on{background:var(--q)}.pk img{width:72px;height:72px}.pk img.no{filter:brightness(0) opacity(.3)}.sks{display:flex;gap:6px;margin-top:6px}.sks .gi{width:42px;height:42px;border-width:2px}.sks .gi.un::after{font-size:10px;line-height:13px}#cW{margin:2px 0 12px}#cW b{font-size:18px;color:#ffd98a}@media(prefers-reduced-motion:reduce){.made .gi{animation:none}}
+.gi.un{box-shadow:none!important;overflow:hidden}
 </style>
 </head>
 <body>
@@ -2274,7 +2275,7 @@ const PFX = (() => {
 for (const k in PFX) PFX[k].d = Math.round(PFX[k].d * .86); // 三隻一起上，節奏快一點
 
 // 主程式：把定位、迷霧、規則和畫面接起來
-const VER = 'c93b88001e'; // 打包時自動填
+const VER = 'b55b4d6ece'; // 打包時自動填
 const FONT = '"LXGW WenKai TC","Kaiti TC","PingFang TC",sans-serif';
 const TILE_SRC = { // 台灣用國土測繪中心，其他地方用開放街圖
   tw: { u: 'https://wmts.nlsc.gov.tw/wmts/EMAP/default/GoogleMapsCompatible/{z}/{y}/{x}', by: '國土測繪中心', a: 'https://maps.nlsc.gov.tw/' },
@@ -3190,6 +3191,7 @@ function dexOne(k) {
 $('bDex').onclick = () => bookSheet();
 
 // 庫房、合成爐、四本圖鑑的畫面。規則在 game-fuse.js
+const qq = r => qt(r).replace('"qt"', `"qt g${r}"`); // 一行裡有兩種顏色時用
 const STN = { sword: '攻擊', robe: '防禦', charm: '氣血' }, gval = g => (g.v + (g.p || 0) * (1 + g.r)) * (g.k === 'charm' ? 4 : 1), gkind = g => g.k === 'sword' ? WN[g.w || 'jian'] : KN[g.k];
 // 庫房裡有沒有比身上強的（武器要另一種才算，同一種早就自動換了）
 const bagBest = s => { let b = null; for (const g of s.bag) if (Rules.better(g, s.gear[g.k]) && (!b || Fuse.val(g) - Fuse.val(s.gear[g.k] || { v: 0, p: 0, r: 0 }) > b.d)) b = { g, d: Fuse.val(g) - Fuse.val(s.gear[g.k] || { v: 0, p: 0, r: 0 }) }; return b?.g || null; };
@@ -3216,8 +3218,8 @@ function storeSheet(f = stF, keep) {
 function fuseSheet(keep) { // 合成爐：裝備、秘笈合本、合招
   const s = A.s, y = keep ? $('shB').scrollTop : 0, L = Fuse.list(s), mel = MF.BASE.filter(k => s.mf[k] && (s.mf[k].g || 0) < 3), nm = { sword: '武器', robe: '袍', charm: '佩', claw: '靈寵的爪', cape: '靈寵的披' };
   sheet('合成', `<p>同一類、同一個顏色的湊夠了，就能合成高一級的一件，一定成功。會先用最差的，身上穿的和鎖住的不會動。你有 ${s.stone} 靈石。</p>${LEGEND}
-  <h3>裝備</h3>${L.map(x => `<div class="li q g${x.r + 1} fu">${gpic({ ...x.P[x.P.length - 1], k: x.k, r: x.r + 1 })}<div><b>${qt(x.r)}${nm[x.k]} ${x.need} 件，合成${qt(x.r + 1)}1 件</b><div class="bar mb"><i style="width:${Math.min(1, x.P.length / x.need) * 100}%"></i><em>${x.P.length} / ${x.need} 件</em></div></div><button class="${x.ok ? 'main' : 'btn'}" data-k="${x.k}" data-r="${x.r}" ${x.ok ? '' : 'disabled'}>合成<small>${x.fee} 靈石</small></button></div>`).join('') || '<p>庫房還沒有材料。開寶箱、斬妖掉的裝備，用不到的會自己收進來。</p>'}
-  <h3>秘笈合本</h3><p>同一招的秘笈存夠本數，可以把整招升一個顏色，層數照留。</p>${mel.map(k => { const m = s.mf[k], g = m.g || 0, n = MF.MELT[g], ok = MF.meltable(s, k); return `<div class="li q g${g + 1}">${apic(k, g + 1)}<div><b>${MFS[k].n}升成${qt(g + 1)}</b><div class="bar mb"><i style="width:${Math.min(1, m.n / n) * 100}%"></i><em>${m.n} / ${n} 本</em></div></div><button class="${ok ? 'main' : 'btn'}" data-m="${k}" ${ok ? '' : 'disabled'}>合本</button></div>`; }).join('') || '<p>學會的招都是仙品了。</p>'}
+  <h3>裝備</h3>${L.map(x => `<div class="li q g${x.r + 1} fu">${gpic({ ...x.P[x.P.length - 1], k: x.k, r: x.r + 1 })}<div><b>${qq(x.r)}${nm[x.k]} ${x.need} 件，合成${qq(x.r + 1)}1 件</b><div class="bar mb"><i style="width:${Math.min(1, x.P.length / x.need) * 100}%"></i><em>${x.P.length} / ${x.need} 件</em></div></div><button class="${x.ok ? 'main' : 'btn'}" data-k="${x.k}" data-r="${x.r}" ${x.ok ? '' : 'disabled'}>合成<small>${x.fee} 靈石</small></button></div>`).join('') || '<p>庫房還沒有材料。開寶箱、斬妖掉的裝備，用不到的會自己收進來。</p>'}
+  <h3>秘笈合本</h3><p>同一招的秘笈存夠本數，可以把整招升一個顏色，層數照留。</p>${mel.map(k => { const m = s.mf[k], g = m.g || 0, n = MF.MELT[g], ok = MF.meltable(s, k); return `<div class="li q g${g + 1}">${apic(k, g + 1)}<div><b>${MFS[k].n}升成${qq(g + 1)}</b><div class="bar mb"><i style="width:${Math.min(1, m.n / n) * 100}%"></i><em>${m.n} / ${n} 本</em></div></div><button class="${ok ? 'main' : 'btn'}" data-m="${k}" ${ok ? '' : 'disabled'}>合本</button></div>`; }).join('') || '<p>學會的招都是仙品了。</p>'}
   <h3>合招</h3><p>兩招都練到${layer(MF.ML)}，各用 ${MF.MN} 本秘笈和 ${MF.MS} 靈石，合出只有這裡才有的招。原本兩招都會留著，合招的層數和顏色跟著兩招裡低的那一招走。</p>${MF.MIX.map(k => { const M = MFS[k], x = MF.mixed(s, k), gr = x.own ? MF.gr(s, k) : 0; return `<div class="li q g${gr} ${x.own ? '' : 'un'} mx">${x.own ? apic(k, gr) : apic(k, 0, x.ok ? '' : 'un')}<div><b>${seal(M.t)}${M.n}</b><span>${x.own ? `會了，${layer(MF.lv(s, k))}。` : ''}${M.f(MF.pow(Math.max(1, MF.lv(s, k)), gr))}</span>${x.own ? '' : x.a.map(a => { const m = s.mf[a]; return `<small>${MFS[a].n}：${!m ? '還沒學會' : `${layer(m.l)}${m.l < MF.ML ? `，要練到${layer(MF.ML)}` : ''}，秘笈 ${m.n} / ${MF.MN} 本`}</small>`; }).join('')}</div>${x.own ? '' : `<button class="${x.ok ? 'main' : 'btn'}" data-x2="${k}" ${x.ok ? '' : 'disabled'}>合招</button>`}</div>`; }).join('')}
   <div class="act"><button class="btn" id="fuB">回行囊</button><button class="btn" id="fuS">看庫房</button></div>`);
   $('shB').scrollTop = y; const all = a => $('shB').querySelectorAll(`[data-${a}]`), back = `<div class="act"><button class="main" id="fuOk">好</button></div>`, show = (t, h) => { save(true); hud(); sheet(t, h + back); $('fuOk').onclick = () => fuseSheet(); };
