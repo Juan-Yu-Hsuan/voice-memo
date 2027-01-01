@@ -7,6 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta name="apple-mobile-web-app-title" content="踏霧行">
 <meta name="theme-color" content="#0f3540">
+<link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap">
 <style>:root{--deep:#0f3540;--deep2:#174a58;--silk:#f4f1de;--ink:#10303a;--red:#cf3a24;--gold:#e0ad3f;--jade:#5fae8b;--mist:#dfe7e1}
@@ -470,6 +471,7 @@ class Battle {
 const svg = (b, w = 120, h = 120) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w * 3}" height="${h * 3}">${b}</svg>`;
 const eye = (x, y, r = 4, c = '#10303a') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><circle cx="${x - r * .35}" cy="${y - r * .4}" r="${r * .35}" fill="#fff"/>`;
 const ART = {
+  wisp: svg(`<ellipse cx="60" cy="108" rx="24" ry="5" fill="#10303a" opacity=".25"/><path d="M60 8c6 22 34 34 34 62 0 20-15 34-34 34S26 90 26 70c0-16 10-24 14-38 8 6 10 12 10 18 8-10 12-24 10-42z" fill="#5c628c"/><path d="M60 8c6 22 34 34 34 62 0 20-15 34-34 34 24-20 22-52 6-70 0-10-2-18-6-26z" fill="#40456b"/><path d="M60 50c4 12 16 18 16 32 0 10-7 16-16 16s-16-6-16-16c0-12 12-18 16-32z" fill="#9fa4c9"/><circle cx="52" cy="80" r="4.5" fill="#ffe08a"/><circle cx="69" cy="80" r="4.5" fill="#ffe08a"/>`),
   hero: svg(`<ellipse cx="60" cy="113" rx="27" ry="5" fill="#10303a" opacity=".28"/>
 <path d="M78 42 98 20" stroke="#10303a" stroke-width="8" stroke-linecap="round"/><path d="M78 42 97 21" stroke="#c9a35c" stroke-width="4" stroke-linecap="round"/><path d="M82 29l12 11" stroke="#e0ad3f" stroke-width="4.5" stroke-linecap="round"/>
 <path d="M45 92l-3 19h13l3-17zM63 92l2 19h13l-4-20z" fill="#10303a"/>
@@ -719,6 +721,7 @@ class BattleScene {
   size() { const r = this.cv.getBoundingClientRect(); this.w = r.width || 390; this.h = r.height || 320; const d = Math.min(2, devicePixelRatio || 1); this.cv.width = this.w * d; this.cv.height = this.h * d; this.d = d; }
   pop(t, side, c, big) { this.fx.push({ t, side, c, big, a: performance.now() }); }
   draw(now, b, ter) {
+    if (Math.abs(this.cv.clientHeight - this.h) > 1 || Math.abs(this.cv.clientWidth - this.w) > 1) if (this.cv.clientHeight) this.size(); // 排版變了就重量，不然畫面會壓扁
     const g = this.g, { w, h, d } = this, T = now / 1000; g.setTransform(d, 0, 0, d, 0, 0); const sh = this.shake > now ? (Math.random() - .5) * 8 : 0; g.save(); g.translate(sh, sh * .6);
     scene(g, w, h, ter, T); const s = Math.min(w * .44, h * .62), base = h * .9, bs = s * (b.b.boss ? 1.12 : .92);
     // 怪物
@@ -826,8 +829,8 @@ function scan() {
 }
 const label = e => e.place ? e.n : e.type === 'beast' ? (e.lit ? BEASTS[e.b].n : '一股妖氣') : (e.lit ? '野外寶箱' : '寶光隱隱');
 function dockEnt(e) {
-  const inr = e.d <= e.r, fly = A.trk.flying; const what = e.foe ? `${BEASTS[e.foe.b].n}　第 ${e.foe.lv} 重` : e.place ? (A.s.chests[e.id] ? '今天的機緣' : '景點寶箱') : '';
-  dock({ img: e.lit || e.place ? e.show : 'chest', n: label(e), t: fly ? '御劍中，停下來才能出手' : inr ? (what && what !== label(e) ? what : '就在身邊') : `${Geo.compass(Geo.bearing(A.pos, e))}方 ${Geo.fmt(e.d)}${e.place && e.foe ? '，有' + BEASTS[e.foe.b].n : ''}`, go: fly ? null : inr ? (e.foe ? '拔劍' : '開箱') : '看看', main: inr, e });
+  const inr = e.d <= e.r, fly = A.trk.flying; const what = e.foe ? `${e.place ? BEASTS[e.foe.b].n + '　' : ''}第 ${e.foe.lv} 重，屬${EL[BEASTS[e.foe.b].el].n}` : e.place ? (A.s.chests[e.id] ? '今天的機緣' : '景點寶箱') : '';
+  dock({ img: e.lit || e.place ? e.show : e.type === 'beast' ? 'wisp' : 'chest', n: label(e), t: fly ? '御劍中，停下來才能出手' : inr ? (what && what !== label(e) ? what : '就在身邊') : `${Geo.compass(Geo.bearing(A.pos, e))}方 ${Geo.fmt(e.d)}${e.place && e.foe ? '，有' + BEASTS[e.foe.b].n : ''}`, go: fly ? null : inr ? (e.foe ? '拔劍' : '開箱') : '看看', main: inr, e });
 }
 function dock(o) { const sig = JSON.stringify([o.img, o.n, o.t, o.go]); A.dockE = o.e; A.dockIn = o.main; if (sig === A.dockSig) return; A.dockSig = sig; $('dImg').src = pic(o.img); $('dName').textContent = o.n; $('dTxt').textContent = o.t; $('dGo').hidden = !o.go; $('dGo').textContent = o.go || ''; $('dGo').className = o.main ? 'main' : 'btn'; }
 $('dGo').onclick = () => { const e = A.dockE; if (!e) return; A.dockIn ? act(e) : place(e); };
