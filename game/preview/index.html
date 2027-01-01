@@ -83,7 +83,7 @@ nav button{width:54px;height:56px;background:var(--silk);border-radius:12px;font
 .li{display:flex;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid #cfd3bd;width:100%;text-align:left}.li>div{flex:1}.li img{width:46px;height:46px;object-fit:contain;flex:none}.li span{display:block;font-size:15px;line-height:1.4}.li>button,.li>.btn{flex:none;min-width:76px}
 .tabs{display:flex;gap:4px;margin:6px 0 4px;background:#dfe3cd;border-radius:10px;padding:3px}.tabs button{flex:1;border-radius:8px;font-size:16px}.tabs .on{background:var(--deep);color:var(--silk);font-weight:700}
 .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}.nums b{display:block;font-size:clamp(19px,5.8vw,23px);line-height:1.15}.nums div{font-size:15px}
-.dim{opacity:.55}.seal{display:inline-block;background:var(--red);color:#fff;border-radius:5px;padding:0 7px;font-size:14px}
+.li span.seal{display:inline-block;line-height:1.5}.dim{opacity:.55}.seal{display:inline-block;background:var(--red);color:#fff;border-radius:5px;padding:0 7px;font-size:14px}
 input,textarea{font-size:16px;line-height:1.4;font-family:inherit;width:100%;border:2px solid #9fb3ad;border-radius:10px;background:#fff;color:var(--ink);padding:10px;-webkit-user-select:text;user-select:text}
 label.sw{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #cfd3bd}label.sw input{width:26px;height:26px;flex:none;accent-color:var(--red)}label.sw span{flex:1}
 @media(max-height:800px){nav{gap:5px}nav button{height:47px;min-height:44px}nav svg{width:21px;height:21px}}
@@ -2274,7 +2274,7 @@ function petSheet(id) {
     h += `<div class="petTop"><img src="${pic('pet_' + p.k)}" alt=""><div><b>${esc(petName(p))}</b>${Pets.stageName(p.lv)}，第 ${p.lv} 重，屬${EL[sp.el].n}<div class="bar"><i style="width:${Math.min(100, p.exp / nd * 100)}%"></i><em>${p.exp} / ${nd}</em></div><small>${capped ? '要你先突破，牠才能再升' : p.lv < 9 ? '第 9 重長成成獸' : p.lv < 20 ? '第 20 重化為靈獸' : '已化為靈獸'}</small></div></div>
     <p>攻擊 ${Math.round(st.atk)}，替你減傷 ${Math.round(st.cut * 100)}%。</p>
     <div class="act">${!on ? T.length < Pets.TEAM ? '<button class="main" id="pOn">加入隊伍</button>' : '<button class="main" id="pOn">換下最後一隻，讓牠上</button>' : `${T[0] === p ? '' : '<button class="main" id="pLead">當領隊</button>'}<button class="btn" id="pOff">留在家</button>`}</div>
-    <h3>技能</h3><p>帶兩招，打架時輪流放。在戰鬥裡點牠，可以換下一招。</p>${Pets.skills(p.k).map(k => { const S = PSK[k], kn = p.lv >= S.lv, i = st.sks.indexOf(k); return `<div class="li q g${+k.slice(-1) - 1} ${kn ? '' : 'un'}">${kn ? psic(k) : psic(k).replace('gi ai', 'gi ai un')}<div><b>${S.n}${i >= 0 ? '　<span class="seal">帶著</span>' : ''}</b><span>${S.d}</span>${kn ? '' : `<small>第 ${S.lv} 重學會</small>`}</div>${kn && !(i >= 0 && st.sks.length < 2) ? `<button class="btn" data-sk="${k}">${i >= 0 ? '放下' : '帶上'}</button>` : ''}</div>`; }).join('')}
+    <h3>技能</h3><p>帶兩招，打架時輪流放，帶上新的會換掉最早那招。在戰鬥裡點牠，可以換下一招。</p>${Pets.skills(p.k).map(k => { const S = PSK[k], kn = p.lv >= S.lv, i = st.sks.indexOf(k); return `<div class="li q g${+k.slice(-1) - 1} ${kn ? '' : 'un'}">${kn ? psic(k) : psic(k).replace('gi ai', 'gi ai un')}<div><b>${S.n}${i >= 0 ? '　<span class="seal">帶著</span>' : ''}</b><span>${S.d}</span>${kn ? '' : `<small>第 ${S.lv} 重學會</small>`}</div>${kn && !(i >= 0 && st.sks.length < 2) ? `<button class="btn" data-sk="${k}">${i >= 0 ? '放下' : '帶上'}</button>` : ''}</div>`; }).join('')}
     <h3>穿戴</h3>
     <div class="slots">${Object.keys(PG).map(k => { const g = p.gear[k]; return `<button data-slot="${k}" class="${g ? 'full q g' + g.r : ''}">${g ? gpic({ ...g, k }) : ''}<b>${g ? esc(g.n) : PG[k].n}</b><small>${g ? `${qt(g.r)}${Pets.val(g)}` : '空著'}</small><small>${PG[k].w}</small></button>`; }).join('')}</div>
     <div class="act"><button class="btn" id="pFeed" ${s.stone < c || capped ? 'disabled' : ''}>餵靈石<small>${c} 顆，你有 ${s.stone}</small></button><button class="btn" id="pBest">自動戴最好的</button></div>
@@ -2446,6 +2446,7 @@ function dexOne(k) {
 }
 $('bDex').onclick = () => dexSheet();
 
+for (const k in PFX) PFX[k].d *= 4;
 }
 </script>
 </body>
