@@ -1414,7 +1414,7 @@ function bui(lite) {
   $('arts').innerHTML = s.arts.map(k => { const on = s.art; s.art = k; const m = B.mul(); s.art = on; return `<button data-a="${k}" class="${k === on ? 'on' : ''}" aria-pressed="${k === on}"><b style="color:${EL[k].c}">${EL[k].n}</b> ${EL[k].art}<small>${m > 1 ? '相剋' : m < 1 ? '受制' : '普通'}</small></button>`; }).join('');
   $('mfs').innerHTML = s.mfs.map((k, i) => { if (!k) return '<button disabled class="no"><b>空著</b><small>到「功法」配招</small></button>'; const M = MFS[k], gr = MF.gr(s, k), c = MF.cost(k, s.mf[k].l, gr); return `<button id="m${i}" data-m="${k}" class="${M.t} q g${gr}" ${busy || B.qi < c ? 'disabled' : ''}>${mic(k)}<b>${M.n}</b><small>真氣 ${c}</small></button>`; }).join('');
   $('mSt').textContent = B.mine(); const fs = B.foes(), weak = Object.keys(EL).find(k => EL[k].beat === B.b.el); $('fEl').textContent = `屬${EL[B.b.el].n}，怕${EL[weak].n}${fs ? '，' + fs : ''}`;
-  for (const i of ['aSlash', 'aGuard', 'aPill', 'aRun']) $(i).disabled = busy; if (s.pill < 1) $('aPill').disabled = true;
+  for (const i of ['aSlash', 'aGuard', 'aPill', 'aRun']) $(i).disabled = busy; if (B.D) $('aRun').disabled = false; if (s.pill < 1) $('aPill').disabled = true;
 }
 $('arts').onclick = ev => { const b = ev.target.closest('[data-a]'); if (b && !busy) { A.s.art = b.dataset.a; bui(); } };
 async function move(a) {
@@ -1623,11 +1623,10 @@ const RUN = { // 每一回合回傳過不過
 // 第一次遇到一種打法，先說明
 function teach(k, again) {
   const s = A.s, [n, h] = DUELS[k] ? [DUELS[k].n, DUELS[k].h] : WAYS[k] || []; if (!n || (s.ways[k] && !again)) return Promise.resolve(); s.ways[k] = 1;
-  return new Promise(ok => { sheet(`打法：${n}`, `<p>${h}。</p>${DUELS[k] && !['gift', 'quiz'].includes(k) ? `<p>要過 ${DUELS[k].need > 1 ? '好幾關' : '一關'}，失手幾次還沒關係。帶著靈寵多一次機會。</p>` : ''}<div class="act"><button class="main" data-x>知道了</button></div>`); A.onclose = ok; });
+  return new Promise(ok => { sheet(`打法：${n}`, `<p>${h}。</p>${DUELS[k] && !['gift', 'quiz'].includes(k) ? `<p>${DUELS[k].need > 1 ? '要連過好幾關' : '過一關就贏'}，失手幾次還沒關係。帶著靈寵多一次機會。</p>` : ''}<div class="act"><button class="main" data-x>知道了</button></div>`); A.onclose = ok; });
 }
 async function duel(k, o = {}) { // 跑完一場比試，回傳贏沒贏
-  const b = B, s = A.s, U = DUELS[k], D = b.D = { k, ok: 0, need: o.need || U.need, life: (o.life ?? U.life) + (b.pet ? 1 : 0) }; await teach(k); if (B !== b) throw 'quit';
-  $('kit').hidden = true; $('duel').hidden = false; arena.size();
+  const b = B, s = A.s, U = DUELS[k], D = b.D = { k, ok: 0, need: o.need || U.need, life: (o.life ?? U.life) + (b.pet ? 1 : 0) }; $('kit').hidden = true; $('duel').hidden = false; $('dBtns').innerHTML = ''; say(U.h); if (o.solo) { $('fBar').style.width = '100%'; $('fTxt').textContent = `0 / ${D.need}`; } await teach(k); if (B !== b) throw 'quit'; arena.size();
   try {
     while (D.ok < D.need) {
       $('dG').hidden = true; $('dLife').textContent = `過了 ${D.ok} / ${D.need} 關，還能失手 ${D.life} 次`; if (o.solo) { $('fBar').style.width = (1 - D.ok / D.need) * 100 + '%'; $('fTxt').textContent = `${D.ok} / ${D.need}`; }
