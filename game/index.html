@@ -888,7 +888,7 @@ class BattleScene {
     }
     if (b.psh > 0) { const q = this.map.img.hero; g.strokeStyle = '#63b9d6'; g.lineWidth = 4; g.globalAlpha = .8; g.beginPath(); g.ellipse(hx, base - s * .46, s * .55, s * .56, 0, 0, 7); g.stroke(); g.globalAlpha = .14; g.fillStyle = '#63b9d6'; g.fill(); g.globalAlpha = 1; }
     if (b.burn > 0) { g.fillStyle = '#f59a3c'; for (let i = 0; i < 9; i++) { const u = (T * .9 + i / 9) % 1; g.globalAlpha = 1 - u; g.beginPath(); g.arc(fx + Math.sin(i * 2.4 + T) * bs * .36, base - bs * .1 - u * bs * .9, 6 * (1 - u) + 1, 0, 7); g.fill(); } g.globalAlpha = 1; }
-    for (const f of this.fx) { const a = (now - f.a) / (f.t ? 900 : 320); if (a > 1) continue; const x = f.side === 2 ? w * .45 : f.side ? fx : hx, y = f.side === 2 ? base - s * .42 : base - s * .6;
+    for (const f of this.fx) { const a = (now - f.a) / (f.t ? 900 : 320); if (a > 1 || a < 0) continue; const x = f.side === 2 ? w * .45 : f.side ? fx : hx, y = f.side === 2 ? base - s * .42 : base - s * .6;
       if (f.slash) { g.save(); g.translate(x, y + s * .1); g.rotate(-.6); g.globalAlpha = 1 - a; g.fillStyle = f.c; const R = s * (.35 + a * .4); g.beginPath(); g.arc(0, 0, R, -1.3, 1.3); g.arc(-R * .35, 0, R * .92, 1.1, -1.1, true); g.fill(); g.restore(); }
       else { g.globalAlpha = 1 - a ** 3; this.map.text(g, f.t, x, y - a * 46, f.big ? 38 : 27, f.c, '#10303a'); } g.globalAlpha = 1; }
     this.fx = this.fx.filter(f => now - f.a < 900); g.restore();
@@ -1133,13 +1133,13 @@ function tap(x, y) {
 /* ---------- 迴圈 ---------- */
 let last = 0, drawn = 0;
 function frame(now) {
+  requestAnimationFrame(frame); // 先排下一格，這一格就算出錯，動畫也不會停
   const dt = Math.min(.25, (now - last) / 1000 || 0); last = now;
   if (!$('battle').hidden && B) { gp = .5 + .5 * Math.sin(now / (calm ? 900 : 560)); $('mark').style.left = gp * 100 + '%'; arena.draw(now, B, B.ter); }
   else if (!$('game').hidden) {
     if (A.src?.tick?.(dt)) { } const mv = now - A.lastMove < (A.mode === 'real' ? 2500 : 250);
     if (now - drawn > (mv || pt.size ? 15 : 60)) { drawn = now; map.draw({ pet: petDraw(), me: A.pos, ents: A.ents, near: A.near, time: now, moving: mv, flying: A.trk.flying || (A.mode === 'spirit' && A.src.speed > 500 && mv), left: A.left, target: A.src?.target }); }
   } else if (now - drawn > 45) { drawn = now; const c = $('poster'), r = c.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1), W = Math.round(r.width * d), H = Math.round(r.height * d); if (W && (c.width !== W || c.height !== H)) { c.width = W; c.height = H; } const g = c.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); poster(g, r.width, r.height, calm ? 0 : now / 1000, map.img.hero); }
-  requestAnimationFrame(frame);
 }
 map.onload = () => { map.sig = ''; }; addEventListener('resize', () => { if (!$('game').hidden) map.resize(); if (!$('battle').hidden) arena.size(); });
 document.fonts?.ready?.then(() => { map.sig = ''; });
