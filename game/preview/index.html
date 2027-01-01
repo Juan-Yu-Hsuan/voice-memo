@@ -2798,7 +2798,7 @@ function dexOne(k) {
 }
 $('bDex').onclick = () => dexSheet();
 
-addEventListener('hashchange',()=>{if(location.hash==='#hold'){A.mode='real';A.navAuto=false;A.src.target=null;A.gate.fast=true;A.gate.rx=Date.now()+1e9;gateSee()}if(location.hash==='#ok'){A.gate.ok=true;gateSee()}});
+addEventListener('hashchange',()=>{if(location.hash==='#hold'){A.mode='real';A.navAuto=false;A.src.target=null;A.gate.fast=true;A.gate.rx=Date.now()+1e9;gateSee()}if(location.hash.startsWith('#f:')){const [,k,lv,c]=location.hash.split(':'),s=A.s;Object.assign(s,{lv:+lv||1,hp:null,pill:3});if(+lv>1){s.mf={jue:{l:3,n:0,g:1},zhong:{l:2,n:0,g:0},lang:{l:3,n:0,g:2}};s.mfs=['jue','zhong','lang'];s.pets=['fox','turtle','bird'].map((k,i)=>({id:'p'+i,k,name:'',lv:9,exp:0,gear:{claw:null,cape:null,charm:null}}));s.pet='p0';s.team=['p0','p1','p2']}if(c)s.ways.swipe=1;else delete s.ways.swipe;close();if(B)$('aRun').onclick();fight({id:'zz'+Date.now(),foe:{b:k,lv:+lv||1}})}if(location.hash==='#ok'){A.gate.ok=true;gateSee()}});
 }
 </script>
 </body>
