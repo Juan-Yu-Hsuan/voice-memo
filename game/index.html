@@ -830,7 +830,7 @@ const Pets = {
   },
   price: g => 5 + g.v,
   // 收進靈寵行囊，滿了把最差的換成靈石
-  stash(s, g) { Books.note(s, g); s.pbag.push(g); if (s.pbag.length > 60) { const w = s.pbag.reduce((a, b) => this.val(b) < this.val(a) ? b : a); s.pbag.splice(s.pbag.indexOf(w), 1); s.stone += this.price(w); } },
+  stash(s, g) { Books.note(s, g); s.pbag.push(g); if (s.pbag.length > 60) { const L = s.pbag.filter(x => !x.lk), w = (L.length ? L : s.pbag).reduce((a, b) => this.val(b) < this.val(a) ? b : a); s.pbag.splice(s.pbag.indexOf(w), 1); s.stone += this.price(w); } },
   wear(s, p, i) { const g = s.pbag[i]; if (!g || !(g.k in p.gear)) return; s.pbag.splice(i, 1); if (p.gear[g.k]) s.pbag.push(p.gear[g.k]); p.gear[g.k] = g; },
   off(s, p, k) { if (p.gear[k]) { s.pbag.push(p.gear[k]); p.gear[k] = null; } },
   best(s, p) { let n = 0; for (const k in PG) { let b = -1; s.pbag.forEach((g, i) => { if (g.k === k && this.val(g) > this.val(p.gear[k]) && (b < 0 || this.val(g) > this.val(s.pbag[b]))) b = i; }); if (b >= 0) { this.wear(s, p, b); n++; } } return n; },
@@ -2275,7 +2275,7 @@ const PFX = (() => {
 for (const k in PFX) PFX[k].d = Math.round(PFX[k].d * .86); // 三隻一起上，節奏快一點
 
 // 主程式：把定位、迷霧、規則和畫面接起來
-const VER = '35b7e7d313'; // 打包時自動填
+const VER = '3ff881bfed'; // 打包時自動填
 const FONT = '"LXGW WenKai TC","Kaiti TC","PingFang TC",sans-serif';
 const TILE_SRC = { // 台灣用國土測繪中心，其他地方用開放街圖
   tw: { u: 'https://wmts.nlsc.gov.tw/wmts/EMAP/default/GoogleMapsCompatible/{z}/{y}/{x}', by: '國土測繪中心', a: 'https://maps.nlsc.gov.tw/' },
@@ -2680,7 +2680,7 @@ zone.addEventListener('pointermove', () => { TK.act = performance.now(); }, true
 zone.addEventListener('pointerdown', e => { if (off(e) || (ST.id != null && performance.now() - ST.t < 1500)) return; const t = performance.now(), x = e.clientX, y = e.clientY; Object.assign(ST, { id: e.pointerId, t, t0: t, x, y, ax: x, ay: y, at: t, h0: t, arm: true, far: 0, px: x, py: y }); });
 zone.addEventListener('pointermove', e => {
   if (e.pointerId !== ST.id) return; const t = performance.now(), x = e.clientX, y = e.clientY, S = ST; S.far = Math.max(S.far, Math.hypot(x - S.px, y - S.py)); S.mv = t; TR.push({ x, y, t }); if (TR.length > 40) TR.shift();
-  if (S.arm && t - S.t > 50 && Math.hypot(S.x - S.ax, S.y - S.ay) < 14) { S.at = t - 16; S.ax = S.x; S.ay = S.y; } // 手指停著不會有訊號，剛剛才開始動
+  if (S.arm && t - S.t > 50 && Math.hypot(S.x - S.ax, S.y - S.ay) < 7) { S.at = t - 16; S.ax = S.x; S.ay = S.y; } // 手指停著不會有訊號，剛剛才開始動
   if (S.arm) { const d = Math.hypot(x - S.ax, y - S.ay); if (d < 7) { S.ax = S.ax * .7 + x * .3; S.ay = S.ay * .7 + y * .3; S.at = t; } else if (d >= (B?.wk === 'qiang' && !B.tel && !B.D ? 104 : FAR)) { S.arm = false; S.ux = (x - S.ax) / d; S.uy = (y - S.ay) / d; S.fx = x; S.fy = y; S.ft = t; stroke(S, d / Math.max(8, t - S.at), x, y); } }
   else { const p = (x - S.fx) * S.ux + (y - S.fy) * S.uy, q = Math.hypot(x - S.fx, y - S.fy); if (p > 0 && p > q * .5) { S.fx = x; S.fy = y; S.ft = t; } else if (q > 13) { S.arm = true; S.ax = S.fx; S.ay = S.fy; S.at = S.ft; S.h0 = S.ft; } } // 轉彎了，下一劍開始
   S.x = x; S.y = y; S.t = t;
