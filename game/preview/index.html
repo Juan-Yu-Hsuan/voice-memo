@@ -1508,7 +1508,7 @@ const pics = {}, pic = k => { // 面板用的圖和地圖同一張，還沒畫�
   if (pics[k]) return pics[k]; const c = map.img[k]; if (c.toDataURL) try { return pics[k] = c.toDataURL('image/png'); } catch { }
   return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(ART[k]);
 };
-const calm = false;
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 World.init();
 const map = new MapView($('map')), arena = new BattleScene($('arena'), map), A = { mode: null, s: null, fog: null, trk: new Tracker(), src: null, pos: null, follow: true, near: null, ents: [], tilesOk: false, lastMove: 0, left: false, wild: new Map() };
 const today = () => Day.key();
@@ -1786,8 +1786,8 @@ function tap(x, y) {
 /* ---------- 迴圈 ---------- */
 let last = 0, drawn = 0;
 function credit() { const k = map.shown || ''; if (A.cr === k) return; A.cr = k; const c = TILE_SRC[k]; $('credit').hidden = !c; if (c) { $('credit').textContent = c.by; $('credit').href = c.a; } }
-function frame(now) {
-  requestAnimationFrame(frame); // 先排下一格，這一格就算出錯，動畫也不會停
+function frame() {
+  requestAnimationFrame(frame); const now = performance.now(); // 先排下一格，這一格就算出錯，動畫也不會停。時間一律用同一個鐘，手機卡一下特效也不會對不上
   const dt = Math.min(.25, (now - last) / 1000 || 0); last = now;
   if (!$('battle').hidden && B) { if (B.D || DU.q.length) duTick(now); if (!B) return; gp = .5 + .5 * Math.sin(now / (calm ? 900 : B.w === 'drift' ? 400 : 560)); $('mark').style.left = gp * 100 + '%'; $('mark').className = B.w === 'dark' && Math.abs(gp - .5) < .34 ? 'gone' : ''; arena.draw(now, B, B.ter); }
   else if (!$('game').hidden) {
