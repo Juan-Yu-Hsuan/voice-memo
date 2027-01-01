@@ -35,7 +35,7 @@ h1{margin:0;font-size:clamp(52px,16vw,76px);line-height:1.05;letter-spacing:.06e
 .bar em{position:absolute;inset:0;text-align:center;font:700 13px/16px system-ui,sans-serif;color:#fff}
 nav{position:absolute;right:10px;top:calc(max(10px,env(safe-area-inset-top)) + 84px);display:grid;gap:8px}
 nav button{width:54px;height:56px;background:var(--silk);border-radius:12px;font-size:13px;line-height:1.2;box-shadow:0 2px 0 #9fb3ad}nav svg{display:block;width:26px;height:26px;margin:0 auto;fill:var(--ink)}#bMe.on svg{fill:var(--red)}
-.nav-dot,#petDot{position:absolute;top:5px;right:6px;width:11px;height:11px;border-radius:50%;background:var(--red)}nav button{position:relative}
+.nav-dot,#petDot,#mfDot{position:absolute;top:5px;right:6px;width:11px;height:11px;border-radius:50%;background:var(--red)}nav button{position:relative}
 .petTop{display:flex;gap:14px;align-items:center}.petTop img{width:136px;height:136px;object-fit:contain;flex:none}.petTop>div{flex:1}.petTop b{font-size:21px;line-height:1.25;display:block}.petTop .bar{background:#c3c9b2;margin:6px 0 3px}.petTop .bar i{background:var(--gold)}.petTop .bar em{color:var(--ink)}
 .slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.slots button{background:#e6e8d2;border:2px solid #b9c2a4;border-radius:12px;padding:8px 4px;min-height:88px;line-height:1.25}.slots button.full{background:var(--deep);border-color:var(--gold);color:var(--silk)}.slots b{display:block;font-size:16px}
 #banner{position:absolute;left:12px;right:76px;top:calc(max(10px,env(safe-area-inset-top)) + 86px);max-width:360px;background:var(--silk);border-radius:12px;padding:10px 14px;box-shadow:0 2px 0 #9fb3ad;opacity:0;transform:translateY(-8px);transition:.25s;pointer-events:none;white-space:pre-line}#banner.on{opacity:1;transform:none}
@@ -49,7 +49,9 @@ nav button{width:54px;height:56px;background:var(--silk);border-radius:12px;font
 #hint{margin:0 0 4px;text-align:center;font-weight:700;font-size:18px;min-height:1.5em}
 #arts{display:flex;gap:6px;margin:8px 0;overflow-x:auto}#arts button{flex:1 0 62px;border-radius:9px;background:var(--deep2);font-size:16px;border:2px solid transparent;line-height:1.2;padding:3px 2px}#arts .on{border-color:var(--gold);background:#22606f}#arts b,#arts small{display:block;font-size:13px}#arts b{font-size:17px}
 .gauge{position:relative;height:20px;border-radius:6px;background:#08242c;margin:4px 0 8px;overflow:hidden}.gauge i{position:absolute;top:0;bottom:0}.gauge .ok{left:25%;right:25%;background:#2a6d5a}.gauge .top{left:42.5%;right:42.5%;background:var(--red)}#mark{width:6px;margin-left:-3px;background:#fff;left:0}
-.moves{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:7px}.moves button{min-height:62px;border-radius:10px;background:var(--deep2);font-weight:700;padding:6px 2px;line-height:1.25}.moves button.main{background:var(--red)}
+.moves{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:7px}.mfb{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:7px}.mfb button{min-height:60px;border-radius:10px;background:#1b5f70;border-bottom:4px solid #63b9d6;line-height:1.2;padding:5px 2px 3px}.mfb .a{background:#7c2c20;border-color:#f0703c}.mfb .no{background:none;border:2px dashed #3c6b78}.mfb b{font-size:16px;white-space:nowrap}.mfb svg{width:20px;height:20px;fill:currentColor;vertical-align:-3px;margin-right:4px}
+#mSt{flex:1;font-style:normal;font-size:14px;color:#ffe09a;text-align:center;line-height:1.25}
+.mt{display:inline-block;font-style:normal;color:#fff;border-radius:5px;font-size:13px;line-height:20px;width:22px;text-align:center;margin-right:6px;vertical-align:2px;font-weight:700}.mf{align-items:flex-start}.ic{width:44px;height:44px;border-radius:10px;display:grid!important;place-items:center;flex:none}.ic svg{width:28px;height:28px;fill:#fff6dd}.mb{background:#c3c9b2;margin-top:6px}.mb i{background:var(--gold)}.mb em{color:var(--ink)}.two{flex:none!important;display:grid;gap:6px;width:72px}.two button{padding:6px 4px;width:100%}.mfs svg{width:30px;height:30px;fill:currentColor;display:block;margin:0 auto 2px}.mfs .sel{outline:3px solid var(--red);outline-offset:2px}.moves button{min-height:62px;border-radius:10px;background:var(--deep2);font-weight:700;padding:6px 2px;line-height:1.25}.moves button.main{background:var(--red)}
 .link{display:block;margin:2px auto 0;padding:0 24px;text-decoration:underline;text-underline-offset:4px}
 #veil{position:fixed;inset:0;background:rgba(8,36,44,.55)}
 #sheet{position:fixed;left:0;right:0;bottom:0;max-height:86%;max-width:560px;margin:auto;background:var(--silk);border-radius:18px 18px 0 0;display:flex;flex-direction:column}
@@ -63,7 +65,7 @@ nav button{width:54px;height:56px;background:var(--silk);border-radius:12px;font
 .dim{opacity:.55}.seal{display:inline-block;background:var(--red);color:#fff;border-radius:5px;padding:0 7px;font-size:14px}
 input,textarea{font-size:16px;line-height:1.4;font-family:inherit;width:100%;border:2px solid #9fb3ad;border-radius:10px;background:#fff;color:var(--ink);padding:10px;-webkit-user-select:text;user-select:text}
 label.sw{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #cfd3bd}label.sw input{width:26px;height:26px;flex:none;accent-color:var(--red)}label.sw span{flex:1}
-@media(max-height:640px){nav{gap:5px}nav button{height:48px;min-height:44px}nav svg{width:21px;height:21px}.moves button{min-height:52px}#hint{font-size:16px}#arts{margin:5px 0}}
+@media(max-height:640px){nav{gap:5px}nav button{height:48px;min-height:44px}nav svg{width:21px;height:21px}.moves button,.mfb button{min-height:48px}.pad{padding-top:4px}.gauge{margin:3px 0 5px}.link{min-height:36px}#hint{font-size:16px}#arts{margin:5px 0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -88,6 +90,7 @@ label.sw{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1
   <nav>
     <button id="bBag"><svg viewBox="0 0 40 40"><path d="M14 12c0-10 12-10 12 0h-3c0-6-6-6-6 0zM9 13h22c4 6 5 14 3 23H6c-2-9-1-17 3-23zM15 20v7h10v-7h-2v5h-6v-5z"/></svg>行囊</button>
     <button id="bPet"><svg viewBox="0 0 40 40"><path d="M20 19c-7 0-12 7-12 12 0 7 7 5 12 5s12 2 12-5c0-5-5-12-12-12zM7 14c4 0 6 4 5 8s-7 4-8-1 0-7 3-7zM33 14c3 0 4 2 3 7s-7 5-8 1 1-8 5-8zM15 4c4 0 5 5 4 9s-7 4-8-1 1-8 4-8zM25 4c3 0 5 3 4 8s-7 5-8 1 0-9 4-9z"/></svg>靈寵<i id="petDot" hidden></i></button>
+    <button id="bMf"><svg viewBox="0 0 40 40"><path d="M7 6c5-3 9-2 13 1 4-3 8-4 13-1v26c-5-2-9-2-13 2-4-4-8-4-13-2zM18 11c-3-2-5-2-7-1v17c3-1 5 0 7 1zM22 11v17c2-1 4-2 7-1V10c-2-1-4-1-7 1z"/></svg>功法<i id="mfDot" hidden></i></button>
     <button id="bLog"><svg viewBox="0 0 40 40"><path d="M13 4c5 0 6 6 5 11l-1 6h-8L8 15C7 9 8 4 13 4zM9 24h8c0 6-8 6-8 0zM27 12c5 0 6 5 5 10l-1 6h-8l-1-6c-1-5 0-10 5-10zM23 31h8c0 6-8 6-8 0z"/></svg>足跡</button>
     <button id="bSet"><svg viewBox="0 0 40 40"><path d="M6 10h12v4H6zM26 10h8v4h-8zM19 6h6v12h-6zM6 26h4v4H6zM18 26h16v4H18zM11 22h6v12h-6z"/></svg>設定</button>
     <button id="bMe"><svg viewBox="0 0 40 40"><path d="M20 3l14 33-14-9-14 9z"/></svg>定位</button>
@@ -103,10 +106,11 @@ label.sw{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1
   <canvas id="arena"></canvas>
   <div class="pad">
     <p id="hint"></p>
-    <div class="row"><b>你</b><span id="mTxt"></span></div><div class="bar hp"><i id="mBar"></i></div><div class="bar qi"><i id="qBar"></i><em id="qTxt"></em></div>
+    <div class="row"><b>你</b><i id="mSt"></i><span id="mTxt"></span></div><div class="bar hp"><i id="mBar"></i></div><div class="bar qi"><i id="qBar"></i><em id="qTxt"></em></div>
     <div id="arts" role="group" aria-label="劍式"></div>
     <div class="gauge" aria-hidden="true"><i class="ok"></i><i class="top"></i><i id="mark"></i></div>
-    <div class="moves"><button id="aSlash" class="main">出劍<small>紅區出手最痛</small></button><button id="aSkill">劍訣<small>真氣 40</small></button><button id="aGuard">護體<small>擋重擊</small></button><button id="aPill">回春丹<small id="pTxt"></small></button></div>
+    <div id="mfs" class="mfb" role="group" aria-label="功法"></div>
+    <div class="moves"><button id="aSlash" class="main">出劍<small>紅區出手最痛</small></button><button id="aGuard">護體<small>擋重擊</small></button><button id="aPill">回春丹<small id="pTxt"></small></button></div>
     <button id="aRun" class="link">遁走</button>
   </div>
 </section>
@@ -268,6 +272,7 @@ const Save = {
     gear: { sword: { n: '竹骨劍', r: 0, v: 4, p: 0 }, robe: { n: '粗布衫', r: 0, v: 2, p: 0 }, charm: null }, bag: [],
     visits: {}, chests: {}, slain: {}, beasts: {}, custom: [], today: { d: '', got: [] }, days: {}, last: null, set: { fill: true, awake: true, tiles: false }, steps: 0, tut: 0,
     pets: [], eggs: [], pet: null, petM: 0, pbag: [], // 靈寵：舊存檔沒有這幾項，讀取時自動補上
+    mf: { jue: { l: 1, n: 0 } }, mfs: ['jue', null, null], mfMiss: 0, // 功法：學會的招、帶出門的三招、幾次沒掉
   }),
   get(k) { try { return localStorage.getItem(k); } catch { this.ok = false; return this.mem[k] ?? null; } },
   put(k, v) { this.mem[k] = v; try { localStorage.setItem(k, v); this.ok = true; } catch { this.ok = false; } return this.ok; },
@@ -275,7 +280,7 @@ const Save = {
   unpack(txt) {
     const o = JSON.parse(txt); if (!o || o.v !== 1 || typeof o.lv !== 'number') throw new Error('bad');
     const fog = Fog.decode(o.fog), b = this.blank(); delete o.fog;
-    return { s: { ...b, ...o, set: { ...b.set, ...o.set } }, fog };
+    return { s: MF.fix({ ...b, ...o, set: { ...b.set, ...o.set } }), fog };
   },
   load(mode) { const t = this.get(this.key(mode)); if (!t) return null; try { return this.unpack(t); } catch { this.put(this.key(mode) + '.broken', t); return null; } },
   store(mode, s, fog) { return this.put(this.key(mode), this.pack(s, fog)); },
@@ -409,7 +414,7 @@ const Rules = {
     s.stone += st; out.push({ t: 'stone', n: st });
     if (r() < [.5, .6, 1, 1][tier]) { const n = tier >= 2 ? 2 : 1; s.pill += n; out.push({ t: 'pill', n }); }
     if (r() < [.35, .4, .8, 1][tier]) { const g = this.gear(r, s.lv + tier); out.push({ t: 'gear', g, res: this.take(s, g) }); }
-    return out.concat(Pets.drop(s, seed, tier));
+    return out.concat(MF.drop(s, seed, tier), Pets.drop(s, seed, tier));
   },
   learn(s, el) {
     s.artLv ||= {}; const nw = !s.arts.includes(el);
@@ -435,6 +440,7 @@ class Battle {
     this.mhp = this.hp = Math.round((40 + L * 20) * b.hp); this.atk = (8 + L * 4.6) * b.atk; this.def = (2 + L * 1.5) * b.def;
     this.P = Rules.stats(s); if (s.hp == null) s.hp = this.P.hp; s.hp = Math.min(s.hp, this.P.hp);
     this.pet = Pets.stats(s); this.burn = 0; this.weak = false; this.psh = 0; this.pt = 0;
+    this.dot = 0; this.dotD = 0; this.regen = 0; this.regD = 0; this.cold = 0; this.coldK = 0; this.dodge = 0; this.refl = 0; this.half = false; this.boost = 0; this.next = 0; this.shT = 0; // 功法的狀態
     this.qi = 30; this.turn = 0; this.stun = 0; this.shield = false; this.over = null; this.intent = this.think();
   }
   think() {
@@ -443,11 +449,30 @@ class Battle {
     return u < .52 ? 'hit' : u < .8 ? 'charge' : 'shield';
   }
   mul() { const a = this.s.art, e = this.b.el; return EL[a].beat === e ? 1.5 : EL[e].beat === a ? .7 : 1; }
-  _hitFoe(pow, ev, tag) {
-    const k = (1 + (this.s.artLv?.[this.s.art] || 0) * .1) * (this.stun ? 1.8 : 1) * (this.shield && tag !== 'skill' ? .4 : 1);
-    const d = Math.max(1, Math.round(this.P.atk * pow * this.mul() * k * (.92 + this.r() * .16) * 30 / (30 + this.def)));
+  _hitFoe(pow, ev, tag, raw) { // raw 無視防禦
+    const k = (1 + (this.s.artLv?.[this.s.art] || 0) * .1) * (this.stun ? 1.8 : 1) * (this.shield && tag !== 'skill' ? .4 : 1) * (1 + this.boost);
+    const d = Math.max(1, Math.round(this.P.atk * pow * this.mul() * k * (.92 + this.r() * .16) * (raw ? 1 : 30 / (30 + this.def))));
     if (this.shield && tag === 'skill') { this.shield = false; ev.push({ k: 'break' }); }
-    this.hp = Math.max(0, this.hp - d); ev.push({ k: 'foe', d, tag, mul: this.mul() });
+    this.hp = Math.max(0, this.hp - d); ev.push({ k: 'foe', d, tag, mul: this.mul() }); return d;
+  }
+  _heal(n, ev) { const s = this.s, h = Math.min(Math.round(n), this.P.hp - s.hp); s.hp += h; ev.push({ k: 'heal', d: h }); }
+  // 功法。回傳 true 表示打斷了牠這回合
+  _mf(k, ev) {
+    const m = MFS[k], p = MF.pow(MF.lv(this.s, k)), H = this.P.hp, hit = (x, raw) => this.hp > 0 ? this._hitFoe(x * p, ev, 'skill', raw) : 0; ev.push({ k: 'cast', id: k, n: m.n, t: m.t });
+    if (k === 'jue') hit(2.3);
+    else if (k === 'lang') for (let i = 0; i < 3; i++) hit(.82);
+    else if (k === 'yun') hit(1.15, true);
+    else if (k === 'hui') { const d = hit(1.6); this._heal(Math.min(d * .4, H * .35), ev); }
+    else if (k === 'shi') { hit(.8); this.dot = 4; this.dotD = this.P.atk * .5 * p * this.mul() * (1 + (this.s.artLv?.[this.s.art] || 0) * .1) * 30 / (30 + this.def); }
+    else if (k === 'ke') hit(this.hp <= this.mhp * .4 ? 1.9 * 1.8 : 1.9);
+    else if (k === 'hong') { const cut = this.intent === 'charge' || this.intent === 'heavy'; hit(1.5); return cut; }
+    else if (k === 'zhong') { this.psh += Math.round(H * .26 * p); ev.push({ k: 'pshield', d: this.psh }); }
+    else if (k === 'bu') this.dodge = Math.round(15 * p);
+    else if (k === 'fan') { this.half = true; this.refl = 1.2 * p; }
+    else if (k === 'xi') { this._heal(H * .18 * p, ev); this.regen = 3; this.regD = H * .05 * p; }
+    else if (k === 'shuang') { hit(.6); this.cold = 3; this.coldK = MF.cold(p); }
+    else if (k === 'shan') { this.half = true; this.next = .9 * p; }
+    return false;
   }
   _petTurn(ev) { // 靈寵每回合跟著出手，每三回合放一次絕招
     const p = this.pet; if (!p) return; const s = this.s, up = EL[p.el].beat === this.b.el ? 1.4 : EL[this.b.el].beat === p.el ? .75 : 1;
@@ -461,33 +486,44 @@ class Battle {
     else if (p.k === 'bird') { hit(1); this.burn = 3; }
     else { hit(1.3 * p.pow, 'skill'); this.weak = true; }
   }
-  // a: {t:'slash', q:0~1} {t:'skill'} {t:'guard'} {t:'pill'}
+  // a: {t:'slash', q:0~1} {t:'mf', k} {t:'guard'} {t:'pill'}
   act(a) {
-    const ev = [], s = this.s; if (this.over) return ev; let guard = false; const stunned = this.stun;
-    if (a.t === 'slash') { const q = a.q; this._hitFoe(q > .85 ? 1.65 : q > .5 ? 1.15 : .8, ev, q > .85 ? 'crit' : q > .5 ? 'good' : 'graze'); this.qi = Math.min(100, this.qi + (q > .85 ? 28 : 18)); }
-    else if (a.t === 'skill') { if (this.qi < 40) return [{ k: 'no', m: '真氣不足' }]; this.qi -= 40; this._hitFoe(2.3, ev, 'skill'); }
+    const ev = [], s = this.s; if (this.over) return ev; let guard = false, cut = false; const stunned = this.stun, win = () => { if (this.hp > 0) return false; this.over = 'win'; ev.push({ k: 'win' }); return true; };
+    if (a.t === 'mf') { if (!s.mfs.includes(a.k) || !s.mf[a.k]) return [{ k: 'no', m: '沒帶這招' }]; const c = MF.cost(a.k, MF.lv(s, a.k)); if (this.qi < c) return [{ k: 'no', m: '真氣不足' }]; this.qi -= c; cut = this._mf(a.k, ev); }
+    else if (a.t === 'slash') { const q = a.q; this._hitFoe(q > .85 ? 1.65 : q > .5 ? 1.15 : .8, ev, q > .85 ? 'crit' : q > .5 ? 'good' : 'graze'); this.qi = Math.min(100, this.qi + (q > .85 ? 28 : 18)); }
     else if (a.t === 'guard') { guard = true; this.qi = Math.min(100, this.qi + 25); ev.push({ k: 'guard' }); }
-    else if (a.t === 'pill') { if (s.pill < 1) return [{ k: 'no', m: '沒有回春丹了' }]; s.pill--; const h = Math.round(this.P.hp * .5); s.hp = Math.min(this.P.hp, s.hp + h); ev.push({ k: 'heal', d: h }); }
-    if (this.hp <= 0) { this.over = 'win'; ev.push({ k: 'win' }); return ev; }
-    this._petTurn(ev); if (this.hp <= 0) { this.over = 'win'; ev.push({ k: 'win' }); return ev; }
+    else if (a.t === 'pill') { if (s.pill < 1) return [{ k: 'no', m: '沒有回春丹了' }]; s.pill--; this._heal(this.P.hp * .5, ev); }
+    if (a.t === 'slash' || (a.t === 'mf' && ev.some(x => x.k === 'foe'))) this.boost = 0; if (this.next) { this.boost = this.next; this.next = 0; }
+    if (win()) return ev;
+    if (this.dot > 0 && !(a.k === 'shi')) { this.dot--; const d = Math.max(1, Math.round(this.dotD * (.95 + this.r() * .1))); this.hp = Math.max(0, this.hp - d); ev.push({ k: 'dot', d }); if (win()) return ev; }
+    if (this.regen > 0 && !(a.k === 'xi')) { this.regen--; this._heal(this.regD, ev); }
+    this._petTurn(ev); if (win()) return ev;
     this.turn++;
+    if (cut && !stunned) { this.stun = 1; this.intent = 'hit'; ev.push({ k: 'cut' }); return ev; }
     if (stunned) { this.stun = 0; ev.push({ k: 'dazed' }); this.intent = 'hit'; return ev; }
     const I = this.intent;
     if (I === 'charge') ev.push({ k: 'charge' });
-    else if (I === 'shield') { this.shield = true; ev.push({ k: 'shield' }); }
+    else if (I === 'shield') { this.shield = true; this.shT = 4; ev.push({ k: 'shield' }); }
     else if (I === 'heavy' && guard) { this.stun = 1; ev.push({ k: 'parry' }); }
+    else if (this.dodge) { this.qi = Math.min(100, this.qi + this.dodge); this.dodge = 0; ev.push({ k: 'dodge' }); }
     else {
-      let d = Math.max(1, Math.round(this.atk * (I === 'heavy' ? 2.3 : 1) * (guard ? .35 : 1) * (this.weak ? .6 : 1) * (1 - (this.pet?.cut || 0)) * (.9 + this.r() * .2) * 30 / (30 + this.P.def))); this.weak = false;
+      const base = this.atk * (I === 'heavy' ? 2.3 : 1) * (guard ? .35 : 1) * (this.weak ? .6 : 1) * (this.cold > 0 ? 1 - this.coldK : 1) * (.9 + this.r() * .2) * 30 / (30 + this.P.def); this.weak = false; if (this.cold > 0) this.cold--;
+      let d = Math.max(1, Math.round(base * (1 - (this.pet?.cut || 0)) * (this.half ? .5 : 1))); this.half = false;
       if (this.psh) { const a = Math.min(this.psh, d); this.psh -= a; d -= a; ev.push({ k: 'absorb', d: a }); }
       s.hp = Math.max(0, s.hp - d); ev.push({ k: 'me', d, heavy: I === 'heavy' });
+      if (this.refl) { const q = Math.max(1, Math.round(base * this.refl)); this.refl = 0; if (s.hp > 0) { this.hp = Math.max(0, this.hp - q); ev.push({ k: 'refl', d: q }); if (win()) return ev; } }
     }
+    if (this.shield && --this.shT <= 0) { this.shield = false; ev.push({ k: 'fade' }); } // 沒帶攻招也不會一直打不動
     this.intent = this.think();
     if (s.hp <= 0) { this.over = 'lose'; ev.push({ k: 'lose' }); }
     return ev;
   }
+  // 現在身上的狀態，用字寫出來
+  mine() { return [this.psh > 0 && `護盾 ${this.psh}`, this.dodge && '會閃過下一擊', this.refl ? '會反震' : this.half && '下一擊減半', this.boost && `下一劍加 ${pc(this.boost)}`, this.regen > 0 && `回氣 ${this.regen} 回合`].filter(Boolean).join('、'); }
+  foes() { return [this.dot > 0 && `霧蝕 ${this.dot}`, this.cold > 0 && `凝霜 ${this.cold}`].filter(Boolean).join('、'); }
   hint() {
     if (this.stun) return '牠露出破綻，快出手！';
-    return { hit: '牠正要撲上來', charge: '牠在聚氣，下一擊會很重', heavy: '重擊要來了，護體可以破招', shield: '牠想用妖氣護身，劍訣能破' }[this.intent];
+    return { hit: '牠正要撲上來', charge: '牠在聚氣，下一擊會很重', heavy: '重擊要來了，護體可以破招', shield: '牠想用妖氣護身，攻招能破' }[this.intent];
   }
 }
 
@@ -547,6 +583,61 @@ const Pets = {
     if (!this.any(s) || r() < [.06, .1, .3, .3][tier]) { const e = s.eggs.length < 3 && this.egg(s); if (e) out.push({ t: 'egg', e }); }
     if (this.any(s) && r() < [.25, .35, .75, .8][tier]) { const g = this.gear(r, s.lv + tier); this.stash(s, g); out.push({ t: 'pgear', g }); }
     return out;
+  },
+};
+
+// 功法規則：招式、掉落、累積升級。純計算，不碰畫面
+// t 攻招或守招；c 真氣；f(p) 說明，p 是威力倍率
+const pc = x => Math.round(x * 100) + '%';
+const MFS = {
+  jue: { n: '劍訣', t: 'a', c: 40, f: p => `一道重劍，傷害 ${pc(2.3 * p)}。` },
+  lang: { n: '三疊浪', t: 'a', c: 35, f: p => `連砍三下，每下傷害 ${pc(.82 * p)}。` },
+  yun: { n: '穿雲指', t: 'a', c: 20, f: p => `傷害 ${pc(1.15 * p)}，無視防禦。真氣用得少。` },
+  hui: { n: '回風斬', t: 'a', c: 40, f: p => `傷害 ${pc(1.6 * p)}，其中四成變成你的氣血。` },
+  shi: { n: '霧蝕掌', t: 'a', c: 30, f: p => `傷害 ${pc(.8 * p)}，接下來四回合每回合再掉 ${pc(.5 * p)}。` },
+  hong: { n: '驚鴻一瞥', t: 'a', c: 50, f: p => `傷害 ${pc(1.5 * p)}。牠在聚氣或要重擊時，當場打斷，露出破綻。` },
+  ke: { n: '一劍送客', t: 'a', c: 45, f: p => `傷害 ${pc(1.9 * p)}。牠氣血剩四成以下時，再加八成。` },
+  zhong: { n: '銅鐘勁', t: 'd', c: 30, f: p => `罩上銅鐘，替你擋下氣血上限 ${pc(.26 * p)} 的傷害。` },
+  bu: { n: '游霧步', t: 'd', c: 35, f: p => `完全閃過下一擊，重擊也行，閃過時補 ${Math.round(15 * p)} 真氣。` },
+  fan: { n: '返照訣', t: 'd', c: 30, f: p => `下一擊只受一半傷害，並把 ${pc(1.2 * p)} 還給牠。` },
+  xi: { n: '歸元息', t: 'd', c: 35, f: p => `回復氣血上限的 ${pc(.18 * p)}，接下來三回合每回合再回 ${pc(.05 * p)}。` },
+  shuang: { n: '凝霜訣', t: 'd', c: 25, f: p => `傷害 ${pc(.6 * p)}，並讓牠接下來三次攻擊少 ${pc(MF.cold(p))}。` },
+  shan: { n: '沉山樁', t: 'd', c: 25, f: p => `下一擊只受一半傷害，你的下一次攻擊加 ${pc(.9 * p)}。` },
+};
+const MT = { a: { n: '攻', w: '攻招', c: '#cf3a24' }, d: { n: '守', w: '守招', c: '#2b7d93' } };
+const MF = {
+  MAX: 9, SLOTS: 3, CN: '零一二三四五六七八九',
+  cold: p => Math.min(.6, .35 * p),
+  lv: (s, k) => s.mf[k]?.l || 0,
+  pow: l => 1 + .1 * (l - 1),                       // 每層威力加一成
+  cost: (k, l) => MFS[k].c - (l >= 7 ? 10 : l >= 4 ? 5 : 0), // 第四層、第七層各省 5 點真氣
+  need: l => l,                                     // 第 l 層升下一層要幾本
+  desc(s, k, l = this.lv(s, k) || 1) { return MFS[k].f(this.pow(l)); },
+  can(s, k) { const m = s.mf[k]; return !!m && m.l < this.MAX && m.n >= this.need(m.l); },
+  any: s => Object.keys(MFS).some(k => MF.can(s, k)),
+  up(s, k) { if (!this.can(s, k)) return false; const m = s.mf[k]; m.n -= this.need(m.l); m.l++; return true; },
+  // 放進第 i 格；已經在別格就互換
+  put(s, k, i) { if (!s.mf[k] || i < 0 || i >= this.SLOTS) return; const j = s.mfs.indexOf(k); if (j >= 0) s.mfs[j] = s.mfs[i] ?? null; s.mfs[i] = k; },
+  off(s, k) { const i = s.mfs.indexOf(k); if (i >= 0) s.mfs[i] = null; },
+  get(s, k) {
+    const m = s.mf[k];
+    if (!m) { s.mf[k] = { l: 1, n: 0 }; const i = s.mfs.indexOf(null); if (i >= 0) s.mfs[i] = k; return { t: 'mf', k, nw: true, on: i >= 0 }; }
+    // 多的也先記著，練到頂才折成靈石
+    let left = 0; for (let l = m.l; l < this.MAX; l++) left += this.need(l); if (m.n >= left) { const c = 30 + s.lv * 2; s.stone += c; return { t: 'mf', k, full: true, c }; }
+    m.n++; return { t: 'mf', k, l: m.l, n: m.n, need: this.need(m.l) };
+  },
+  // 掉落：第一本必得，而且是守招；正在帶的招比較容易掉；連續三次沒掉，下一次必掉
+  drop(s, seed, tier) {
+    const r = rng('mf' + seed), first = Object.keys(s.mf).length < 2;
+    if (!first && s.mfMiss < 3 && r() >= [.35, .45, 1, 1][tier]) { s.mfMiss++; return []; }
+    s.mfMiss = 0; const pool = Object.keys(MFS).filter(k => first ? ['zhong', 'bu', 'fan'].includes(k) : true), w = k => s.mfs.includes(k) ? 4 : s.mf[k] ? 2 : 3;
+    let t = r() * pool.reduce((a, k) => a + w(k), 0), k = pool[0]; for (const q of pool) { k = q; t -= w(q); if (t <= 0) break; }
+    return [this.get(s, k)];
+  },
+  // 讀檔時整理：舊存檔沒有功法，壞掉的格子清空
+  fix(s) {
+    if (!s.mf || typeof s.mf !== 'object') s.mf = {}; s.mf.jue ||= { l: 1, n: 0 }; for (const k in s.mf) if (!MFS[k]) delete s.mf[k];
+    const a = Array.isArray(s.mfs) ? s.mfs : ['jue']; s.mfs = Array.from({ length: this.SLOTS }, (_, i) => s.mf[a[i]] && a.indexOf(a[i]) === i ? a[i] : null); return s;
   },
 };
 
@@ -651,6 +742,26 @@ ${[[74, 84], [102, 70], [130, 82], [62, 110], [90, 98], [118, 98], [146, 110], [
 <path d="M10 188c4-14 22-16 30-6 8-12 28-10 32 2 10-10 28-8 34 2 10-12 32-10 36 2 8-10 26-8 32 2 6-6 16-4 20 0v8H10z" fill="url(#m)" opacity=".85"/>`, 200, 200),
 });
 for (const k in EL) ART['egg_' + k] = svg(`<defs>${lg('a', '#fffdf0', EL[k].c)}${glow(EL[k].c)}</defs><ellipse cx="100" cy="112" rx="98" ry="86" fill="url(#g)" opacity=".7"/>${shade(100, 50)}<path d="M100 22c-34 0-60 52-60 96 0 42 26 66 60 66s60-24 60-66c0-44-26-96-60-96z" fill="url(#a)"/><path d="M112 24c28 12 48 56 48 94 0 42-26 66-60 66 34-34 42-104 12-160z" fill="#10303a" fill-opacity=".28"/><path d="M58 110c10-10 22-10 28 0s-4 18-10 12M92 74c8-10 22-8 26 2s-6 16-12 10M104 142c10-10 24-8 28 2s-6 16-12 10" stroke="#cf3a24" stroke-width="5.500" fill="none" stroke-linecap="round"/><path d="M68 62c6-12 12-20 20-26" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/>`, 200, 200);
+
+// 功法圖示（40×40，單色）和秘笈
+const MIC = {
+  jue: 'M20 2l5 7v17h-10V9zM10 27h20v4H10zM18 31h4v7h-4z',
+  lang: 'M4 10C14 2 26 2 36 12 26 8 14 9 4 17zM4 20c10-8 22-8 32 2-10-4-22-3-32 5zM4 30c10-8 22-8 32 2-10-4-22-3-32 5z',
+  yun: 'M2 17h22v-7l14 10-14 10v-7H2zM8 6c4-4 10-3 12 1h-5c-2-1-4 0-5 3H6zM8 34c4 4 10 3 12-1h-5c-2 1-4 0-5-3H6z',
+  hui: 'M20 3c10 0 17 7 17 17s-7 17-17 17C11 37 5 31 5 23s6-13 13-13 11 5 11 11-4 9-9 9-7-3-7-7h5c0 2 1 3 3 3s3-2 3-5-2-6-6-6-8 3-8 8 4 9 10 9 12-5 12-12S27 8 20 8z',
+  shi: 'M9 20C1 20 2 9 10 9c2-8 17-8 19 0 9 0 9 11 1 11zM10 24h4v7h-4zM18 24h4v12h-4zM26 24h4v7h-4z',
+  hong: 'M2 10c8-2 13 1 17 7C22 9 29 4 38 5c-3 3-4 6-5 10-2 7-7 11-13 12l-9 9 2-11C7 22 4 17 2 10z',
+  ke: 'M36 3 15 29l-6-6zM8 24l8 8-3 3-3-3-5 5-3-3 5-5-3-3zM26 30h12v4H26z',
+  zhong: 'M17 3h6v4c7 2 9 8 9 15l3 7H5l3-7c0-7 2-13 9-15zM15 31h10c0 7-10 7-10 0z',
+  bu: 'M3 8h17v4H3zM8 17h12v4H8zM3 26h9v4H3zM27 4c5 0 6 6 5 11l-1 7h-7l-1-7c-1-5-1-11 4-11zM24 25h7c1 9-8 9-7 0z',
+  fan: 'M14 4 3 14l11 10v-6h10c8 0 8 12 0 12H10v6h14c16 0 16-24 0-24H14z',
+  xi: 'M20 4c5 5 6 11 3 18h-6c-3-7-2-13 3-18zM5 13c7 1 11 5 11 12H13C7 24 4 20 5 13zM35 13c-7 1-11 5-11 12h3c6-1 9-5 8-12zM6 28h28c-3 8-25 8-28 0z',
+  shuang: 'M18 2h4v8l6-4 2 4-7 4 4 3 8-3 1 4-7 2 7 2-1 4-8-3-4 3 7 4-2 4-6-4v8h-4v-8l-6 4-2-4 7-4-4-3-8 3-1-4 7-2-7-2 1-4 8 3 4-3-7-4 2-4 6 4z',
+  shan: 'M20 5 38 32H2zM2 34h36v3H2z',
+};
+const mic = k => `<svg viewBox="0 0 40 40" aria-hidden="true"><path fill-rule="evenodd" d="${MIC[k]}"/></svg>`;
+const book = (c, d) => svg(`<ellipse cx="60" cy="112" rx="40" ry="5" fill="#10303a" opacity=".2"/><path d="M26 18l62-8c5 0 8 3 8 8v78l-64 10c-6 0-9-3-9-8z" fill="#f1e6c6"/><path d="M24 22c0-5 3-8 8-9l58-7v76l-60 9c-3 1-6 3-6 7z" fill="${c}"/><path d="M58 9.800 90 6v76l-32 4.800z" fill="${d}"/><path d="M24 98c0-5 3-7 7-7.500L96 81v15L32 106c-5 0-8-3-8-8z" fill="#e0d2a4"/><path d="M28 98l66-10M29 102l66-10" stroke="#a98f55" stroke-width="1.600"/><path d="M31 15v74" stroke="#10303a" stroke-width="2.500" stroke-dasharray="7 6"/><path d="M46 20l30-3.500v44L46 64z" fill="#f7efd6"/><path d="M61 24l4 6v19l-8 1V31zM52 52l18-2M61 52v8" fill="${c}" stroke="${c}" stroke-width="3" stroke-linejoin="round"/>`);
+ART.book_a = book('#cf3a24', '#a42815'); ART.book_d = book('#2b7d93', '#1d5b6d');
 
 // 地圖繪製：底圖（青綠山水）→ 街道圖（選用）→ 迷霧 → 標記 → 俠客
 const World = {
@@ -869,7 +980,7 @@ function poster(g, w, h, T, img) {
   const o = Math.sin(T * .3) * 20; g.fillStyle = '#e3ebe5'; g.beginPath(); g.moveTo(-10, h); g.lineTo(-10, h * .8); for (let i = 0; i < 5; i++) { const x = i * w / 4 + o - 30; g.bezierCurveTo(x + w * .04, h * .74, x + w * .2, h * .74, x + w * .25, h * .8); } g.lineTo(w + 40, h); g.fill();
 }
 class BattleScene {
-  constructor(cv, map) { this.cv = cv; this.g = cv.getContext('2d'); this.map = map; this.fx = []; this.pose = 'hero'; this.hx = 0; this.fxo = 0; this.px = 0; this.shake = 0; this.hurt = 0; this.dead = 0; }
+  constructor(cv, map) { this.cv = cv; this.g = cv.getContext('2d'); this.map = map; this.fx = []; this.pose = 'hero'; this.hx = 0; this.fxo = 0; this.px = 0; this.shake = 0; this.hurt = 0; this.dead = 0; this.cut = null; }
   size() { const r = this.cv.getBoundingClientRect(); this.w = r.width || 390; this.h = r.height || 320; const d = Math.min(2, devicePixelRatio || 1); this.cv.width = this.w * d; this.cv.height = this.h * d; this.d = d; }
   pop(t, side, c, big) { this.fx.push({ t, side, c, big, a: performance.now() }); }
   draw(now, b, ter) {
@@ -882,17 +993,36 @@ class BattleScene {
     if (b.intent === 'heavy' && !b.over) { g.fillStyle = '#cf3a24'; for (let i = 0; i < 7; i++) { const a = T * 3 + i * .9, r = bs * (.62 - (T * .8 + i / 7) % 1 * .4); g.beginPath(); g.arc(fx + Math.cos(a) * r, base - bs * .5 + Math.sin(a) * r, 4, 0, 7); g.fill(); } }
     if (b.stun) this.map.text(g, '破綻', fx, base - bs * .98, 22, '#cf3a24', '#f4ecd6');
     // 俠客
-    const p = this.map.img[this.pose], pw = s * (this.pose === 'strike' ? 328 / 240 : 1), hx = w * .25 + this.hx; if (p.complete) g.drawImage(p, hx - s / 2, base - s * .94 - 6, pw, s);
+    const p = this.map.img[this.pose], pw = s * (this.pose === 'strike' ? 328 / 240 : 1), hx = w * .25 + this.hx; if (p.complete) { if (b.dodge) for (const i of [2, 1]) { g.globalAlpha = .16 * (3 - i); g.drawImage(p, hx - s / 2 - i * s * .13 + Math.sin(T * 3 + i) * 5, base - s * .94 - 6, pw, s); } g.globalAlpha = 1; g.drawImage(p, hx - s / 2, base - s * .94 - 6, pw, s); }
+    this.state(g, b, T, hx, fx, base, s, bs);
     if (b.pet && this.map.img['pet_' + b.pet.k]?.complete) { // 靈寵站在俠客前面
       const st = b.pet.st, ps = s * [.5, .58, .66][st], x = w * .45 + this.px, y = h * .965; this.map.aura(g, x, y - ps * .45, ps, b.pet, T);
       g.save(); g.translate(x, y); g.scale(-1, 1); const q = 1 + Math.sin(T * 2.8 + 1) * .02; g.scale(1 / q, q); g.drawImage(this.map.img['pet_' + b.pet.k], -ps / 2, -ps * .93, ps, ps); g.restore();
     }
-    if (b.psh > 0) { const q = this.map.img.hero; g.strokeStyle = '#63b9d6'; g.lineWidth = 4; g.globalAlpha = .8; g.beginPath(); g.ellipse(hx, base - s * .46, s * .55, s * .56, 0, 0, 7); g.stroke(); g.globalAlpha = .14; g.fillStyle = '#63b9d6'; g.fill(); g.globalAlpha = 1; }
     if (b.burn > 0) { g.fillStyle = '#f59a3c'; for (let i = 0; i < 9; i++) { const u = (T * .9 + i / 9) % 1; g.globalAlpha = 1 - u; g.beginPath(); g.arc(fx + Math.sin(i * 2.4 + T) * bs * .36, base - bs * .1 - u * bs * .9, 6 * (1 - u) + 1, 0, 7); g.fill(); } g.globalAlpha = 1; }
     for (const f of this.fx) { const a = (now - f.a) / (f.t ? 900 : 320); if (a > 1 || a < 0) continue; const x = f.side === 2 ? w * .45 : f.side ? fx : hx, y = f.side === 2 ? base - s * .42 : base - s * .6;
       if (f.slash) { g.save(); g.translate(x, y + s * .1); g.rotate(-.6); g.globalAlpha = 1 - a; g.fillStyle = f.c; const R = s * (.35 + a * .4); g.beginPath(); g.arc(0, 0, R, -1.3, 1.3); g.arc(-R * .35, 0, R * .92, 1.1, -1.1, true); g.fill(); g.restore(); }
       else { g.globalAlpha = 1 - a ** 3; this.map.text(g, f.t, x, y - a * 46, f.big ? 38 : 27, f.c, '#10303a'); } g.globalAlpha = 1; }
-    this.fx = this.fx.filter(f => now - f.a < 900); g.restore();
+    this.fx = this.fx.filter(f => now - f.a < 900); g.restore(); this.band(g, now, w, h);
+  }
+  state(g, b, T, hx, fx, base, s, bs) { // 功法留在身上的樣子
+    const cy = base - s * .46, ring = (x, y, rx, ry, c, a, f) => { g.globalAlpha = a; g.strokeStyle = c; g.lineWidth = 4; g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, 7); g.stroke(); if (f) { g.globalAlpha = f; g.fillStyle = c; g.fill(); } g.globalAlpha = 1; };
+    if (b.psh > 0) { // 銅鐘或潮盾
+      const r = Math.min(s * .58, this.w * .25 - 5), y = base - s * .98; g.beginPath(); g.moveTo(hx - r, base + 2); g.bezierCurveTo(hx - r * .82, base - s * .2, hx - r * .95, y, hx, y); g.bezierCurveTo(hx + r * .95, y, hx + r * .82, base - s * .2, hx + r, base + 2); g.closePath(); g.fillStyle = '#e8b64a'; g.globalAlpha = .17 + Math.sin(T * 3) * .03; g.fill(); g.globalAlpha = .9; g.strokeStyle = '#e8b64a'; g.lineWidth = 4; g.stroke(); g.globalAlpha = .55; g.lineWidth = 2; g.beginPath(); g.moveTo(hx - r * .88, base - s * .18); g.lineTo(hx + r * .88, base - s * .18); g.moveTo(hx - r * .84, base - s * .28); g.lineTo(hx + r * .84, base - s * .28); g.stroke(); g.globalAlpha = 1;
+    }
+    if (b.refl) { ring(hx + s * .46, cy, s * .09, s * .36, '#ffe09a', .95, .3); ring(hx + s * .46, cy, s * .13, s * .42, '#ffe09a', .35 + Math.sin(T * 5) * .2); }
+    else if (b.half) ring(hx, base - 8, s * .5, s * .1, '#d6a354', .9, .25);
+    if (b.boost) { g.fillStyle = '#ff7a4a'; for (let i = 0; i < 9; i++) { const u = (T * 1.2 + i / 9) % 1; g.globalAlpha = .9 * (1 - u); g.beginPath(); g.arc(hx + Math.sin(i * 2.4) * s * .42, base - u * s * .95, 5 * (1 - u) + 1, 0, 7); g.fill(); } g.globalAlpha = 1; }
+    if (b.regen > 0) { g.fillStyle = '#9be89a'; for (let i = 0; i < 7; i++) { const u = (T * .6 + i / 7) % 1; g.globalAlpha = .9 * (1 - u); g.save(); g.translate(hx + Math.sin(i * 2.1 + T) * s * .4, base - u * s); g.rotate(T + i); g.beginPath(); g.ellipse(0, 0, 7, 3, 0, 0, 7); g.fill(); g.restore(); } g.globalAlpha = 1; }
+    if (b.dot > 0) { g.fillStyle = '#8d62b8'; for (let i = 0; i < 9; i++) { const u = (T * .45 + i / 9) % 1, a = i * 2.3; g.globalAlpha = .42 * (1 - u); g.beginPath(); g.arc(fx + Math.sin(a + T * .7) * bs * .42, base - u * bs * .95, bs * (.07 + u * .08), 0, 7); g.fill(); } g.globalAlpha = 1; }
+    if (b.cold > 0) { g.strokeStyle = '#d8f3fb'; g.lineWidth = 3; g.lineCap = 'round'; for (let i = 0; i < 6; i++) { const x = fx + Math.cos(i * 1.05 + .4) * bs * .46, y = base - bs * .5 + Math.sin(i * 1.05 + .4) * bs * .46, q = bs * .055 * (1 + .2 * Math.sin(T * 3 + i)); g.globalAlpha = .95; g.beginPath(); for (let j = 0; j < 3; j++) { const a = j * 1.047 + T * .5; g.moveTo(x - Math.cos(a) * q, y - Math.sin(a) * q); g.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } g.stroke(); } g.globalAlpha = 1; }
+  }
+  band(g, now, w, h) { // 出招時橫過畫面的招名
+    const c = this.cut; if (!c) return; const a = (now - c.a) / 620; if (a > 1) { this.cut = null; return; } if (a < 0) return;
+    const i = Math.min(1, a * 5), o = a > .75 ? (1 - a) * 4 : 1, y = h * .3, H = h * .25; g.save(); g.globalAlpha = o; g.translate((1 - i) * -w, 0);
+    g.fillStyle = '#0c2830'; g.beginPath(); g.moveTo(-20, y - H * .42); g.lineTo(w * 1.05, y - H * .62); g.lineTo(w * .97, y + H * .42); g.lineTo(-20, y + H * .6); g.fill();
+    g.fillStyle = c.c; g.beginPath(); g.moveTo(-20, y + H * .6); g.lineTo(w * .97, y + H * .42); g.lineTo(w * .96, y + H * .53); g.lineTo(-20, y + H * .74); g.fill();
+    g.translate((1 - i) * -40 + a * 14, 0); g.textAlign = 'center'; this.map.text(g, c.n, w * .48, y + H * .2, Math.min(64, w * .15), '#fff6dd', '#0c2830'); g.restore();
   }
 }
 
@@ -932,7 +1062,7 @@ function begin(mode) {
   A.src.start(); hud(); awake(); if (!L) setTimeout(intro, 400); try { navigator.storage?.persist?.(); } catch { }
 }
 function intro() {
-  sheet('少俠，留步', `<img class="hero" src="${pic('hero')}" alt=""><p>大霧蓋住了山河，只有走過的路會散開。</p><p><b>寶箱：</b>景點和路邊都有，走近就能開。<br><b>妖怪：</b>看牠屬什麼，選相剋的劍式。<br><b>足跡：</b>去過哪裡、哪天去的，都替你記著。</p><p>${A.mode === 'real' ? '畫面要開著才記得到路。走路時請先看路，再看妖。' : '神遊時點一下地圖，俠客就會走過去。'}</p><div class="act"><button class="main" data-x>上路</button></div>`);
+  sheet('少俠，留步', `<img class="hero" src="${pic('hero')}" alt=""><p>大霧蓋住了山河，只有走過的路會散開。</p><p><b>寶箱：</b>景點和路邊都有，走近就能開。<br><b>妖怪：</b>看牠屬什麼，選相剋的劍式。秘笈可以學新招。<br><b>足跡：</b>去過哪裡、哪天去的，都替你記著。</p><p>${A.mode === 'real' ? '畫面要開著才記得到路。走路時請先看路，再看妖。' : '神遊時點一下地圖，俠客就會走過去。'}</p><div class="act"><button class="main" data-x>上路</button></div>`);
 }
 function gpsErr(e) {
   if (e.code === 3 && A.pos) return; if (e.code === 2 || e.code === 3) { if (!A.pos) dock({ img: 'hero', n: '訊號還沒到', t: '走到空曠的地方試試，我會繼續找' }); return; }
@@ -1003,6 +1133,7 @@ function act(e) { if (A.trk.flying) return banner('先停下來，再出手'); i
 function lootLi(o) {
   if (o.t === 'stone') return `<div class="li"><div><b>靈石 ${o.n}</b><span>鑄劍用得上</span></div></div>`; if (o.t === 'pill') return `<div class="li"><div><b>回春丹 ${o.n} 顆</b><span>戰鬥中回復一半氣血</span></div></div>`;
   if (o.t === 'art') return `<div class="li"><div><b>劍譜：${EL[o.el].art}（${EL[o.el].n}）</b><span>${o.nw ? '學會新劍式。' + EL[o.el].d : `更熟練了，威力加 ${o.lv * 10}%`}</span></div></div>`;
+  if (o.t === 'mf') return mfLi(o);
   if (o.t === 'relic') return `<div class="li"><div><b><span class="seal" style="display:inline-block">信物</span> ${esc(o.n)}</b><span>${esc(o.d)}</span></div></div>`;
   if (o.t === 'egg') return `<div class="li"><img src="${pic('egg_' + PETS[o.e.k].el)}" alt=""><div><b>靈蛋</b><span>走 ${Geo.fmt(o.e.need)}就會孵化，到「靈寵」看進度</span></div></div>`;
   if (o.t === 'pgear') return `<div class="li"><div><b>${esc(o.g.n)}（${RARE[o.g.r]}品）</b><span>靈寵裝備，${PG[o.g.k].w} ${o.g.v}，到「靈寵」幫牠戴上</span></div></div>`;
@@ -1020,35 +1151,43 @@ let B = null, busy = false, gp = 0;
 const wait = ms => new Promise(r => setTimeout(r, calm ? ms / 3 : ms));
 function fight(e) {
   B = new Battle(A.s, e.foe.b, e.foe.lv, e.id + Date.now()); B.e = e; if (B.pet) B.pet.st = Pets.stage(Pets.active(A.s).lv); arena.px = 0; B.ter = World.at(A.pos.lat, A.pos.lng)?.ter || 'hill'; $('battle').hidden = false; arena.size(); arena.fx = []; arena.dead = 0; arena.pose = 'hero'; arena.hx = arena.fxo = 0; busy = false;
-  A.s.beasts[e.foe.b] ||= 0; $('fName').textContent = `${B.b.n}　第 ${B.lv} 重`; const weak = Object.keys(EL).find(k => EL[k].beat === B.b.el); $('fEl').textContent = `屬${EL[B.b.el].n}，怕${EL[weak].n}`; bui();
+  A.s.beasts[e.foe.b] ||= 0; $('fName').textContent = `${B.b.n}　第 ${B.lv} 重`; bui();
 }
 function bui() {
   const s = A.s; $('fBar').style.width = B.hp / B.mhp * 100 + '%'; $('fTxt').textContent = `${B.hp} / ${B.mhp}`; $('mBar').style.width = s.hp / B.P.hp * 100 + '%'; $('mTxt').textContent = `氣血 ${s.hp} / ${B.P.hp}`; $('qBar').style.width = B.qi + '%'; $('qTxt').textContent = '真氣 ' + B.qi; $('hint').textContent = B.hint(); $('pTxt').textContent = `剩 ${s.pill} 顆`;
   $('arts').innerHTML = s.arts.map(k => { const on = s.art; s.art = k; const m = B.mul(); s.art = on; return `<button data-a="${k}" class="${k === on ? 'on' : ''}" aria-pressed="${k === on}"><b style="color:${EL[k].c}">${EL[k].n}</b> ${EL[k].art}<small>${m > 1 ? '相剋' : m < 1 ? '受制' : '普通'}</small></button>`; }).join('');
-  for (const i of ['aSlash', 'aSkill', 'aGuard', 'aPill', 'aRun']) $(i).disabled = busy; if (B.qi < 40) $('aSkill').disabled = true; if (s.pill < 1) $('aPill').disabled = true;
+  $('mfs').innerHTML = s.mfs.map((k, i) => { if (!k) return '<button disabled class="no"><b>空著</b><small>到「功法」配招</small></button>'; const M = MFS[k], c = MF.cost(k, s.mf[k].l); return `<button id="m${i}" data-m="${k}" class="${M.t}" ${busy || B.qi < c ? 'disabled' : ''}>${mic(k)}<b>${M.n}</b><small>真氣 ${c}</small></button>`; }).join('');
+  $('mSt').textContent = B.mine(); const fs = B.foes(), weak = Object.keys(EL).find(k => EL[k].beat === B.b.el); $('fEl').textContent = `屬${EL[B.b.el].n}，怕${EL[weak].n}${fs ? '，' + fs : ''}`;
+  for (const i of ['aSlash', 'aGuard', 'aPill', 'aRun']) $(i).disabled = busy; if (s.pill < 1) $('aPill').disabled = true;
 }
 $('arts').onclick = ev => { const b = ev.target.closest('[data-a]'); if (b && !busy) { A.s.art = b.dataset.a; bui(); } };
 async function move(a) {
   if (busy || !B || B.over) return; busy = true; const ev = B.act(a), b = B; bui(); const c = EL[A.s.art].c;
   for (const x of ev) {
     if (x.k === 'no') banner(x.m);
+    else if (x.k === 'cast') { arena.cut = { n: x.n, c: MT[x.t].c, a: performance.now() }; await wait(430); }
+    else if (x.k === 'dot') { arena.pop('霧蝕 ' + x.d, 1, '#c9a7e8'); await wait(240); }
+    else if (x.k === 'dodge') { arena.fxo = -arena.w * .26; arena.hx = -arena.w * .1; await wait(150); arena.pop('閃過', 0, '#9fe0ea', 1); await wait(280); arena.hx = 0; arena.fxo = 0; await wait(160); }
+    else if (x.k === 'refl') { arena.hurt = performance.now() + 240; arena.shake = performance.now() + 240; arena.fx.push({ slash: 1, side: 1, c: '#ffd98a', a: performance.now() }); arena.pop('反震 ' + x.d, 1, '#ffd98a', 1); await wait(380); }
+    else if (x.k === 'cut') { arena.shake = performance.now() + 260; arena.pop('打斷！', 1, '#ffd98a', 1); await wait(380); }
+    else if (x.k === 'fade') arena.pop('妖氣散了', 1, '#fff');
     else if (x.k === 'foe') { arena.pose = 'strike'; arena.hx = arena.w * .2; await wait(130); arena.hurt = performance.now() + 220; if (x.tag === 'skill' || x.tag === 'crit') arena.shake = performance.now() + 220; arena.fx.push({ slash: 1, side: 1, c: x.tag === 'skill' ? c : '#fff', a: performance.now() }); if (x.tag === 'skill') arena.fx.push({ slash: 1, side: 1, c: '#fff', a: performance.now() + 90 }); arena.pop((x.tag === 'crit' ? '會心 ' : '') + x.d, 1, x.mul > 1 ? '#ffd98a' : '#fff', x.tag !== 'graze'); await wait(330); arena.hx = 0; arena.pose = 'hero'; await wait(170); }
     else if (x.k === 'petskill') { arena.pop(x.n, 2, EL[x.el].c); await wait(220); }
     else if (x.k === 'pet') { arena.px = arena.w * .17; await wait(120); arena.hurt = performance.now() + 160; if (x.tag === 'skill') { arena.shake = performance.now() + 180; arena.fx.push({ slash: 1, side: 1, c: EL[x.el].c, a: performance.now() }); } arena.pop(String(x.d), 1, EL[x.el].c, x.tag === 'skill'); await wait(200); arena.px = 0; await wait(150); }
     else if (x.k === 'burn') { arena.pop('燒 ' + x.d, 1, '#f59a3c'); await wait(220); }
-    else if (x.k === 'pshield') { arena.pop('潮盾 ' + x.d, 0, '#9fe0ea'); await wait(250); }
+    else if (x.k === 'pshield') { arena.pop('護盾 ' + x.d, 0, '#9fe0ea'); await wait(250); }
     else if (x.k === 'absorb') arena.pop('擋下 ' + x.d, 0, '#9fe0ea');
     else if (x.k === 'break') arena.pop('破！', 1, '#ffd98a', 1);
     else if (x.k === 'heal') { arena.pop('+' + x.d, 0, '#8fe08a', 1); await wait(350); }
     else if (x.k === 'guard') { arena.pop('護體', 0, '#9fe0ea'); await wait(200); }
-    else if (x.k === 'me') { arena.fxo = -arena.w * .26; await wait(140); arena.shake = performance.now() + (x.heavy ? 350 : 160); arena.pop('-' + x.d, 0, '#ff9b80', x.heavy); await wait(260); arena.fxo = 0; await wait(180); }
+    else if (x.k === 'me') { arena.fxo = -arena.w * .26; await wait(140); arena.shake = performance.now() + (x.heavy ? 350 : 160); if (x.d) arena.pop('-' + x.d, 0, '#ff9b80', x.heavy); await wait(260); arena.fxo = 0; await wait(180); }
     else if (x.k === 'parry') { arena.fxo = -arena.w * .26; await wait(140); arena.pop('破招！', 0, '#ffd98a', 1); arena.shake = performance.now() + 200; await wait(260); arena.fxo = 0; await wait(200); }
     else if (x.k === 'charge') { arena.pop('聚氣', 1, '#ff9b80'); await wait(350); } else if (x.k === 'shield') { arena.pop('妖氣護身', 1, '#fff'); await wait(350); } else if (x.k === 'dazed') { arena.pop('暈眩', 1, '#ffd98a'); await wait(300); }
     else if (x.k === 'win') { for (let i = 1; i <= 8; i++) { arena.dead = i / 8; await wait(55); } }
   }
   busy = false; if (b.over) finish(b); else bui();
 }
-$('aSlash').onclick = () => move({ t: 'slash', q: 1 - Math.abs(gp - .5) * 2 }); $('aSkill').onclick = () => move({ t: 'skill' }); $('aGuard').onclick = () => move({ t: 'guard' }); $('aPill').onclick = () => move({ t: 'pill' });
+$('aSlash').onclick = () => move({ t: 'slash', q: 1 - Math.abs(gp - .5) * 2 }); $('mfs').onclick = e => { const b = e.target.closest('[data-m]'); if (b && !b.disabled) move({ t: 'mf', k: b.dataset.m }); }; $('aGuard').onclick = () => move({ t: 'guard' }); $('aPill').onclick = () => move({ t: 'pill' });
 $('aRun').onclick = () => { if (busy) return; $('battle').hidden = true; B = null; banner('走為上策，改日再來'); hud(); save(true); };
 function finish(b) {
   const s = A.s, e = b.e; $('battle').hidden = true; B = null;
@@ -1066,7 +1205,7 @@ $('shX').onclick = $('veil').onclick = close; addEventListener('keydown', e => {
 let banT; function banner(t) { $('banner').textContent = t; $('banner').classList.add('on'); clearTimeout(banT); banT = setTimeout(() => $('banner').classList.remove('on'), 4200); }
 function hud() {
   const s = A.s, P = Rules.stats(s); if (!pics.hero || !$('face').src) $('face').src = pic('hero'); $('realm').textContent = `${Rules.realm(s.lv)} 第 ${s.lv} 重`; $('hpBar').style.width = s.hp / P.hp * 100 + '%'; $('hpTxt').textContent = `${s.hp} / ${P.hp}`; $('xpBar').style.width = s.exp / Rules.need(s.lv) * 100 + '%';
-  petDot(); const t = A.pos && World.at(A.pos.lat, A.pos.lng); $('town').textContent = t ? t.n : '';
+  petDot(); mfDot(); const t = A.pos && World.at(A.pos.lat, A.pos.lng); $('town').textContent = t ? t.n : '';
 }
 function place(e) {
   const s = A.s, v = s.visits[e.id], P = e.place && PLACES.find(p => p.id === e.id), t = World.at(e.lat, e.lng), foe = e.foe && BEASTS[e.foe.b], inr = e.d != null && e.d <= e.r;
@@ -1079,7 +1218,7 @@ function bag() {
   const s = A.s, P = Rules.stats(s), g = s.gear, nm = { sword: '劍', robe: '袍', charm: '佩' };
   sheet('行囊', `<p><b>${Rules.realm(s.lv)}，第 ${s.lv} 重。</b>離突破還差 ${Rules.need(s.lv) - s.exp} 修為。</p><div class="nums"><div><b>${Math.round(P.atk)}</b>攻擊</div><div><b>${Math.round(P.def)}</b>防禦</div><div><b>${P.hp}</b>氣血上限</div><div><b>${s.stone}</b>靈石</div><div><b>${s.pill}</b>回春丹</div><div><b>${Object.values(s.beasts).reduce((a, b) => a + b, 0)}</b>斬妖</div></div>
   <h3>裝備</h3>${Object.keys(nm).map(k => { const x = g[k]; return x ? `<div class="li"><div><b>${esc(x.n)}${x.p ? ' +' + x.p : ''}（${RARE[x.r]}品）</b><span>${{ sword: '攻擊', robe: '防禦', charm: '氣血' }[k]} ${(x.v + x.p * (1 + x.r)) * (k === 'charm' ? 4 : 1)}</span></div><button class="btn" data-f="${k}" ${s.stone < Rules.forgeCost(x) ? 'disabled' : ''}>鍛造<small>${Rules.forgeCost(x)} 靈石</small></button></div>` : `<div class="li dim"><div><b>還沒有${nm[k]}</b><span>開寶箱或斬妖會掉</span></div></div>`; }).join('')}
-  <h3>劍式</h3>${Object.keys(EL).map(k => s.arts.includes(k) ? `<div class="li"><div><b>${EL[k].n}　${EL[k].art}${s.artLv?.[k] ? '，熟練 ' + s.artLv[k] : ''}</b><span>${EL[k].d}剋${EL[EL[k].beat].n}。</span></div></div>` : `<div class="li dim"><div><b>${EL[k].n}　還沒學會</b><span>劍譜在${PLACES.filter(p => p.art === k).map(p => p.n).join('、')}</span></div></div>`).join('')}`);
+  <div class="act"><button class="btn" id="gMf">看功法和劍式</button></div>`); $('gMf').onclick = () => { mfSel = -1; mfSheet(); };
   for (const b of $('shB').querySelectorAll('[data-f]')) b.onclick = () => { const x = g[b.dataset.f], c = Rules.forgeCost(x); if (s.stone < c) return; s.stone -= c; x.p++; save(true); const y = $('shB').scrollTop; bag(); $('shB').scrollTop = y; hud(); };
 }
 const area = () => { let n = 0; for (const t of A.fog.levels[19]?.values() || []) n += t.size; return Math.round(n * .484); }; // 約 70 公尺見方算一格
@@ -1186,6 +1325,35 @@ function petSheet(id) {
   if ($('pSave')) $('pSave').onclick = () => { p.name = $('pName').value.trim().slice(0, 8); again(); };
 }
 $('bPet').onclick = () => petSheet();
+
+// 功法畫面：選三招帶出門、看進度、升級
+const mfName = k => MFS[k].n, layer = l => `第${MF.CN[l]}層`, seal = t => `<i class="mt" style="background:${MT[t].c}">${MT[t].n}</i>`;
+let mfSel = -1;
+function mfDot() { $('mfDot').hidden = !MF.any(A.s); }
+function mfSheet() {
+  const s = A.s, know = Object.keys(MFS).filter(k => s.mf[k]), again = () => { const y = $('shB').scrollTop; save(true); hud(); mfSheet(); $('shB').scrollTop = y; };
+  if (mfSel < 0) mfSel = Math.max(0, s.mfs.indexOf(null));
+  const row = k => {
+    const m = s.mf[k], M = MFS[k]; if (!m) return `<div class="li mf dim"><span class="ic" style="background:#7f9297">${mic(k)}</span><div><b>${seal(M.t)}${M.n}，還沒學會</b><span>${M.f(1)}</span></div></div>`;
+    const top = m.l >= MF.MAX, nd = MF.need(m.l), on = s.mfs.includes(k);
+    return `<div class="li mf"><span class="ic" style="background:${MT[M.t].c}">${mic(k)}</span><div><b>${seal(M.t)}${M.n}，${layer(m.l)}</b><span>${MF.desc(s, k)}用 ${MF.cost(k, m.l)} 真氣。</span>${top ? '<small>已練到頂</small>' : `<div class="bar mb"><i style="width:${Math.min(1, m.n / nd) * 100}%"></i><em>${m.n} / ${nd} 本升${layer(m.l + 1)}</em></div>`}</div><div class="two">${MF.can(s, k) ? `<button class="main" data-up="${k}">升級</button>` : ''}<button class="btn" data-on="${k}">${on ? '放下' : '帶上'}</button></div></div>`;
+  };
+  const sec = t => [...know.filter(k => MFS[k].t === t), ...Object.keys(MFS).filter(k => MFS[k].t === t && !s.mf[k])].map(row).join('');
+  sheet('功法', `<p>${know.length < 2 ? '<b>下一個寶箱或下一場勝仗，一定有你的第一本守招。</b>' : ''}打架時能用這三招。先點一格，再按下面的「帶上」。</p><div class="slots mfs">${s.mfs.map((k, i) => `<button data-i="${i}" class="${k ? 'full' : ''} ${i === mfSel ? 'sel' : ''}" aria-pressed="${i === mfSel}">${k ? `${mic(k)}<b>${mfName(k)}</b><small>${MT[MFS[k].t].w}，${layer(s.mf[k].l)}</small>` : '<b>空著</b><small>可以再帶一招</small>'}</button>`).join('')}</div>
+  <p>開寶箱、斬妖會掉秘笈。同一本累積夠了就能升級，每層威力加一成，第四層和第七層還會各省 5 點真氣。帶著的招比較容易掉。</p>
+  <h3>攻招</h3>${sec('a')}<h3>守招</h3>${sec('d')}
+  <h3>劍式</h3><p>劍式決定五行，打架時可以隨時換。剋得住對手，攻招也會更痛。</p>${Object.keys(EL).map(k => s.arts.includes(k) ? `<div class="li"><div><b>${EL[k].n}　${EL[k].art}${s.artLv?.[k] ? '，熟練 ' + s.artLv[k] : ''}</b><span>${EL[k].d}剋${EL[EL[k].beat].n}。</span></div></div>` : `<div class="li dim"><div><b>${EL[k].n}　還沒學會</b><span>劍譜在${PLACES.filter(p => p.art === k).map(p => p.n).join('、')}</span></div></div>`).join('')}`);
+  const q = (a, f) => { for (const b of $('shB').querySelectorAll(`[data-${a}]`)) b.onclick = () => f(b.dataset[a]); };
+  q('i', i => { mfSel = +i; again(); });
+  q('on', k => { if (s.mfs.includes(k)) { mfSel = s.mfs.indexOf(k); MF.off(s, k); } else { MF.put(s, k, mfSel); const e = s.mfs.indexOf(null); if (e >= 0) mfSel = e; } again(); });
+  q('up', k => { if (!MF.up(s, k)) return; again(); banner(`${mfName(k)}練到${layer(s.mf[k].l)}`); });
+}
+$('bMf').onclick = () => { mfSel = -1; mfSheet(); };
+// 戰利品的一行
+function mfLi(o) {
+  const M = MFS[o.k], st = o.nw ? `學會新的${MT[M.t].w}。${M.f(1)}${o.on ? '已經帶上了。' : '到「功法」帶上。'}` : o.full ? `已練到頂，折成 ${o.c} 靈石` : o.n >= o.need ? `夠了，到「功法」升${layer(o.l + 1)}` : `${o.n} / ${o.need} 本，就能升${layer(o.l + 1)}`;
+  return `<div class="li"><img src="${pic('book_' + M.t)}" alt=""><div><b>秘笈：${M.n}（${MT[M.t].w}）</b><span>${st}</span></div></div>`;
+}
 
 }
 </script>
