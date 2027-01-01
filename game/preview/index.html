@@ -66,7 +66,7 @@ nav button{width:54px;height:56px;background:var(--silk);border-radius:12px;font
 #bQ{position:absolute;left:10px;top:calc(max(10px,env(safe-area-inset-top)) + 84px);display:flex;align-items:center;gap:8px;background:var(--silk);border-radius:12px;padding:5px 12px 5px 8px;text-align:left;box-shadow:0 2px 0 #9fb3ad;max-width:calc(100% - 90px);font-size:16px;line-height:1.2}#bQ:has(#qDot:not([hidden])){padding-right:24px}#bQ svg{width:26px;height:26px;fill:var(--ink);flex:none}#bQ b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #bN{position:absolute;left:10px;right:76px;max-width:390px;top:calc(max(10px,env(safe-area-inset-top)) + 84px);display:flex;align-items:center;gap:10px;background:#14508f;color:#fff;border-radius:14px;padding:8px 12px;text-align:left;line-height:1.25;box-shadow:0 3px 0 #0b3463}#bN b{display:block;font-size:21px}#bN small{font-size:15px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical}#nI{flex:none;width:50px;height:50px;display:grid;place-items:center;background:#fff;border-radius:12px}#nI svg{width:38px;height:38px;fill:#14508f}#bN.hot{background:#b3321d;box-shadow:0 3px 0 #6f1a0c}#bN.hot svg{fill:#b3321d}
 #game.nav #bQ{display:none}#game.nav #bT{top:calc(max(10px,env(safe-area-inset-top)) + 184px)}#game.nav #banner{top:calc(max(10px,env(safe-area-inset-top)) + 184px)}#game.nav #bU{top:calc(max(10px,env(safe-area-inset-top)) + 244px)}
-#game.hold nav button:not(#bMe):not(#bNav),#game.hold #bQ{display:none}#game.hold #bN{right:10px;max-width:none}#game.hold nav{top:calc(max(10px,env(safe-area-inset-top)) + 190px)}#game.hold #bN b{font-size:28px}#game.hold #bN small{font-size:18px}#game.hold #nI{width:72px;height:72px}#game.hold #nI svg{width:56px;height:56px}
+#game.hold #bHero{pointer-events:none}#game.hold nav button:not(#bMe):not(#bNav),#game.hold #bQ{display:none}#game.hold #bN{right:10px;max-width:none}#game.hold nav{top:calc(max(10px,env(safe-area-inset-top)) + 190px)}#game.hold #bN b{font-size:28px}#game.hold #bN small{font-size:18px}#game.hold #nI{width:72px;height:72px}#game.hold #nI svg{width:56px;height:56px}
 #bh{position:absolute;inset:0;z-index:5;background:rgba(8,36,44,.95);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px}#bh b{font-size:30px}#bh p{margin:0}
 .nq{display:flex;gap:8px}.nq .main{flex:none}.ni{flex:none;width:34px;height:34px;display:grid!important;place-items:center}.ni svg{width:28px;height:28px;fill:#14508f}.nby{font-size:14px}.nby a{color:inherit}
 #bU{position:absolute;left:50%;transform:translateX(-50%);top:calc(max(10px,env(safe-area-inset-top)) + 200px);background:#e0ad3f;color:#10303a;border-radius:12px;padding:9px 16px;font-weight:700;font-size:17px;box-shadow:0 2px 0 #8a6012;white-space:nowrap}
@@ -93,6 +93,7 @@ nav button{width:54px;height:56px;background:var(--silk);border-radius:12px;font
 input,textarea{font-size:16px;line-height:1.4;font-family:inherit;width:100%;border:2px solid #9fb3ad;border-radius:10px;background:#fff;color:var(--ink);padding:10px;-webkit-user-select:text;user-select:text}
 label.sw{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #cfd3bd}label.sw input{width:26px;height:26px;flex:none;accent-color:var(--red)}label.sw span{flex:1}
 @media(max-height:800px){nav{gap:5px}nav button{height:47px;min-height:44px}nav svg{width:21px;height:21px}}
+@media(max-height:700px){nav{gap:3px}nav button{height:43px;min-height:43px}}
 @media(max-height:640px){#dBtns.one button{min-height:110px}#dBtns.three button{min-height:96px}#dBtns.four button{min-height:70px}nav{gap:4px}nav button{height:42px;min-height:42px}.moves button,.mfb button{min-height:48px}.pad{padding-top:4px}.gauge{margin:3px 0 5px}.link{min-height:36px}#hint{font-size:16px}#arts{margin:5px 0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.gi::after{display:var(--x,block)}.gi.g2::after,.gi.g3::after{opacity:0}}
 </style>
@@ -1943,7 +1944,7 @@ const PFX = (() => {
 for (const k in PFX) PFX[k].d = Math.round(PFX[k].d * .86); // 三隻一起上，節奏快一點
 
 // 主程式：把定位、迷霧、規則和畫面接起來
-const VER = 'dccf4827ef'; // 打包時自動填
+const VER = 'dc054db53c'; // 打包時自動填
 const FONT = '"LXGW WenKai TC","Kaiti TC","PingFang TC",sans-serif';
 const TILE_SRC = { // 台灣用國土測繪中心，其他地方用開放街圖
   tw: { u: 'https://wmts.nlsc.gov.tw/wmts/EMAP/default/GoogleMapsCompatible/{z}/{y}/{x}', by: '國土測繪中心', a: 'https://maps.nlsc.gov.tw/' },
@@ -2049,7 +2050,7 @@ function scan() {
   function near(e) { if (got(e.id)) return; if (e.type === 'chest') e.q ??= e.id[0] === 'w' ? Rules.grade(D + e.id) : 1; const d = Geo.dist(e, P); if (d < (e.roam || e.q > 2 ? 1000 : e.q > 1 ? 700 : lamp ? Rules.LAMP : Rules.SENSE) || A.fog.clear(e)) out.push({ ...e, lit: e.pop || d < (e.roam ? 260 : 170) || A.fog.clear(e), foe: e.type === 'beast' ? { b: e.b, lv: Math.max(1, A.s.lv + e.dl) } : null, show: e.type === 'beast' ? e.b : 'chest_' + (e.q ?? 1), r: e.roam || e.pop ? 150 : Rules.WILD }); }
   if (P) for (const e of out) e.d = Geo.dist(e, P); A.ents = out = thin(out); if (!P) return; if (hold()) return dockHold();
   const live = out.filter(e => e.show); A.near = live.filter(e => e.d <= e.r).sort((a, b) => a.d - b.d)[0] || null;
-  for (const e of live) if (e.q > 1 && !A.beam.has(e.id)) { A.beam.add(e.id); if (e.d > e.r && !got(e.id)) { banner(`${Geo.compass(Geo.bearing(A.pos, e))}方有${label({ ...e, lit: 0 })}\n${Geo.fmt(e.d)}外，有個好寶箱`); break; } } // 好寶箱遠遠就看得到光，每個只提醒一次
+  if (!$('banner').classList.contains('on')) for (const e of live) if (e.q > 1 && !A.beam.has(e.id)) { A.beam.add(e.id); if (e.d > e.r && !got(e.id)) { banner(`${Geo.compass(Geo.bearing(A.pos, e))}方有${label({ ...e, lit: 0 })}\n${Geo.fmt(e.d)}外，有個好寶箱`); break; } } // 好寶箱遠遠就看得到光，每個只提醒一次
   const e = A.near || live.sort((a, b) => a.d - b.d)[0]; if (e && e.d < 80000) dockEnt(e); else dock({ img: 'hero', n: '四周很安靜', t: '往前走，寶箱和妖怪會冒出來' });
 }
 const label = e => e.place ? e.n : e.type === 'beast' ? (e.lit ? BEASTS[e.b].n : e.roam ? '好重的妖氣' : '一股妖氣') : (e.lit ? RARE[e.q ?? 1] + '品寶箱' : ['寶光隱隱', '寶光隱隱', '紫光沖天', '金光沖天'][e.q ?? 1]);
