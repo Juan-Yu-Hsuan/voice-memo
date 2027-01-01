@@ -64,6 +64,11 @@ nav button{width:54px;height:56px;background:var(--silk);border-radius:12px;font
 .slots .gi{margin:0 auto 5px;width:58px;height:58px}.mfb button{display:flex;align-items:center;justify-content:center;gap:5px}.mfb .gi{width:38px;height:38px;border-width:2px;border-radius:9px}.mfb button>span:last-child{min-width:0}.sf{font-style:normal;font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}.qt{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
 .price{color:var(--red);font-weight:700}.li .btn .no{opacity:.8}.qrow .bar{background:#c3c9b2;margin-top:5px}.qrow .bar i{background:var(--gold)}.qrow .bar em{color:var(--ink)}.qrow.done{background:rgba(224,173,63,.2);border-radius:10px;padding-left:8px;padding-right:8px}.main.sm{padding:6px 10px}
 #bQ{position:absolute;left:10px;top:calc(max(10px,env(safe-area-inset-top)) + 84px);display:flex;align-items:center;gap:8px;background:var(--silk);border-radius:12px;padding:5px 12px 5px 8px;text-align:left;box-shadow:0 2px 0 #9fb3ad;max-width:calc(100% - 90px);font-size:16px;line-height:1.2}#bQ:has(#qDot:not([hidden])){padding-right:24px}#bQ svg{width:26px;height:26px;fill:var(--ink);flex:none}#bQ b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bN{position:absolute;left:10px;right:76px;max-width:390px;top:calc(max(10px,env(safe-area-inset-top)) + 84px);display:flex;align-items:center;gap:10px;background:#14508f;color:#fff;border-radius:14px;padding:8px 12px;text-align:left;line-height:1.25;box-shadow:0 3px 0 #0b3463}#bN b{display:block;font-size:21px}#bN small{font-size:15px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical}#nI{flex:none;width:50px;height:50px;display:grid;place-items:center;background:#fff;border-radius:12px}#nI svg{width:38px;height:38px;fill:#14508f}#bN.hot{background:#b3321d;box-shadow:0 3px 0 #6f1a0c}#bN.hot svg{fill:#b3321d}
+#game.nav #bQ{display:none}#game.nav #bT{top:calc(max(10px,env(safe-area-inset-top)) + 184px)}#game.nav #banner{top:calc(max(10px,env(safe-area-inset-top)) + 184px)}#game.nav #bU{top:calc(max(10px,env(safe-area-inset-top)) + 244px)}
+#game.hold #bHero{pointer-events:none}#game.hold nav button:not(#bMe):not(#bNav),#game.hold #bQ{display:none}#game.hold #bN{right:10px;max-width:none}#game.hold nav{top:calc(max(10px,env(safe-area-inset-top)) + 190px)}#game.hold #bN b{font-size:28px}#game.hold #bN small{font-size:18px}#game.hold #nI{width:72px;height:72px}#game.hold #nI svg{width:56px;height:56px}
+#bh{position:absolute;inset:0;z-index:5;background:rgba(8,36,44,.95);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px}#bh b{font-size:30px}#bh p{margin:0}
+.nq{display:flex;gap:8px}.nq .main{flex:none}.ni{flex:none;width:34px;height:34px;display:grid!important;place-items:center}.ni svg{width:28px;height:28px;fill:#14508f}.nby{font-size:14px}.nby a{color:inherit}
 #bU{position:absolute;left:50%;transform:translateX(-50%);top:calc(max(10px,env(safe-area-inset-top)) + 200px);background:#e0ad3f;color:#10303a;border-radius:12px;padding:9px 16px;font-weight:700;font-size:17px;box-shadow:0 2px 0 #8a6012;white-space:nowrap}
 #bT{position:absolute;left:10px;top:calc(max(10px,env(safe-area-inset-top)) + 142px);display:flex;align-items:center;gap:7px;background:#98250f;color:#fff;border-radius:12px;padding:3px 12px 3px 6px;text-align:left;box-shadow:0 2px 0 #5d1408;font-size:16px;line-height:1.2;max-width:calc(100% - 90px)}#bT img{width:38px;height:38px;object-fit:contain}#bT b{display:block}
 .team{margin:2px 0 12px}.team img{width:56px;height:56px;object-fit:contain;display:block;margin:0 auto 2px}.team b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.team .sel{outline:3px solid var(--red);outline-offset:1px}.team button:disabled{border-style:dashed;opacity:.8}
@@ -88,7 +93,8 @@ nav button{width:54px;height:56px;background:var(--silk);border-radius:12px;font
 input,textarea{font-size:16px;line-height:1.4;font-family:inherit;width:100%;border:2px solid #9fb3ad;border-radius:10px;background:#fff;color:var(--ink);padding:10px;-webkit-user-select:text;user-select:text}
 label.sw{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #cfd3bd}label.sw input{width:26px;height:26px;flex:none;accent-color:var(--red)}label.sw span{flex:1}
 @media(max-height:800px){nav{gap:5px}nav button{height:47px;min-height:44px}nav svg{width:21px;height:21px}}
-@media(max-height:640px){#dBtns.one button{min-height:110px}#dBtns.three button{min-height:96px}#dBtns.four button{min-height:70px}nav{gap:4px}nav button{height:44px}.moves button,.mfb button{min-height:48px}.pad{padding-top:4px}.gauge{margin:3px 0 5px}.link{min-height:36px}#hint{font-size:16px}#arts{margin:5px 0}}
+@media(max-height:700px){nav{gap:3px}nav button{height:43px;min-height:43px}}
+@media(max-height:640px){#dBtns.one button{min-height:110px}#dBtns.three button{min-height:96px}#dBtns.four button{min-height:70px}nav{gap:4px}nav button{height:42px;min-height:42px}.moves button,.mfb button{min-height:48px}.pad{padding-top:4px}.gauge{margin:3px 0 5px}.link{min-height:36px}#hint{font-size:16px}#arts{margin:5px 0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.gi::after{display:var(--x,block)}.gi.g2::after,.gi.g3::after{opacity:0}}
 </style>
 </head>
@@ -117,10 +123,12 @@ label.sw{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1
     <button id="bShop"><svg viewBox="0 0 40 40"><path d="M5 6h30l3 11c0 6-8 7-9 2-1 5-8 5-9 0-1 5-8 5-9 0-1 5-9 4-9-2zM7 24h26v12H22v-8h-7v8H7z"/></svg>商城</button>
     <button id="bDex"><svg viewBox="0 0 40 40"><path d="M8 3h22c3 0 5 2 5 5v29H11c-4 0-6-2-6-6V7c0-2 1-4 3-4zM11 30c-3 0-3 4 0 4h21v-4zM14 11l3 4c2-1 4-1 6 0l3-4 1 8c0 5-3 7-7 7s-7-2-7-7zM16 18v3h3zM24 18v3h-3z"/></svg>圖鑑<i id="dexDot" hidden></i></button>
     <button id="bLog"><svg viewBox="0 0 40 40"><path d="M13 4c5 0 6 6 5 11l-1 6h-8L8 15C7 9 8 4 13 4zM9 24h8c0 6-8 6-8 0zM27 12c5 0 6 5 5 10l-1 6h-8l-1-6c-1-5 0-10 5-10zM23 31h8c0 6-8 6-8 0z"/></svg>足跡</button>
+    <button id="bNav"><svg viewBox="0 0 40 40"><path d="M20 2 38 20 20 38 2 20zM13 27h5v-7h6v4l8-7-8-7v5H13z" fill-rule="evenodd"/></svg>導航</button>
     <button id="bSet"><svg viewBox="0 0 40 40"><path d="M6 10h12v4H6zM26 10h8v4h-8zM19 6h6v12h-6zM6 26h4v4H6zM18 26h16v4H18zM11 22h6v12h-6z"/></svg>設定</button>
     <button id="bMe"><svg viewBox="0 0 40 40"><path d="M20 3l14 33-14-9-14 9z"/></svg>定位</button>
   </nav>
   <button id="bQ"><svg viewBox="0 0 40 40"><path d="M9 3h22c4 0 6 3 6 6h-6v22c0 4-3 6-6 6H8c-4 0-5-4-5-7h5V9c0-2-1-3-3-3 0-2 2-3 4-3zM14 12v4h12v-4zM14 20v4h12v-4z"/></svg><span><b id="qT"></b><small id="qN"></small></span><i id="qDot" hidden></i></button>
+  <button id="bN" hidden><span id="nI"></span><span><b id="nT"></b><small id="nU"></small><small id="nR"></small></span></button>
   <button id="bT" hidden><img id="tImg" alt=""><span><b id="tT"></b><small id="tN"></small></span></button>
   <button id="bU" hidden>有新版，點這裡更新</button>
   <div id="banner" role="status"></div>
@@ -130,6 +138,7 @@ label.sw{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1
   </footer>
 </section>
 <section id="battle" hidden aria-label="戰鬥">
+  <div id="bh" hidden><b>移動中，先看路</b><p>這一場會等你，停好再接著打。</p><button id="bhGo" class="main" hidden>停好了</button></div>
   <div class="foe"><div class="row"><b id="fName"></b><button id="fWay" hidden></button><span id="fEl"></span></div><div class="bar hp"><i id="fBar"></i><em id="fTxt"></em></div></div>
   <canvas id="arena"></canvas>
   <div class="pad">
@@ -292,6 +301,70 @@ class Tracker {
   }
 }
 
+// 導航：查地點、查路線、算走到哪。除了 ask() 之外都是純計算，不碰畫面
+const NavSvc = { // 預設值。網站上的 nav.json 可以隨時關掉或換服務，不用更新遊戲
+  on: 1, geo: 'https://photon.komoot.io/api/',
+  foot: 'https://routing.openstreetmap.de/routed-foot/route/v1/driving/', bike: 'https://routing.openstreetmap.de/routed-bike/route/v1/driving/',
+};
+const Nav = {
+  BY: { foot: { n: '走路', max: 30e3, near: 60, now: 22 }, bike: { n: '騎車', max: 80e3, near: 130, now: 45 } },
+  OFF: 45, GAP: 30e3, // 離路線多遠算走偏（公尺）、兩次重算最少隔多久
+  lastAsk: 0, memo: new Map(),
+  async ask(u) { // 免費服務規定一秒最多一次，同樣的問題不重問
+    if (this.memo.has(u)) return this.memo.get(u); const w = this.lastAsk + 1200 - Date.now(); this.lastAsk = Math.max(Date.now(), this.lastAsk + 1200); if (w > 0) await new Promise(r => setTimeout(r, w));
+    const c = new AbortController(), t = setTimeout(() => c.abort(), 15e3); try { const r = await fetch(u, { signal: c.signal }); if (!r.ok) throw new Error('http ' + r.status); const j = await r.json(); if (this.memo.size > 60) this.memo.clear(); this.memo.set(u, j); return j; } finally { clearTimeout(t); }
+  },
+  async find(q, p) { // 只送大概位置（約一公里），讓近的排前面
+    const j = await this.ask(`${NavSvc.geo}?limit=10&lang=default${p ? `&lat=${p.lat.toFixed(2)}&lon=${p.lng.toFixed(2)}&zoom=12&location_bias_scale=0.1` : ''}&q=${encodeURIComponent(q)}`), seen = new Set(), out = [];
+    for (const f of j.features || []) { const a = f.properties || {}, [lng, lat] = f.geometry?.coordinates || []; if (!isFinite(lat) || !isFinite(lng)) continue;
+      const ad = [a.county, a.city, a.district, a.street, a.housenumber].filter((x, i, L) => x && L.indexOf(x) === i).join(''), n = String(a.name || ad || q).slice(0, 40), k = n + Math.round(lat * 400) + '/' + Math.round(lng * 400); if (seen.has(k)) continue; seen.add(k);
+      out.push({ n, ad: (a.name ? ad : '').slice(0, 60), kind: this.kind(a), lat, lng, d: p ? Geo.dist(p, { lat, lng }) : null }); }
+    return out.slice(0, 8);
+  },
+  kind: a => ({ bus_stop: '公車站', station: '車站', train_station: '車站', stop: '車站', restaurant: '餐廳', cafe: '咖啡店', fast_food: '餐廳', convenience: '超商', supermarket: '超市', place_of_worship: '寺廟教堂', hospital: '醫院', school: '學校', park: '公園', parking: '停車場', fuel: '加油站', hotel: '旅館', museum: '博物館', attraction: '景點', viewpoint: '景點', house: '地址', bicycle_rental: '租腳踏車' })[a.osm_value] || (a.osm_key === 'highway' ? '路' : a.osm_key === 'shop' ? '店家' : a.osm_key === 'place' ? '地名' : ''),
+  async route(a, b, by) {
+    const f = p => p.lng.toFixed(5) + ',' + p.lat.toFixed(5), j = await this.ask(`${NavSvc[by]}${f(a)};${f(b)}?overview=full&geometries=polyline&steps=true`);
+    if (j.code !== 'Ok' || !j.routes?.[0]) throw new Error('noroute'); return this.parse(j.routes[0]);
+  },
+  parse(r) {
+    const st = []; let m = 0; for (const s of r.legs[0].steps) { const t = this.say(s); if (t) st.push([Math.round(m), t[0], t[1], String(s.name || s.ref || '').slice(0, 30)]); m += s.distance; }
+    return { g: r.geometry, st, tot: Math.round(r.distance), sec: Math.round(r.duration) };
+  },
+  // 一步變成 [轉角, 中文]；不用提醒的回傳 null
+  say(s) {
+    const { type: t, modifier: o, exit } = s.maneuver, A = { uturn: [180, '迴轉'], 'sharp right': [135, '向右急轉'], right: [90, '右轉'], 'slight right': [40, '靠右'], straight: [0, '直走'], 'slight left': [-40, '靠左'], left: [-90, '左轉'], 'sharp left': [-135, '向左急轉'] }[o] || [0, '直走'];
+    if (t === 'depart' || t.startsWith('exit ') || t === 'notification') return null;
+    if (t === 'arrive') return [0, { right: '到了，在右邊', left: '到了，在左邊' }[o] || '到了'];
+    if (t === 'roundabout' || t === 'rotary') return [A[0], exit ? `進圓環，走第 ${exit} 個出口` : '進圓環']; if (s.mode === 'ferry') return [0, '搭船'];
+    return A[0] === 0 && t !== 'end of road' ? null : A;
+  },
+  decode(t) { const P = []; let i = 0, la = 0, ln = 0; const n = () => { let r = 0, s = 0, b; do { b = t.charCodeAt(i++) - 63; r |= (b & 31) << s; s += 5; } while (b >= 32 && i < t.length); return r & 1 ? ~(r >> 1) : r >> 1; }; while (i < t.length) { la += n(); ln += n(); P.push({ lat: la / 1e5, lng: ln / 1e5 }); } return P; },
+  // 算好每個點離起點多遠
+  line(g) { const P = this.decode(g); let m = 0; P.forEach((p, i) => { if (i) m += Geo.dist(P[i - 1], p); p.m = m; }); return P; },
+  at(P, m) { let i = 1; while (i < P.length - 1 && P[i].m < m) i++; const a = P[i - 1], b = P[i] || a, k = b.m > a.m ? Math.max(0, Math.min(1, (m - a.m) / (b.m - a.m))) : 0; return { lat: a.lat + (b.lat - a.lat) * k, lng: a.lng + (b.lng - a.lng) * k, deg: Geo.bearing(a, b) }; },
+  // 人在路線上的哪裡：先看目前進度附近，離太遠才找整條，繞回頭路時才不會跳來跳去
+  on(P, p, m0 = 0) {
+    const kx = Math.cos(p.lat * Math.PI / 180) * 111195, ky = 111195, f = (lo, hi) => { let B = { d: 1e9, m: m0 }; for (let i = 1; i < P.length; i++) { const a = P[i - 1], b = P[i]; if (b.m < lo || a.m > hi) continue; const ax = (a.lng - p.lng) * kx, ay = (a.lat - p.lat) * ky, dx = (b.lng - a.lng) * kx, dy = (b.lat - a.lat) * ky, L = dx * dx + dy * dy, t = L ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / L)) : 0, d = Math.hypot(ax + dx * t, ay + dy * t); if (d < B.d) B = { d, m: a.m + (b.m - a.m) * t }; } return B; };
+    const n = f(m0 - 60, m0 + 350); if (n.d < this.OFF) return n; const w = f(-1, 1e9); return w.d < n.d - 15 ? w : n;
+  },
+  next: (st, m) => st.findIndex(s => s[0] > m + 3),
+};
+// 移動快慢：坐車、騎車時擋住打鬥。看十秒左右的平均，不被定位飄一下騙到
+class Gate {
+  constructor() { this.L = []; this.fast = false; this.ok = false; this.hot = 0; this.slow = 0; this.walk = 0; this.still = 0; this.t = 0; this.v = 0; this.rx = 0; }
+  push(f) { // 隔一分鐘以上才有新位置，多半是關過畫面，重新算
+    if (f.acc > 100) return; this.rx = Date.now(); if (this.L.length && f.t <= this.L[this.L.length - 1].t) return; if (this.L.length && f.t - this.L[this.L.length - 1].t > 60e3) this.free(), this.L = []; this.L.push(f); while (this.L.length > 2 && f.t - this.L[1].t > 9000) this.L.shift(); this.see(f.t); }
+  tick(t) { const l = this.L[this.L.length - 1], w = t - this.rx; if (this.fast && l && w > 9000) { const n = l.t + w; this.rx = t; this.L = [{ ...l, t: n - 9000 }, { ...l, t: n }]; this.see(n); } } // 站著不動時手機可能不再回報位置，照停著算
+  see(t) {
+    const a = this.L[0], b = this.L[this.L.length - 1], dt = (b.t - a.t) / 1000, D = Math.min(20, Math.max(0, (t - this.t) / 1000)); this.t = t; if (dt < 4) return;
+    const v = this.v = Math.max(0, Geo.dist(a, b) - Math.min(15, (a.acc + b.acc) * .25)) / dt;
+    if (v > 3.2) { this.hot++; this.slow = this.walk = this.still = 0; this.ok = false; if (this.hot >= 2) this.fast = true; return; } // 扣掉誤差後每秒三公尺多，比慢跑快
+    this.hot = 0; if (!this.fast) return; if (v > 2.2) { this.slow = this.walk = this.still = 0; this.ok = false; return; }
+    this.slow += D; if (v < .6) this.still += D; else { this.walk += D; this.still = 0; } if (this.slow >= 5) this.ok = true; if (this.walk >= 40 || this.still >= 150) this.free(); // 下車走了一段，或停了很久，自動恢復
+  }
+  free() { this.fast = this.ok = false; this.hot = this.slow = this.walk = this.still = 0; this.L = this.L.slice(-1); }
+}
+
 // 存檔：只放在這支裝置上。真身和神遊分開存，神遊不會弄亂真正去過的紀錄
 const Save = {
   VER: 1, mem: {}, ok: true,
@@ -302,7 +375,7 @@ const Save = {
     visits: {}, chests: {}, slain: {}, beasts: {}, custom: [], today: { d: '', got: [] }, days: {}, last: null, set: { fill: true, awake: true, tiles: false }, steps: 0, tut: 0,
     pets: [], eggs: [], pet: null, team: null, petM: 0, pbag: [], // 靈寵：舊存檔沒有這幾項，讀取時自動補上
     mf: { jue: { l: 1, n: 0 } }, mfs: ['jue', null, null], mfMiss: 0, // 功法：學會的招、帶出門的三招、幾次沒掉
-    q: { d: '', day: [], all: 0, w: -1, week: [], main: 0 }, shop: { d: '', n: 0, sold: [], lure: 0, seek: 0 }, buys: 0, duels: 0, lamps: 0, lamp: '', calls: [], ways: {}, dex: {}, dexr: {}, tide: { d: '', n: 0, next: 300, on: null, won: 0 }, // 任務、商城、霧燈、看過的打法
+    q: { d: '', day: [], all: 0, w: -1, week: [], main: 0 }, shop: { d: '', n: 0, sold: [], lure: 0, seek: 0 }, buys: 0, duels: 0, lamps: 0, lamp: '', calls: [], ways: {}, dex: {}, dexr: {}, tide: { d: '', n: 0, next: 300, on: null, won: 0 }, nav: null, navd: { d: '', n: 0, a: [] }, navh: [], navok: 0, navby: 'foot', navv: 1, // 任務、商城、霧燈、看過的打法
   }),
   get(k) { try { return localStorage.getItem(k); } catch { this.ok = false; return this.mem[k] ?? null; } },
   put(k, v) { this.mem[k] = v; try { localStorage.setItem(k, v); this.ok = true; } catch { this.ok = false; } return this.ok; },
@@ -1459,6 +1532,7 @@ class MapView {
     const E = st.ents.map(e => ({ e, p: this.xy(e) })).filter(o => o.p[0] > -40 && o.p[0] < w + 40 && o.p[1] > -40 && o.p[1] < h + 60);
     if (this.z < 15) { const k = this.z > 9.3; for (const t of this.vis || []) { if (!k) continue; const x = (t.cx + World.OX - this.c.x) * this.S + w / 2, y = (t.cy + World.OY - this.c.y) * this.S + h / 2; const fs = this.z > 11 ? 19 : 14; if (free(x, y - fs / 3, fs * t.n.length / 2 + 3, fs * .7)) this.text(g, t.n, x, y, fs, '#2b5660', 'rgba(232,240,234,.85)'); } }
     E.sort((a, b) => a.e.lat < b.e.lat ? 1 : -1);
+    if (st.nav) this.route(g, st.nav, T);
     for (const { e, p } of E) this.ent(g, e, p[0], p[1], T, st.near === e, free, st.time);
     if (st.tide && this.z >= 12.5) this.tide(g, st.tide, T);
     if (st.target) { const [x, y] = this.xy(st.target); g.strokeStyle = '#cf3a24'; g.lineWidth = 3; g.beginPath(); g.arc(x, y, 9 + Math.sin(T * 5) * 2, 0, 7); g.moveTo(x - 5, y); g.lineTo(x + 5, y); g.moveTo(x, y - 5); g.lineTo(x, y + 5); g.stroke(); }
@@ -1478,6 +1552,14 @@ class MapView {
   aura(g, x, y, s, p, T) { // 成獸、靈獸身邊的光
     if (!p.st) return; const c = EL[PETS[p.k].el].c, r = g.createRadialGradient(x, y, s * .1, x, y, s * (.62 + p.st * .1)); r.addColorStop(0, c + 'aa'); r.addColorStop(1, c + '00'); g.fillStyle = r; g.beginPath(); g.arc(x, y, s * (.62 + p.st * .1), 0, 7); g.fill();
     g.fillStyle = '#fff'; for (let i = 0; i < p.st * 4; i++) { const a = T * .9 + i * 6.28 / (p.st * 4), q = s * (.52 + .06 * Math.sin(T * 2 + i)); g.globalAlpha = .5 + .5 * Math.sin(T * 3 + i * 2); g.beginPath(); g.arc(x + Math.cos(a) * q, y + Math.sin(a) * q * .8, Math.max(1.3, s * .018), 0, 7); g.fill(); } g.globalAlpha = 1;
+  }
+  route(g, n, T) { // 導航路線：走過的變灰，轉彎的地方有箭頭，終點插旗
+    const P = n.P, p = P.map(q => this.xy(q)), k = Math.max(0, P.findIndex(q => q.m >= n.m) - 1), c = Nav.at(P, n.m), [cx, cy] = this.xy(c); g.lineJoin = g.lineCap = 'round';
+    const L = (a, b, head) => { g.beginPath(); if (head) g.moveTo(cx, cy); for (let i = a; i < b; i++) i === a && !head ? g.moveTo(...p[i]) : g.lineTo(...p[i]); if (!head && b) g.lineTo(cx, cy); };
+    L(0, k + 1, false); g.strokeStyle = 'rgba(82,102,106,.5)'; g.lineWidth = 6; g.stroke(); L(k + 1, p.length, true); g.strokeStyle = '#fff'; g.lineWidth = 12; g.stroke(); g.strokeStyle = '#1f78d1'; g.lineWidth = 7.5; g.stroke();
+    g.setLineDash([2, 26]); g.lineDashOffset = -T * 24; g.strokeStyle = '#d6ecff'; g.lineWidth = 3.5; g.stroke(); g.setLineDash([]); g.lineDashOffset = 0;
+    if (this.z >= 14.5) { const t = n.st.find(s => s[0] > n.m + 3); if (t && t[0] < P[P.length - 1].m - 5) { const a = Nav.at(P, t[0]), q = Nav.at(P, t[0] + 6), [x, y] = this.xy(a); g.save(); g.translate(x, y); g.fillStyle = '#fff'; g.strokeStyle = '#1f78d1'; g.lineWidth = 3; g.beginPath(); g.arc(0, 0, 14 + Math.sin(T * 5) * 1.5, 0, 7); g.fill(); g.stroke(); g.rotate(q.deg * Math.PI / 180); g.fillStyle = '#1f78d1'; g.beginPath(); g.moveTo(0, -9); g.lineTo(8, 5); g.lineTo(0, 1); g.lineTo(-8, 5); g.fill(); g.restore(); } }
+    const [x, y] = this.xy(n.to); g.strokeStyle = '#10303a'; g.lineWidth = 3.5; g.beginPath(); g.moveTo(x, y); g.lineTo(x, y - 46); g.stroke(); const w = Math.sin(T * 4) * 3; g.fillStyle = '#cf3a24'; g.beginPath(); g.moveTo(x + 1, y - 46); g.quadraticCurveTo(x + 16, y - 52 + w, x + 32, y - 44); g.lineTo(x + 32, y - 24); g.quadraticCurveTo(x + 16, y - 32 + w, x + 1, y - 25); g.fill(); g.fillStyle = '#10303a'; g.beginPath(); g.ellipse(x, y, 7, 3, 0, 0, 7); g.fill(); this.text(g, n.to.n.slice(0, 12), x, y + 20, 15, '#10303a', 'rgba(255,255,255,.95)');
   }
   drawTrack(g, pts) {
     g.lineJoin = g.lineCap = 'round'; for (const [c, lw] of [['#f4ecd6', 7], ['#cf3a24', 3.5]]) for (const est of [0, 1]) {
@@ -1863,7 +1945,7 @@ const PFX = (() => {
 for (const k in PFX) PFX[k].d = Math.round(PFX[k].d * .86); // 三隻一起上，節奏快一點
 
 // 主程式：把定位、迷霧、規則和畫面接起來
-const VER = 'fe29089068'; // 打包時自動填
+const VER = '9d7adb139e'; // 打包時自動填
 const FONT = '"LXGW WenKai TC","Kaiti TC","PingFang TC",sans-serif';
 const TILE_SRC = { // 台灣用國土測繪中心，其他地方用開放街圖
   tw: { u: 'https://wmts.nlsc.gov.tw/wmts/EMAP/default/GoogleMapsCompatible/{z}/{y}/{x}', by: '國土測繪中心', a: 'https://maps.nlsc.gov.tw/' },
@@ -1893,15 +1975,15 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) save(
 
 /* ---------- 螢幕常亮 ---------- */
 let lock = null;
-async function awake() { try { if (A.s?.set.awake && navigator.wakeLock && !document.hidden) { if (!lock || lock.released) lock = await navigator.wakeLock.request('screen'); } else if (lock && !A.s?.set.awake) { lock.release(); lock = null; } } catch { } }
+async function awake() { try { if ((A.s?.set.awake || A.s?.nav) && navigator.wakeLock && !document.hidden) { if (!lock || lock.released) lock = await navigator.wakeLock.request('screen'); } else if (lock && !A.s?.set.awake && !A.s?.nav) { lock.release(); lock = null; } } catch { } }
 
 /* ---------- 開始 ---------- */
 function begin(mode) {
-  const L = Save.load(mode); A.mode = mode; A.s = L ? L.s : Save.blank(); A.fog = L ? L.fog : new Fog(); A.pop = []; A.popN = 0; A.popT = 18; A.camp = null; if (A.s.hp == null) A.s.hp = Rules.stats(A.s).hp;
+  const L = Save.load(mode); A.mode = mode; A.s = L ? L.s : Save.blank(); A.fog = L ? L.fog : new Fog(); A.pop = []; A.popN = 0; A.popT = 18; A.camp = null; A.gate = new Gate(); A.fast = A.held = A.rider = A.picking = A.navAuto = false; A.gateSig = ''; $('game').classList.remove('hold'); if (A.s.hp == null) A.s.hp = Rules.stats(A.s).hp;
   A.trk = new Tracker(); A.trk.fillGaps = A.s.set.fill; A.wild.clear(); A.pos = null; A.near = null; A.ents = []; A.follow = true; A.talk = null; map.fog = A.fog; map.track = null; map.sig = '';
   $('home').hidden = true; $('game').hidden = false; $('spiritBar').hidden = mode !== 'spirit'; map.resize(); map.z = 16.3; map.useTiles = A.tilesOk && A.s.set.tiles;
   const st = A.s.last || { lat: 24.3562, lng: 120.7742 }; map.center(st); if (mode === 'spirit') { A.src = new SpiritSource(fix, st); speed(90); } else { A.src = new GpsSource(fix, gpsErr); dock({ img: 'hero', n: '正在找你的位置', t: '第一次會問你要不要允許定位' }); }
-  if (Quest.roll(A.s, gday())) save(); A.src.start(); hud(); qDraw(); awake(); if (!L) setTimeout(intro, 400); try { navigator.storage?.persist?.(); } catch { }
+  if (Quest.roll(A.s, gday())) save(); navLoad(); A.src.start(); hud(); qDraw(); awake(); if (!L) setTimeout(intro, 400); try { navigator.storage?.persist?.(); } catch { }
 }
 function intro() {
   sheet('少俠，留步', `<img class="hero" src="${pic('hero')}" alt=""><p>大霧蓋住了山河，只有走過的路會散開。</p><p><b>寶箱：</b>路邊的多半是凡品，遠遠看到光柱就是好東西。<br><b>妖怪：</b>每種打法不同，第一次遇到會教你。<br><b>靈石：</b>打妖、開箱、做任務會拿到，到商城花。<br><b>足跡：</b>去過哪裡、哪天去的，都替你記著。</p><p>${A.mode === 'real' ? '畫面要開著才記得到路。走路時請先看路，再看妖。' : '神遊時點一下地圖，俠客就會走過去。'}</p><div class="act"><button class="main" data-x>上路</button></div>`);
@@ -1911,7 +1993,7 @@ function gpsErr(e) {
   A.src.stop(); const why = FRAMED ? '這個網址拿不到手機定位，是網頁平台的限制。把遊戲放到自己的網址後，真身行走就能用。' : '手機沒有允許定位。到 iPhone 的「設定」→「隱私權與安全性」→「定位服務」→「Safari 網站」，選「使用 App 期間」，再回來重新整理。';
   home(); sheet('拿不到定位', `<p>${why}</p><div class="act"><button class="main" id="toSp">先用神遊試玩</button></div>`); $('toSp').onclick = () => { close(); begin('spirit'); };
 }
-function home() { duStop(); save(true); A.src?.stop(); A.src = null; $('game').hidden = true; $('home').hidden = false; notes(); }
+function home() { duStop(); save(true); A.navAuto = false; try { speechSynthesis.cancel(); } catch { } A.src?.stop(); A.src = null; $('game').hidden = true; $('home').hidden = false; notes(); }
 function notes() {
   for (const [m, id] of [['real', 'realNote'], ['spirit', 'spiritNote']]) { const L = Save.load(m); if (L) $(id).textContent = `接著走：${Rules.realm(L.s.lv)}，去過 ${Object.keys(L.s.visits).length} 個地方`; }
   if (FRAMED && !Save.load('real')) $('realNote').textContent = '這個試玩網址拿不到定位，先選下面的神遊';
@@ -1920,7 +2002,8 @@ function notes() {
 /* ---------- 走路 ---------- */
 function dayLog(d = today()) { return A.s.days[d] ||= { m: 0, c: 0, b: 0, x: 0, pts: [] }; }
 function fix(f) {
-  const r = A.trk.push(f); A.acc = f.acc; if (!r.ok) { if (r.why === 'acc' && !A.pos) dock({ img: 'hero', n: '定位還不準', t: `目前誤差約 ${Math.round(f.acc)} 公尺，走到空曠處會好些` }); return; }
+  if (!f.sim) { A.gate.push(f); gateSee(); }
+  const r = A.trk.push(f); A.acc = f.acc; if (!r.ok) { if (r.why === 'still' && A.s.nav) navSee(f); if (r.why === 'acc' && !A.pos) dock({ img: 'hero', n: '定位還不準', t: `目前誤差約 ${Math.round(f.acc)} 公尺，走到空曠處會好些` }); return; }
   const s = A.s, D = today(), di = Day.idx(D), log = dayLog(D), before = A.fog.firstSeen(f), first = !A.pos;
   if (A.pos && Math.abs(f.lng - A.pos.lng) > 1e-7) A.left = f.lng < A.pos.lng;
   const n = r.first ? A.fog.visit(f, di) : A.fog.line(r.from, r.to, di); A.pos = { lat: f.lat, lng: f.lng, acc: f.acc }; s.last = { lat: f.lat, lng: f.lng }; A.lastMove = r.dist > 0 || r.flying ? performance.now() : A.lastMove;
@@ -1929,7 +2012,8 @@ function fix(f) {
   if (A.s.today.d < gday()) A.s.today = { d: gday(), got: [] }; if (Quest.roll(s, gday())) qDraw(); if (r.dist > 0 && !r.flying) { petWalk(r.dist); A.qm = (A.qm || 0) + r.dist; if (A.qm >= 10) { qhit('walk', A.qm); A.qm = 0; } } if (n && !r.flying) qhit('fog', n);
   if (n && !r.flying) exp(Math.min(n, 60) * (f.sim ? .25 : 1));
   if (before != null && before < di) { const q = A.talk; if (!q || q.d !== before || Geo.dist(q, f) > 800) { A.talk = { lat: f.lat, lng: f.lng, d: before }; if (!first || A.mode === 'real') banner(`這裡你來過\n第一次是 ${Day.say(Day.fromIdx(before))}`); } }
-  visits(D); if (A.follow) map.center(A.pos); scan(); hud(); save();
+  if (s.nav && r.dist > 0 && (s.nav.by === 'bike' || !A.fast)) s.nav.walk += r.dist;
+  visits(D); if (A.follow) map.center(A.pos); scan(); if (s.nav) navSee(f); hud(); save();
 }
 function track(log, f, r) {
   const P = log.pts, q = [Math.round(f.lat * 1e5), Math.round(f.lng * 1e5)], l = P[P.length - 1]; if (r.est) q.push(1);
@@ -1947,7 +2031,7 @@ function exp(n) { const up = Rules.gain(A.s, n); if (up) banner(`突破！第 ${
 /* ---------- 附近有什麼 ---------- */
 const got = id => A.s.today.d === gday() && A.s.today.got.includes(id);
 const gone = e => { if (e.pop) A.pop = A.pop.filter(x => x.id !== e.id); else mark(e.id); }; // 打完或溜走的不再出現
-function mark(id) { if (A.s.today.d !== gday()) A.s.today = { d: gday(), got: [] }; A.s.today.got.push(id); }
+function mark(id) { if (A.s.today.d !== gday()) A.s.today = { d: gday(), got: [] }; A.s.today.got.push(id); if (A.s.nav && id[0] === 'n') (A.s.nav.gone ||= []).push(id); }
 function guard(p) { if (!p.g) return null; const k = A.s.slain[p.id]; if (k && Day.idx(today()) - Day.idx(k.d) < 7) return null; return { b: p.g[0], lv: p.g[1] + (k ? k.n * 2 : 0) }; }
 // 地圖上野外的東西最多留近的二十六個，不然擠成一團
 function thin(L) { const w = L.filter(e => !e.place); if (w.length <= 26) return L; const keep = new Set(w.sort((a, b) => a.d - b.d).slice(0, 26)); return L.filter(e => e.place || e.roam || e.q > 1 || keep.has(e)); }
@@ -1960,24 +2044,25 @@ function scan() {
     for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) { const k = D + '.' + sl + '.' + (tx + i) + '/' + (ty + j); let w = A.wild.get(k); if (!w) { const t = World.at(Geo.lat((ty + j + .5) / n), Geo.lng((tx + i + .5) / n)); w = t ? Rules.wild(tx + i, ty + j, D, t.ter) : []; if (A.wild.size > 400) A.wild.clear(); A.wild.set(k, w); } for (const e of w) near(e); }
     if (A.s.lv >= 3) { const m = 16384, rx = Math.floor(Geo.x(P.lng) * m), ry = Math.floor(Geo.y(P.lat) * m); for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) { const k = 'R' + D + (rx + i) + '/' + (ry + j); let e = A.wild.get(k); if (e === undefined) { const t = World.at(Geo.lat((ry + j + .5) / m), Geo.lng((rx + i + .5) / m)); e = t && Rules.roam(rx + i, ry + j, D, t.ter); A.wild.set(k, e || null); } if (e) near(e); } }
     for (const e of A.pop) near(e);
+    if (A.s.nav) for (const e of A.s.nav.L) if (!A.s.nav.gone?.includes(e.id)) near({ ...e });
     for (const e of A.s.calls) if (e.d === D) near({ ...e, wild: true });
     if (!A.s.tut || A.tut) { A.tut ||= [['t1', 'chest', 40, 45], ['t2', 'beast', 320, 120]].map(([id, type, dg, m]) => ({ id, type, wild: true, b: type === 'beast' ? 'fox' : null, dl: -2, ...Geo.move(P, dg, m) })); A.s.tut = 1; for (const e of A.tut) near(e); }
   }
   function near(e) { if (got(e.id)) return; if (e.type === 'chest') e.q ??= e.id[0] === 'w' ? Rules.grade(D + e.id) : 1; const d = Geo.dist(e, P); if (d < (e.roam || e.q > 2 ? 1000 : e.q > 1 ? 700 : lamp ? Rules.LAMP : Rules.SENSE) || A.fog.clear(e)) out.push({ ...e, lit: e.pop || d < (e.roam ? 260 : 170) || A.fog.clear(e), foe: e.type === 'beast' ? { b: e.b, lv: Math.max(1, A.s.lv + e.dl) } : null, show: e.type === 'beast' ? e.b : 'chest_' + (e.q ?? 1), r: e.roam || e.pop ? 150 : Rules.WILD }); }
-  if (P) for (const e of out) e.d = Geo.dist(e, P); A.ents = out = thin(out); if (!P) return;
+  if (P) for (const e of out) e.d = Geo.dist(e, P); A.ents = out = thin(out); if (!P) return; if (hold()) return dockHold();
   const live = out.filter(e => e.show); A.near = live.filter(e => e.d <= e.r).sort((a, b) => a.d - b.d)[0] || null;
-  for (const e of live) if (e.q > 1 && !A.beam.has(e.id)) { A.beam.add(e.id); if (e.d > e.r && !got(e.id)) { banner(`${Geo.compass(Geo.bearing(A.pos, e))}方有${label({ ...e, lit: 0 })}\n${Geo.fmt(e.d)}外，有個好寶箱`); break; } } // 好寶箱遠遠就看得到光，每個只提醒一次
+  if (!$('banner').classList.contains('on')) for (const e of live) if (e.q > 1 && !A.beam.has(e.id)) { A.beam.add(e.id); if (e.d > e.r && !got(e.id)) { banner(`${Geo.compass(Geo.bearing(A.pos, e))}方有${label({ ...e, lit: 0 })}\n${Geo.fmt(e.d)}外，有個好寶箱`); break; } } // 好寶箱遠遠就看得到光，每個只提醒一次
   const e = A.near || live.sort((a, b) => a.d - b.d)[0]; if (e && e.d < 80000) dockEnt(e); else dock({ img: 'hero', n: '四周很安靜', t: '往前走，寶箱和妖怪會冒出來' });
 }
 const label = e => e.place ? e.n : e.type === 'beast' ? (e.lit ? BEASTS[e.b].n : e.roam ? '好重的妖氣' : '一股妖氣') : (e.lit ? RARE[e.q ?? 1] + '品寶箱' : ['寶光隱隱', '寶光隱隱', '紫光沖天', '金光沖天'][e.q ?? 1]);
 function dockEnt(e) {
-  const inr = e.d <= e.r, fly = A.trk.flying; const what = e.foe ? `${e.place ? BEASTS[e.foe.b].n + '　' : ''}第 ${e.foe.lv} 重，屬${EL[BEASTS[e.foe.b].el].n}` : e.place ? (A.s.chests[e.id] ? '今天的機緣' : '景點寶箱') : '';
+  const inr = e.d <= e.r, fly = hold(); const what = e.foe ? `${e.place ? BEASTS[e.foe.b].n + '　' : ''}第 ${e.foe.lv} 重，屬${EL[BEASTS[e.foe.b].el].n}` : e.place ? (A.s.chests[e.id] ? '今天的機緣' : '景點寶箱') : '';
   const more = inr && !fly ? A.ents.filter(x => x !== e && x.show && !x.place && x.d <= x.r).length : 0;
-  dock({ img: e.lit || e.place ? e.show : e.type === 'beast' ? 'wisp' : e.show, n: label(e), t: fly ? '御劍中，停下來才能出手' : inr ? (what && what !== label(e) ? what : '就在身邊') + (more ? `，旁邊還有 ${more} 個` : '') : `${Geo.compass(Geo.bearing(A.pos, e))}方 ${Geo.fmt(e.d)}${e.place && e.foe ? '，有' + BEASTS[e.foe.b].n : ''}`, go: fly ? null : inr ? (e.foe ? '拔劍' : '開箱') : '看看', main: inr, e });
+  dock({ img: e.lit || e.place ? e.show : e.type === 'beast' ? 'wisp' : e.show, n: label(e), t: inr ? (what && what !== label(e) ? what : '就在身邊') + (more ? `，旁邊還有 ${more} 個` : '') : `${Geo.compass(Geo.bearing(A.pos, e))}方 ${Geo.fmt(e.d)}${e.place && e.foe ? '，有' + BEASTS[e.foe.b].n : ''}`, go: fly ? null : inr ? (e.foe ? '拔劍' : '開箱') : '看看', main: inr, e });
 }
-function dock(o) { const sig = JSON.stringify([o.img, o.n, o.t, o.go]); A.dockE = o.e; A.dockIn = o.main; if (sig === A.dockSig) return; A.dockSig = sig; $('dImg').src = pic(o.img); $('dName').textContent = o.n; $('dTxt').textContent = o.t; $('dGo').hidden = !o.go; $('dGo').textContent = o.go || ''; $('dGo').className = o.main ? 'main' : 'btn'; }
-$('dGo').onclick = () => { const e = A.dockE; if (!e) return; A.dockIn ? act(e) : place(e); };
-function act(e) { if (A.trk.flying) return banner('先停下來，再出手'); if (A.src.target) A.src.target = null; if (!e.foe) return open(e); const gap = e.foe.lv - A.s.lv; if (gap < 3) return fight(e);
+function dock(o) { const sig = JSON.stringify([o.img, o.n, o.t, o.go]); A.dockE = o.e; A.dockIn = o.main; A.dockF = o.f; if (sig === A.dockSig) return; A.dockSig = sig; $('dImg').src = pic(o.img); $('dName').textContent = o.n; $('dTxt').textContent = o.t; $('dGo').hidden = !o.go; $('dGo').textContent = o.go || ''; $('dGo').className = o.main ? 'main' : 'btn'; }
+$('dGo').onclick = () => { if (A.dockF) return A.dockF(); const e = A.dockE; if (!e) return; A.dockIn ? act(e) : place(e); };
+function act(e) { if (hold()) return banner('先停下來，再出手'); A.navAuto = false; if (A.src.target) A.src.target = null; if (!e.foe) return open(e); const gap = e.foe.lv - A.s.lv; if (gap < 3) return fight(e);
   sheet('牠比你強', `<img class="hero" src="${pic(e.foe.b)}" alt=""><p>${BEASTS[e.foe.b].n}比你高 ${gap} 重。先去附近開箱、斬小妖練功，勝算會大很多。</p><div class="act"><button class="btn" data-x>先練功</button><button class="main" id="dare">照打不誤</button></div>`); $('dare').onclick = () => { close(); fight(e); }; }
 
 /* ---------- 寶箱 ---------- */
@@ -2111,7 +2196,8 @@ function place(e) {
   const s = A.s, v = s.visits[e.id], P = e.place && PLACES.find(p => p.id === e.id), t = World.at(e.lat, e.lng), foe = e.foe && BEASTS[e.foe.b], inr = e.d != null && e.d <= e.r;
   sheet(label(e), `${e.show && (e.lit || e.place) ? `<img class="hero" src="${pic(e.show)}" alt="">` : ''}<p>${t ? esc(t.c + t.n) : ''}${e.d != null ? `，在你${Geo.compass(Geo.bearing(A.pos, e))}方 ${Geo.fmt(e.d)}` : ''}</p>${P ? `<p>${P.lore}</p>` : ''}
   ${foe && (e.lit || e.place) ? `<p><b>${foe.n}，第 ${e.foe.lv} 重，屬${EL[foe.el].n}。</b>${foe.d}</p>` : ''}${e.place ? `<p>${v ? `你來過 ${v.n} 次。第一次是 ${Day.say(v.f)}，最近是 ${Day.say(v.l)}。` : '你還沒來過。'}${s.chests[e.id] ? (got(e.id) ? '今天的寶箱開過了，明天再來。' : '今天的寶箱還沒開。') : ''}</p>` : ''}
-  <div class="act">${inr && e.show ? `<button class="main" id="pGo">${e.foe ? '拔劍' : '開箱'}</button>` : ''}${A.mode === 'spirit' && !inr ? '<button class="btn" id="pJump">神遊到附近</button>' : ''}${e.place ? `<a href="https://www.google.com/maps/dir/?api=1&destination=${e.lat},${e.lng}" target="_blank" rel="noopener">導航過去</a>` : ''}</div>`);
+  <div class="act">${inr && e.show ? `<button class="main" id="pGo">${e.foe ? '拔劍' : '開箱'}</button>` : ''}${A.mode === 'spirit' && !inr ? '<button class="btn" id="pJump">神遊到附近</button>' : ''}${e.place ? `<button class="btn" id="pNav">導航過去</button><a href="https://www.google.com/maps/dir/?api=1&destination=${e.lat},${e.lng}" target="_blank" rel="noopener">用 Google 地圖</a>` : ''}</div>`);
+  if ($('pNav')) $('pNav').onclick = () => { if (s.nav) { banner('先停掉現在的導航，再換地方'); return navNow(); } navPlan({ n: e.n, lat: e.lat, lng: e.lng }); };
   if ($('pGo')) $('pGo').onclick = () => { close(); act(e); }; if ($('pJump')) $('pJump').onclick = () => { close(); A.follow = true; map.z = 16.3; A.src.jump(Geo.move(e, 200, 320)); A.src.go(Geo.move(e, 200, 60)); };
 }
 function bag() {
@@ -2169,22 +2255,23 @@ mc.addEventListener('pointermove', e => {
 const up = e => { const had = pt.delete(e.pointerId); pin = null; if (had && !pt.size && moved <= 8 && Date.now() - downAt < 600 && e.type === 'pointerup') tap(e.clientX, e.clientY); }; mc.addEventListener('pointerup', up); mc.addEventListener('pointercancel', up);
 mc.addEventListener('wheel', e => { e.preventDefault(); map.zoom(map.z - e.deltaY * .0025, ...(A.follow ? [] : [e.clientX, e.clientY])); }, { passive: false });
 function tap(x, y) {
+  if (A.picking) { A.picking = false; const p = map.ll(x, y), t = World.at(p.lat, p.lng); return navPlan({ n: t ? `${t.n}，地圖上的點` : '地圖上的點', lat: p.lat, lng: p.lng }); } if (hold()) return;
   const td = A.s.tide.on; if (td && map.z >= 12.5) { const [a, b] = map.xy(td); if (Math.hypot(a - x, b - 22 - y) < 44) return tideSheet(); }
   let best = null, bd = 34; for (const e of A.ents) { if (!e.place && map.z < 14) continue; const [a, b] = map.xy(e), d = Math.hypot(a - x, b - (e.place ? 24 : 18) - y); if (d < bd) { bd = d; best = e; } } if (best) return place(best);
-  const p = map.ll(x, y); if (A.mode === 'spirit') { A.src.go(p); return; }
+  const p = map.ll(x, y); if (A.mode === 'spirit') { A.navAuto = false; A.src.go(p); return; }
   const f = A.fog.firstSeen(p), t = World.at(p.lat, p.lng); banner(`${t ? t.n : '海上'}\n${f != null ? `你在 ${Day.say(Day.fromIdx(f))} 第一次走到這裡` : '還在霧裡，沒來過'}`);
 }
 
 /* ---------- 迴圈 ---------- */
 let last = 0, drawn = 0;
-function credit() { const k = map.shown || ''; if (A.cr === k) return; A.cr = k; const c = TILE_SRC[k]; $('credit').hidden = !c; if (c) { $('credit').textContent = c.by; $('credit').href = c.a; } }
+function credit() { const k = map.shown || '', n = !!A.s?.nav, q = k + n; if (A.cr === q) return; A.cr = q; const c = TILE_SRC[k]; $('credit').hidden = !c && !n; if (c || n) { $('credit').textContent = [c?.by, n && k !== 'osm' && '路線 © OpenStreetMap'].filter(Boolean).join('，'); $('credit').href = n ? TILE_SRC.osm.a : c.a; } }
 function frame() {
   requestAnimationFrame(frame); const now = performance.now(); // 先排下一格，這一格就算出錯，動畫也不會停。時間一律用同一個鐘，手機卡一下特效也不會對不上
   const dt = Math.min(.25, (now - last) / 1000 || 0); last = now;
   if (!$('battle').hidden && B) { if (B.D || DU.q.length) duTick(now); if (!B) return; gp = .5 + .5 * Math.sin(now / (calm ? 900 : B.w === 'drift' ? 400 : 560)); $('mark').style.left = gp * 100 + '%'; $('mark').className = B.w === 'dark' && Math.abs(gp - .5) < .34 ? 'gone' : ''; arena.draw(now, B, B.ter); }
   else if (!$('game').hidden) {
-    roamTick(dt); if (A.src?.tick?.(dt)) { } const mv = now - A.lastMove < (A.mode === 'real' ? 2500 : 250);
-    credit(); if (now - drawn > (mv || pt.size ? 15 : 60)) { drawn = now; map.draw({ pets: petDraw(), tide: A.s?.tide.on, me: A.pos, ents: A.ents, near: A.near, time: now, moving: mv, flying: A.trk.flying || (A.mode === 'spirit' && A.src.speed > 500 && mv), left: A.left, target: A.src?.target }); }
+    roamTick(dt); navWalk(); if (A.src?.tick?.(dt)) { } const mv = now - A.lastMove < (A.mode === 'real' ? 2500 : 250);
+    credit(); if (now - drawn > (mv || pt.size ? 15 : 60)) { drawn = now; map.draw({ pets: petDraw(), tide: hold() ? null : A.s?.tide.on, nav: A.nav && { P: A.nav.P, m: A.s.nav.m, to: A.s.nav.to, st: A.s.nav.st }, me: A.pos, ents: hold() ? [] : A.ents, near: A.near, time: now, moving: mv, flying: A.fast || (A.mode === 'spirit' && A.src.speed > 500 && mv), left: A.left, target: A.navAuto ? null : A.src?.target }); }
   } else if (now - drawn > 45) { drawn = now; const c = $('poster'), r = c.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1), W = Math.round(r.width * d), H = Math.round(r.height * d); if (W && (c.width !== W || c.height !== H)) { c.width = W; c.height = H; } const g = c.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); poster(g, r.width, r.height, calm ? 0 : now / 1000, map.img.hero); }
 }
 map.onload = () => { map.sig = ''; }; addEventListener('resize', () => { if (!$('game').hidden) map.resize(); if (!$('battle').hidden) arena.size(); });
@@ -2418,7 +2505,7 @@ function roamTick(dt) { // 每秒看一次。開著面板、御劍、在海上�
   tickT += dt; if (tickT < 1) return; const t = tickT; tickT = 0; const s = A.s; if (!s || !A.pos) return; const o = s.tide.on, now = Date.now();
   if (o && now > o.until) { tideOver(); banner(o.i ? '剩下的妖怪散進霧裡了' : '妖潮自己散了\n過一陣子還會再來'); } tideChip();
   if (A.pop.some(e => e.until < now)) { A.pop = A.pop.filter(e => e.until > now); scan(); }
-  if (A.trk.flying || !$('sheet').hidden) return;
+  if (A.mode === 'real') { A.gate.tick(now); gateSee(); } if (hold() || !$('sheet').hidden) return;
   if (s.tide.d !== gday()) { s.tide.d = gday(); s.tide.n = 0; }
   if (!s.tide.on && (s.tide.next -= t) <= 0) tideCome();
   if (!A.camp || Geo.dist(A.camp, A.pos) > 200) { A.camp = { ...A.pos }; A.popN = 0; A.popT = Math.min(A.popT, 25); }
@@ -2438,11 +2525,11 @@ function tideCome() {
 }
 function tideOver() { const t = A.s.tide; t.on = null; t.next = Tide.wait(A.s); save(true); tideChip(); }
 function tideChip() {
-  const o = A.s?.tide.on, hide = !o || !A.pos; $('bT').hidden = hide; if (hide) return; const d = Geo.dist(o, A.pos), m = Math.max(0, Math.ceil((o.until - Date.now()) / 1000)), a = `妖潮　${Tide.left(o)} 隻`, b = `${d <= Tide.REACH ? '打得到' : Geo.compass(Geo.bearing(A.pos, o)) + '方 ' + Geo.fmt(d)}，剩 ${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
+  const o = A.s?.tide.on, hide = !o || !A.pos || hold(); $('bT').hidden = hide; if (hide) return; const d = Geo.dist(o, A.pos), m = Math.max(0, Math.ceil((o.until - Date.now()) / 1000)), a = `妖潮　${Tide.left(o)} 隻`, b = `${d <= Tide.REACH ? '打得到' : Geo.compass(Geo.bearing(A.pos, o)) + '方 ' + Geo.fmt(d)}，剩 ${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
   if ($('tT').textContent !== a) { $('tT').textContent = a; $('tImg').src = thumb(o.L[o.L.length - 1][0]); } if ($('tN').textContent !== b) $('tN').textContent = b;
 }
 function tideSheet() {
-  const s = A.s, o = s.tide.on; if (!o) return; const d = A.pos ? Geo.dist(o, A.pos) : 1e9, inr = d <= Tide.REACH, fly = A.trk.flying, L = o.L.slice(o.i), [bk, blv, big] = L[L.length - 1], P = Rules.stats(s), low = s.hp < P.hp * .6;
+  const s = A.s, o = s.tide.on; if (!o) return; const d = A.pos ? Geo.dist(o, A.pos) : 1e9, inr = d <= Tide.REACH, fly = hold(), L = o.L.slice(o.i), [bk, blv, big] = L[L.length - 1], P = Rules.stats(s), low = s.hp < P.hp * .6;
   sheet('妖潮', `<div class="foes">${L.slice(0, -1).map(([k]) => `<img src="${thumb(k)}" alt="${BEASTS[k].n}">`).join('')}<img class="big" src="${thumb(bk)}" alt="${BEASTS[bk].n}"></div>
   <p><b>${o.i ? '還剩' : '一共'} ${L.length} 隻，帶頭的是${big === 2 ? '頭目' : ''}${BEASTS[bk].n}，第 ${blv} 重。</b>一隻接一隻上來，每打倒一隻，你會喘口氣，回一點氣血。</p>
   <p>打不完可以遁走，打倒的都算數，時間到之前能回來接著打。全部打退有整批獎勵${s.tide.n > 3 ? '' : '，今天前三次最多'}。</p>
@@ -2462,6 +2549,108 @@ function tideEnd(b) { // 打完、遁走或被打退，都從這裡結帳
   sheet(win ? '打退妖潮' : b.over === 'run' ? '先退一步' : '被打退了', `<img class="hero" src="${pic(win ? 'strike' : b.vis || b.key)}" alt=""><p>${win ? `這一場打倒 ${dead.length} 隻，霧裡安靜下來了。` : `打倒了 ${dead.length} 隻，還剩 ${Tide.left(o)} 隻。${b.over === 'lose' ? '東西沒丟，氣血剩三成。' : ''}時間到之前，可以回來接著打。`}</p><p>${gain}</p>${out.map(lootLi).join('')}<div class="act"><button class="main" data-x>${win ? '收劍' : '調息'}</button></div>`);
 }
 $('bT').onclick = tideSheet;
+
+// 導航的畫面：查地點、選路線、邊走邊提醒。路線和地點來自免費的開放街圖服務，按了才會連出去
+const hold = () => !!A.fast; // 移動太快：只看路線，打鬥和寶箱都先停
+const navIco = a => `<svg viewBox="0 0 40 40" style="transform:rotate(${a}deg)"><path d="M20 3 34 20h-9v17H15V20H6z"/></svg>`;
+const navM = m => m < 1000 ? (m < 100 ? Math.max(10, Math.round(m / 10) * 10) : Math.round(m / 50) * 50) + ' 公尺' : (m / 1000).toFixed(m < 10000 ? 1 : 0) + ' 公里', navT = s => { const m = Math.max(1, Math.round(s / 60)); return m < 60 ? `${m} 分鐘` : `${Math.floor(m / 60)} 小時 ${m % 60} 分`; };
+let navCfgAt = -1e9, navGen = 0;
+async function navCfg() { // 服務的總開關放在自己的網站上，服務換地方或要停用時改那個檔就好
+  if (FRAMED || performance.now() - navCfgAt < 600e3) return; try { const r = await fetch('nav.json?' + Date.now(), { cache: 'no-store' }); if (r.ok) { const j = await r.json(); for (const k in NavSvc) if (j[k] != null && (k === 'on' || /^https:\/\//.test(j[k]))) NavSvc[k] = j[k]; navCfgAt = performance.now(); } } catch { }
+}
+const NAVBY = `<p class="nby">地點：Photon。路線：<a href="https://routing.openstreetmap.de/about.html" target="_blank" rel="noopener">FOSSGIS</a>。地圖資料 <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap 貢獻者</a>，路畫錯了可以<a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">回報</a>。</p>`;
+function navReady(next) { // 每次要連出去之前都先過這一關
+  const s = A.s; if (FRAMED) { sheet('導航', '<p>這個試玩網址不能連到路線服務。請用主畫面上的踏霧行。</p>'); return false; } if (!A.pos) { banner('先等定位好了，再用導航'); return false; }
+  if (s.navok) return true;
+  sheet('第一次用導航', `<p><b>要先讓你知道，你的位置會傳出去。</b></p><p>查地點時，你打的字和大概位置（約一公里內）會送到 Photon，這是 komoot 公司的免費服務。規劃路線和走偏重算時，你當下的位置和目的地會送到 FOSSGIS，這是德國開放街圖協會的免費服務。</p><p>FOSSGIS 說會把查詢寫進伺服器紀錄。Photon 會不會留紀錄，我不知道。</p><p>沒用導航就不會送。走過的足跡也不會送，只留在這支手機。</p><div class="act"><button class="btn" data-x>先不用</button><button class="main" id="nOk">知道了，開始用</button></div>`);
+  $('nOk').onclick = () => { s.navok = 1; save(true); next(); }; return false;
+}
+function navSheet() {
+  const s = A.s; if (s.nav) return navNow(); if (!navReady(navSheet)) return; navCfg().then(() => { if (!NavSvc.on && $('nQ')) sheet('導航', '<p>路線服務暫時停用，其他功能都能照常玩。</p>'); });
+  const rec = s.navh.map((p, i) => `<button class="li" data-r="${i}"><div><b>${esc(p.n)}</b><span>${Geo.fmt(Geo.dist(p, A.pos))}，查過的地方</span></div></button>`).join('');
+  sheet('想去哪裡', `<div class="nq"><input id="nQ" type="search" enterkeyhint="search" maxlength="60" placeholder="地名、店名或地址" aria-label="要去的地方"><button class="main" id="nGo">搜尋</button></div><div id="nL" role="status"></div><div class="act"><button class="btn" id="nPick">在地圖上點一個地方</button></div>${rec ? `<h3>最近查過</h3>${rec}` : ''}${NAVBY}`);
+  const go = async () => {
+    const q = $('nQ').value.trim(), g = ++navGen; if (!q) return $('nQ').focus(); $('nQ').blur(); $('nGo').disabled = true; $('nL').innerHTML = '<p>正在找…</p>'; let L = null; try { await navCfg(); if (NavSvc.on) L = await Nav.find(q, A.pos); } catch { }
+    if (g !== navGen || !$('nL')) return; $('nGo').disabled = false; if (!L) { $('nL').innerHTML = `<p>${navigator.onLine === false ? '現在沒有網路，連上再試一次。' : '查地點的服務沒有回應，等一下再試，或直接在地圖上點。'}</p>`; return; }
+    $('nL').innerHTML = L.length ? L.map((p, i) => `<button class="li" data-i="${i}"><div><b>${esc(p.n)}</b><span>${[p.kind, esc(p.ad), p.d == null ? '' : Geo.fmt(p.d)].filter(Boolean).join('，')}</span></div></button>`).join('') : `<p>找不到「${esc(q)}」。小店不一定查得到，換個寫法試試，或在地圖上點。</p>`;
+    for (const b of $('nL').querySelectorAll('[data-i]')) b.onclick = () => navPlan(L[+b.dataset.i]);
+  };
+  $('nGo').onclick = go; $('nQ').onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) go(); }; for (const b of $('shB').querySelectorAll('[data-r]')) b.onclick = () => navPlan(s.navh[+b.dataset.r]);
+  $('nPick').onclick = () => { close(); A.picking = true; if (map.z < 13) map.z = 15; A.follow = false; banner('點一下地圖上要去的地方\n可以先拖動和縮放'); };
+}
+async function navPlan(to, by) {
+  const s = A.s; if (!navReady(() => navPlan(to, by))) return; by ||= s.navby || 'foot'; const g = ++navGen, d = Geo.dist(to, A.pos), B = Nav.BY[by];
+  const head = `<div class="tabs">${Object.entries(Nav.BY).map(([k, v]) => `<button data-by="${k}" class="${k === by ? 'on' : ''}">${v.n}</button>`).join('')}</div>`, show = h => { sheet(to.n, head + h + NAVBY); for (const b of $('shB').querySelectorAll('[data-by]')) b.onclick = () => navPlan(to, b.dataset.by); };
+  if (d > B.max) return show(`<p>直線就有 ${Geo.fmt(d)}，${B.n}太遠了。${by === 'foot' ? '可以改成騎車，或坐車到附近再開始導航。' : '坐車到附近再開始導航會比較好。'}</p>`);
+  show('<p>正在找路…</p>'); let R = null, err; try { await navCfg(); if (!NavSvc.on) throw new Error('off'); R = await Nav.route(A.pos, to, by); } catch (e) { err = e.message; }
+  if (g !== navGen || $('sheet').hidden) return; if (!R) return show(`<p>${err === 'off' ? '路線服務暫時停用，其他功能都能照常玩。' : err === 'noroute' ? '找不到走得到的路，換一個附近的地點試試。' : '路線服務沒有回應，等一下再試。'}</p><div class="act"><button class="btn" data-x>關閉</button></div>`);
+  s.navby = by; const n = navCount(R.tot);
+  show(`<div class="nums"><div><b>${navM(R.tot)}</b>路程</div><div><b>${navT(R.sec)}</b>大約</div><div><b>${n}</b>沿路多的妖怪寶箱</div></div>
+  <label class="sw"><input type="checkbox" id="nV" ${s.navv ? 'checked' : ''}><span><b>用講的提醒轉彎</b><small>快到路口時出聲，不用一直看螢幕</small></span></label>
+  <p>自己走到或騎到，有到達獎。騎車、坐車時只顯示路線，停好才能打妖怪。</p><p>這裡不會算即時路況，路線也可能和現場不同，請照現場的標誌走。</p><div class="act"><button class="btn" id="nB">換個地方</button><button class="main" id="nS">出發</button></div>`);
+  $('nV').onchange = e => { s.navv = e.target.checked ? 1 : 0; save(); }; $('nB').onclick = navSheet; $('nS').onclick = () => navStart(to, by, R);
+}
+/* ---------- 出發、沿路的東西、到達 ---------- */
+const navDay = () => { const s = A.s, d = gday(); if (s.navd.d !== d) s.navd = { d, n: 0, a: [] }; return s.navd; };
+const navCount = tot => Math.max(0, Math.min(Math.floor((tot - 100) / Math.max(200, tot / 24)), 40 - navDay().n)); // 每兩百公尺一個，一趟最多二十四個，一天最多四十個
+function navDrops(nav, n, k0 = 0) {
+  const P = A.nav.P, r = rng(nav.id + k0), out = [], gap = (nav.tot - 100) / Math.max(1, n); for (let i = 0; i < n; i++) {
+    const q = Nav.at(P, 90 + (i + .2 + r() * .6) * gap), p = Geo.move(q, q.deg + (r() < .5 ? 90 : 270), 6 + r() * 14), t = World.at(p.lat, p.lng); if (!t) continue; const m = (i + k0) % 5 !== 2 && (i + k0) % 5 !== 4, pool = Object.keys(BEASTS).filter(b => !BEASTS[b].boss && BEASTS[b].where.includes(t.ter)); if (m && !pool.length) continue;
+    out.push({ id: `n${nav.id}.${k0 + i}`, wild: true, nav: 1, type: m ? 'beast' : 'chest', q: m ? undefined : r() < .1 ? 1 : 0, b: m ? pool[Math.floor(r() * pool.length)] : null, dl: Math.floor(r() * 4) - 2, lat: +p.lat.toFixed(6), lng: +p.lng.toFixed(6) });
+  } return out;
+}
+function navStart(to, by, R) {
+  const s = A.s, D = navDay(), T = { n: to.n, lat: to.lat, lng: to.lng }; s.navh = [T, ...s.navh.filter(p => Geo.dist(p, T) > 30)].slice(0, 6);
+  s.nav = { id: Date.now().toString(36), to: T, by, ...R, m: 0, walk: 0, re: 0, L: [] }; navLoad(); const n = navCount(R.tot); s.nav.L = navDrops(s.nav, n); D.n += n; A.navAuto = A.mode === 'spirit'; A.follow = true; map.track = null; if (map.z < 15) map.z = 16.3; map.center(A.pos);
+  close(); awake(); save(true); navSay(`出發，${Nav.BY[by].n}到${to.n}，全程${navM(R.tot)}`); scan(); navSee(A.pos); if (!navigator.wakeLock && A.mode === 'real') banner('這支手機不能自動保持螢幕亮著\n到「設定」把自動鎖定改成永不');
+}
+function navLoad() { const v = A.s?.nav; A.nav = null; if (v) try { A.nav = { P: Nav.line(v.g), d: 0, off: 0, offT: 0, ask: Date.now(), said: {}, arr: false }; if (A.nav.P.length < 2) throw 0; } catch { A.s.nav = null; A.nav = null; } navDraw(); }
+function navStop() { const s = A.s; s.nav = null; A.nav = null; A.navAuto = false; if (A.src?.sim || A.mode === 'spirit') A.src.target = null; try { speechSynthesis.cancel(); } catch { } navDraw(); awake(); scan(); save(true); }
+function navSay(t) { if (!A.s.navv || !window.speechSynthesis) return; try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'zh-TW'; speechSynthesis.speak(u); } catch { } }
+function navSee(p) { // 每次定位都看一次：走到哪、該不該提醒、有沒有走偏
+  const s = A.s, v = s.nav, N = A.nav; if (!v || !N) return; const o = Nav.on(N.P, p, v.m), B = Nav.BY[v.by], now = Date.now(), lim = Math.max(Nav.OFF, Math.min(90, (p.acc || 0) * 1.3)); N.d = o.d; const end = Geo.dist(p, v.to);
+  if (o.d <= lim) { v.m = o.m; N.off = 0; N.offT = 0; N.bad = false; } else { N.off++; N.offT ||= now; if (end > 60 && N.off >= 3 && (now - N.offT > 8000 || A.mode === 'spirit')) { N.bad = true; navAgain(p); } }
+  if (end < 35 || (v.tot - v.m < 25 && o.d <= lim)) N.arr = true; if (N.arr && !hold()) return navDone();
+  const i = Nav.next(v.st, v.m), t = v.st[i]; if (t && !N.bad) { const d = t[0] - v.m, fast = hold(), near = fast ? 160 : B.near, at = fast ? 60 : B.now, st = d <= at ? 2 : d <= near ? 1 : 0, old = N.said[t[0]] || 0; N.hot = st; // 先預告一次，到路口再講一次
+    if (st > old) { N.said[t[0]] = st; if (st === 2 || d > at + 12) { navSay(st === 2 ? t[2] : `${navM(d)}後${t[2]}${t[3] ? `，進入${t[3]}` : ''}`); try { navigator.vibrate?.(st === 2 ? [120, 80, 120] : 80); } catch { } } } } else N.hot = 0;
+  navDraw();
+}
+async function navAgain(p) { // 走偏才重算，至少隔三十秒，一趟最多二十次
+  const s = A.s, v = s.nav, N = A.nav, now = Date.now(); if (N.busy || now - N.ask < Nav.GAP || v.re >= 20) return; N.ask = now; N.busy = true; navDraw(); let R = null; try { R = await Nav.route({ lat: p.lat, lng: p.lng }, v.to, v.by); } catch { }
+  N.busy = false; if (A.s !== s || s.nav !== v || A.nav !== N) return; if (!R) return navDraw(); const left = v.L.filter(e => !got(e.id) && !v.gone?.includes(e.id)).length, k = (v.k || 0) + 100; Object.assign(v, R, { m: 0, re: v.re + 1, k }); navLoad(); A.nav.ask = now; v.L = navDrops(v, Math.min(left, Math.max(0, Math.floor((R.tot - 100) / 200))), k); navSay('走偏了，已經重新找路'); scan(); navSee(A.pos); save(true);
+}
+function navDone() {
+  const s = A.s, v = s.nav, D = navDay(), km = v.walk / 1000, self = A.mode === 'spirit' || v.walk >= Math.min(v.tot + 0, 1e9) * .5 && v.walk > 150, key = v.to.lat.toFixed(3) + ',' + v.to.lng.toFixed(3), again = D.a.includes(key) || D.a.length >= 3; navSay(`到了，${v.to.n}`);
+  if (!self || v.walk < 150) { navStop(); return sheet('到了', `<img class="hero" src="${pic('hero')}" alt=""><p><b>${esc(v.to.n)}</b></p><p>${v.walk < 150 ? '這一趟走得太短，沒有到達獎。' : '大半段不是自己走的，這次沒有到達獎。'}附近的妖怪和寶箱照常可以打開。</p><div class="act"><button class="main" data-x>知道了</button></div>`); }
+  const u = rng('arr' + v.id)(), q = again || v.walk < 600 ? 0 : u < Math.min(.03, km * .006) ? 3 : u < Math.min(.25, km * .05) ? 2 : 1, out = Rules.chest(s, 'arr' + v.id, q), xp = Math.round((15 + s.lv * 3) * (1 + Math.min(5, km))), walked = v.walk; if (!again) D.a.push(key); const up = exp(again ? xp * .3 : xp); qhit('chest'); navStop(); hud(); save(true);
+  sheet('到了', `<img class="hero" src="${pic('chestOpen_' + q)}" alt=""><p><b>${esc(v.to.n)}</b></p><p>這一趟自己走了 ${Geo.fmt(walked)}，修為加 ${Math.round(again ? xp * .3 : xp)}${up ? `，突破到第 ${s.lv} 重` : ''}。到達獎是${RARE[q]}品寶箱${again ? '，今天同一個地方或第四趟以後，獎會比較少' : ''}。</p>${out.map(lootLi).join('')}<div class="act"><button class="main" data-x>收下</button></div>`);
+}
+/* ---------- 導航牌 ---------- */
+function navDraw() {
+  const v = A.s?.nav, N = A.nav, g = $('game'); g.classList.toggle('nav', !!v); $('bN').hidden = !v; if (!v || !N) return; const i = Nav.next(v.st, v.m), t = v.st[i], t2 = t && v.st[i + 1], d = t ? t[0] - v.m : 0, left = Math.max(0, v.tot - v.m);
+  const big = N.busy ? '正在重新找路' : N.bad ? '離開路線了' : !t ? '就在前面' : N.hot === 2 ? t[2] : `${navM(d)}後${t[2]}`, sub = N.bad ? `離路線 ${navM(N.d)}，${v.re >= 20 ? '點這裡重新找路' : '往藍線走回去，或等我重算'}` : t && t[3] && i < v.st.length - 1 ? `進入${t[3]}${t2 && t2[0] - t[0] < 30 && i + 1 < v.st.length - 1 ? `，接著${t2[2]}` : ''}` : t2 && t2[0] - t[0] < 30 && i + 1 < v.st.length - 1 ? `接著${t2[2]}` : v.to.n;
+  const sig = [big, sub, navM(left), t?.[1], N.hot].join('|'); if (sig === A.navSig) return; A.navSig = sig; $('nI').innerHTML = navIco(t ? t[1] : 0); $('nT').textContent = big; $('nU').textContent = sub; $('nR').textContent = `還有 ${navM(left)}，約 ${navT(v.sec * left / Math.max(1, v.tot))}`; $('bN').classList.toggle('hot', N.hot > 0);
+}
+function navNow() {
+  const s = A.s, v = s.nav, i = Nav.next(v.st, v.m);
+  sheet(v.to.n, `<p>還有 ${navM(Math.max(0, v.tot - v.m))}，${Nav.BY[v.by].n}大約 ${navT(v.sec * Math.max(0, v.tot - v.m) / Math.max(1, v.tot))}。</p>
+  <div class="act">${A.mode === 'spirit' ? `<button class="main" id="nA">${A.navAuto ? '先停在這裡' : '沿路線走'}</button>` : ''}<button class="btn" id="nF">看整條路</button><button class="btn" id="nX">停止導航</button></div>
+  <label class="sw"><input type="checkbox" id="nV" ${s.navv ? 'checked' : ''}><span><b>用講的提醒轉彎</b></span></label>
+  <h3>接下來</h3>${v.st.slice(i < 0 ? v.st.length : i, (i < 0 ? 0 : i) + 12).map(t => `<div class="li"><span class="ni">${navIco(t[1])}</span><div><b>${esc(t[2])}</b><span>${navM(Math.max(0, t[0] - v.m))}後${t[3] ? `，${esc(t[3])}` : ''}</span></div></div>`).join('')}${NAVBY}`);
+  $('nV').onchange = e => { s.navv = e.target.checked ? 1 : 0; save(); }; if ($('nA')) $('nA').onclick = () => { A.navAuto = !A.navAuto; if (!A.navAuto) A.src.target = null; close(); };
+  $('nX').onclick = e => { if (e.target.dataset.sure) { close(); navStop(); banner('導航停了\n沿路還沒打的妖怪也散了'); } else { e.target.dataset.sure = 1; e.target.textContent = '確定停止？'; } };
+  $('nF').onclick = () => { close(); A.follow = false; const P = A.nav.P.concat([A.pos]), a = P.map(p => Geo.x(p.lng)), b = P.map(p => Geo.y(p.lat)), w = Math.max(...a) - Math.min(...a), h = Math.max(...b) - Math.min(...b); map.center({ lat: Geo.lat((Math.max(...b) + Math.min(...b)) / 2), lng: Geo.lng((Math.max(...a) + Math.min(...a)) / 2) }); map.z = Math.max(8, Math.min(17, Math.log2(Math.min((map.w - 130) / Math.max(w, 1e-9), (map.h - 380) / Math.max(h, 1e-9)) / 256))); };
+}
+$('bN').onclick = navNow; $('bNav').onclick = navSheet;
+function navWalk() { if (!A.navAuto || A.mode !== 'spirit' || !A.nav || A.src.target || !$('sheet').hidden) return; const q = A.nav.P.find(p => p.m > A.s.nav.m + 1.5) || A.s.nav.to; A.src.go(q); } // 神遊時自己沿路線走
+/* ---------- 移動太快 ---------- */
+function gateSee() {
+  const G = A.gate; if (!G) return; A.fast = A.mode === 'real' && G.fast; const sig = A.fast + '/' + G.ok + '/' + !!A.rider; if (sig === A.gateSig) return; A.gateSig = sig; if (!A.fast) A.rider = false;
+  $('game').classList.toggle('hold', A.fast && !A.rider); if (A.fast && !A.held) { if (!$('sheet').hidden) close(); if (B?.D) $('aRun').onclick(); } const was = A.held; A.held = A.fast; $('bh').hidden = !(A.fast && !$('battle').hidden); $('bhGo').hidden = !G.ok;
+  if (A.pos) scan(); if (was && !A.fast && A.nav) navSee(A.pos);
+}
+const gateFree = () => { A.gate.free(); gateSee(); }; $('bhGo').onclick = gateFree;
+function dockHold() { const ok = A.gate.ok; A.near = null; dock({ img: 'hero', n: ok ? '停下來了嗎' : '移動中，先看路', t: ok ? '停好了就能接著打' : A.rider ? '妖怪和寶箱等你停下來' : '打妖怪和開寶箱先停', go: ok ? '停好了' : A.rider ? null : '我是乘客', main: ok, e: null, f: ok ? gateFree : () => { A.rider = true; gateSee(); } }); }
 
 // 圖鑑：遇見過的、打過幾次、怎麼打，還有收集獎
 const thumbs = {}, thumb = k => { // 小圖，一頁四十幾張也不卡
