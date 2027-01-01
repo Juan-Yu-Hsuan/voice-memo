@@ -35,6 +35,9 @@ h1{margin:0;font-size:clamp(52px,16vw,76px);line-height:1.05;letter-spacing:.06e
 .bar em{position:absolute;inset:0;text-align:center;font:700 13px/16px system-ui,sans-serif;color:#fff}
 nav{position:absolute;right:10px;top:calc(max(10px,env(safe-area-inset-top)) + 84px);display:grid;gap:8px}
 nav button{width:54px;height:56px;background:var(--silk);border-radius:12px;font-size:13px;line-height:1.2;box-shadow:0 2px 0 #9fb3ad}nav svg{display:block;width:26px;height:26px;margin:0 auto;fill:var(--ink)}#bMe.on svg{fill:var(--red)}
+.nav-dot,#petDot{position:absolute;top:5px;right:6px;width:11px;height:11px;border-radius:50%;background:var(--red)}nav button{position:relative}
+.petTop{display:flex;gap:14px;align-items:center}.petTop img{width:136px;height:136px;object-fit:contain;flex:none}.petTop>div{flex:1}.petTop b{font-size:21px;line-height:1.25;display:block}.petTop .bar{background:#c3c9b2;margin:6px 0 3px}.petTop .bar i{background:var(--gold)}.petTop .bar em{color:var(--ink)}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.slots button{background:#e6e8d2;border:2px solid #b9c2a4;border-radius:12px;padding:8px 4px;min-height:88px;line-height:1.25}.slots button.full{background:var(--deep);border-color:var(--gold);color:var(--silk)}.slots b{display:block;font-size:16px}
 #banner{position:absolute;left:12px;right:76px;top:calc(max(10px,env(safe-area-inset-top)) + 86px);max-width:360px;background:var(--silk);border-radius:12px;padding:10px 14px;box-shadow:0 2px 0 #9fb3ad;opacity:0;transform:translateY(-8px);transition:.25s;pointer-events:none;white-space:pre-line}#banner.on{opacity:1;transform:none}
 #game footer{position:absolute;left:10px;right:10px;bottom:max(12px,env(safe-area-inset-bottom));max-width:480px;margin:auto;display:grid;gap:8px}
 #spiritBar{display:flex;background:var(--deep);color:var(--silk);border-radius:12px;padding:3px;justify-self:start}#spiritBar button{padding:0 16px;border-radius:9px;font-size:16px}#spiritBar .on{background:var(--silk);color:var(--ink);font-weight:700}
@@ -60,7 +63,7 @@ nav button{width:54px;height:56px;background:var(--silk);border-radius:12px;font
 .dim{opacity:.55}.seal{display:inline-block;background:var(--red);color:#fff;border-radius:5px;padding:0 7px;font-size:14px}
 input,textarea{font-size:16px;line-height:1.4;font-family:inherit;width:100%;border:2px solid #9fb3ad;border-radius:10px;background:#fff;color:var(--ink);padding:10px;-webkit-user-select:text;user-select:text}
 label.sw{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #cfd3bd}label.sw input{width:26px;height:26px;flex:none;accent-color:var(--red)}label.sw span{flex:1}
-@media(max-height:640px){.moves button{min-height:52px}#hint{font-size:16px}#arts{margin:5px 0}}
+@media(max-height:640px){nav{gap:5px}nav button{height:48px;min-height:44px}nav svg{width:21px;height:21px}.moves button{min-height:52px}#hint{font-size:16px}#arts{margin:5px 0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -84,6 +87,7 @@ label.sw{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1
   </header>
   <nav>
     <button id="bBag"><svg viewBox="0 0 40 40"><path d="M14 12c0-10 12-10 12 0h-3c0-6-6-6-6 0zM9 13h22c4 6 5 14 3 23H6c-2-9-1-17 3-23zM15 20v7h10v-7h-2v5h-6v-5z"/></svg>行囊</button>
+    <button id="bPet"><svg viewBox="0 0 40 40"><path d="M20 19c-7 0-12 7-12 12 0 7 7 5 12 5s12 2 12-5c0-5-5-12-12-12zM7 14c4 0 6 4 5 8s-7 4-8-1 0-7 3-7zM33 14c3 0 4 2 3 7s-7 5-8 1 1-8 5-8zM15 4c4 0 5 5 4 9s-7 4-8-1 1-8 4-8zM25 4c3 0 5 3 4 8s-7 5-8 1 0-9 4-9z"/></svg>靈寵<i id="petDot" hidden></i></button>
     <button id="bLog"><svg viewBox="0 0 40 40"><path d="M13 4c5 0 6 6 5 11l-1 6h-8L8 15C7 9 8 4 13 4zM9 24h8c0 6-8 6-8 0zM27 12c5 0 6 5 5 10l-1 6h-8l-1-6c-1-5 0-10 5-10zM23 31h8c0 6-8 6-8 0z"/></svg>足跡</button>
     <button id="bSet"><svg viewBox="0 0 40 40"><path d="M6 10h12v4H6zM26 10h8v4h-8zM19 6h6v12h-6zM6 26h4v4H6zM18 26h16v4H18zM11 22h6v12h-6z"/></svg>設定</button>
     <button id="bMe"><svg viewBox="0 0 40 40"><path d="M20 3l14 33-14-9-14 9z"/></svg>定位</button>
@@ -263,6 +267,7 @@ const Save = {
     v: 1, lv: 1, exp: 0, hp: null, stone: 0, pill: 3, arts: ['metal'], art: 'metal',
     gear: { sword: { n: '竹骨劍', r: 0, v: 4, p: 0 }, robe: { n: '粗布衫', r: 0, v: 2, p: 0 }, charm: null }, bag: [],
     visits: {}, chests: {}, slain: {}, beasts: {}, custom: [], today: { d: '', got: [] }, days: {}, last: null, set: { fill: true, awake: true, tiles: false }, steps: 0, tut: 0,
+    pets: [], eggs: [], pet: null, petM: 0, pbag: [], // 靈寵：舊存檔沒有這幾項，讀取時自動補上
   }),
   get(k) { try { return localStorage.getItem(k); } catch { this.ok = false; return this.mem[k] ?? null; } },
   put(k, v) { this.mem[k] = v; try { localStorage.setItem(k, v); this.ok = true; } catch { this.ok = false; } return this.ok; },
@@ -392,6 +397,9 @@ const Rules = {
   better: (a, b) => !b || a.v + a.p * (1 + a.r) > b.v + b.p * (1 + b.r),
   take(s, g) { // 收裝備：比較好就換上，換下的折成靈石
     const old = s.gear[g.k];
+    if (g.k === 'charm' && s.pets && Pets.any(s)) { // 靈寵也能戴佩，用不到的留給牠
+      const w = this.better(g, old); if (w) s.gear.charm = g; const x = w ? old : g; if (x) Pets.stash(s, x); return { worn: w, kept: x };
+    }
     if (this.better(g, old)) { s.gear[g.k] = g; if (old) { const c = 5 + old.v; s.stone += c; return { worn: true, sold: old, c }; } return { worn: true }; }
     const c = 5 + g.v; s.stone += c; return { worn: false, sold: g, c };
   },
@@ -401,7 +409,7 @@ const Rules = {
     s.stone += st; out.push({ t: 'stone', n: st });
     if (r() < [.5, .6, 1, 1][tier]) { const n = tier >= 2 ? 2 : 1; s.pill += n; out.push({ t: 'pill', n }); }
     if (r() < [.35, .4, .8, 1][tier]) { const g = this.gear(r, s.lv + tier); out.push({ t: 'gear', g, res: this.take(s, g) }); }
-    return out;
+    return out.concat(Pets.drop(s, seed, tier));
   },
   learn(s, el) {
     s.artLv ||= {}; const nw = !s.arts.includes(el);
@@ -426,6 +434,7 @@ class Battle {
     const L = this.lv, b = this.b;
     this.mhp = this.hp = Math.round((40 + L * 20) * b.hp); this.atk = (8 + L * 4.6) * b.atk; this.def = (2 + L * 1.5) * b.def;
     this.P = Rules.stats(s); if (s.hp == null) s.hp = this.P.hp; s.hp = Math.min(s.hp, this.P.hp);
+    this.pet = Pets.stats(s); this.burn = 0; this.weak = false; this.psh = 0; this.pt = 0;
     this.qi = 30; this.turn = 0; this.stun = 0; this.shield = false; this.over = null; this.intent = this.think();
   }
   think() {
@@ -440,6 +449,18 @@ class Battle {
     if (this.shield && tag === 'skill') { this.shield = false; ev.push({ k: 'break' }); }
     this.hp = Math.max(0, this.hp - d); ev.push({ k: 'foe', d, tag, mul: this.mul() });
   }
+  _petTurn(ev) { // 靈寵每回合跟著出手，每三回合放一次絕招
+    const p = this.pet; if (!p) return; const s = this.s, up = EL[p.el].beat === this.b.el ? 1.4 : EL[this.b.el].beat === p.el ? .75 : 1;
+    const hit = (pow, tag) => { const d = Math.max(1, Math.round(p.atk * pow * up * (this.stun ? 1.4 : 1) * (this.shield && tag !== 'skill' ? .4 : 1) * (.92 + this.r() * .16) * 30 / (30 + this.def))); this.hp = Math.max(0, this.hp - d); ev.push({ k: 'pet', d, tag, el: p.el }); };
+    if (this.burn > 0) { this.burn--; const d = Math.max(1, Math.round(p.atk * .55 * p.pow * (.95 + this.r() * .1))); this.hp = Math.max(0, this.hp - d); ev.push({ k: 'burn', d }); if (this.hp <= 0) return; }
+    if (++this.pt % 3) return hit(1);
+    ev.push({ k: 'petskill', n: p.sk, el: p.el });
+    if (p.k === 'fox') hit(2 * p.pow, 'skill'); else if (p.k === 'leopard') hit(2.5 * p.pow, 'skill');
+    else if (p.k === 'deer') { hit(.8); const h = Math.round(this.P.hp * .13 * p.pow); s.hp = Math.min(this.P.hp, s.hp + h); ev.push({ k: 'heal', d: h }); }
+    else if (p.k === 'turtle') { hit(.8); this.psh += Math.round((8 + p.atk * 1.1) * p.pow); ev.push({ k: 'pshield', d: this.psh }); }
+    else if (p.k === 'bird') { hit(1); this.burn = 3; }
+    else { hit(1.3 * p.pow, 'skill'); this.weak = true; }
+  }
   // a: {t:'slash', q:0~1} {t:'skill'} {t:'guard'} {t:'pill'}
   act(a) {
     const ev = [], s = this.s; if (this.over) return ev; let guard = false; const stunned = this.stun;
@@ -448,6 +469,7 @@ class Battle {
     else if (a.t === 'guard') { guard = true; this.qi = Math.min(100, this.qi + 25); ev.push({ k: 'guard' }); }
     else if (a.t === 'pill') { if (s.pill < 1) return [{ k: 'no', m: '沒有回春丹了' }]; s.pill--; const h = Math.round(this.P.hp * .5); s.hp = Math.min(this.P.hp, s.hp + h); ev.push({ k: 'heal', d: h }); }
     if (this.hp <= 0) { this.over = 'win'; ev.push({ k: 'win' }); return ev; }
+    this._petTurn(ev); if (this.hp <= 0) { this.over = 'win'; ev.push({ k: 'win' }); return ev; }
     this.turn++;
     if (stunned) { this.stun = 0; ev.push({ k: 'dazed' }); this.intent = 'hit'; return ev; }
     const I = this.intent;
@@ -455,7 +477,8 @@ class Battle {
     else if (I === 'shield') { this.shield = true; ev.push({ k: 'shield' }); }
     else if (I === 'heavy' && guard) { this.stun = 1; ev.push({ k: 'parry' }); }
     else {
-      const d = Math.max(1, Math.round(this.atk * (I === 'heavy' ? 2.3 : 1) * (guard ? .35 : 1) * (.9 + this.r() * .2) * 30 / (30 + this.P.def)));
+      let d = Math.max(1, Math.round(this.atk * (I === 'heavy' ? 2.3 : 1) * (guard ? .35 : 1) * (this.weak ? .6 : 1) * (1 - (this.pet?.cut || 0)) * (.9 + this.r() * .2) * 30 / (30 + this.P.def))); this.weak = false;
+      if (this.psh) { const a = Math.min(this.psh, d); this.psh -= a; d -= a; ev.push({ k: 'absorb', d: a }); }
       s.hp = Math.max(0, s.hp - d); ev.push({ k: 'me', d, heavy: I === 'heavy' });
     }
     this.intent = this.think();
@@ -467,6 +490,65 @@ class Battle {
     return { hit: '牠正要撲上來', charge: '牠在聚氣，下一擊會很重', heavy: '重擊要來了，護體可以破招', shield: '牠想用妖氣護身，劍訣能破' }[this.intent];
   }
 }
+
+// 靈寵規則：孵蛋、成長、裝備、戰鬥加成。純計算，不碰畫面
+const PETS = {
+  fox: { n: '銜雲狐', el: 'metal', atk: 1.05, w: 3, sk: '裂空', sd: '每三回合撕出一道重擊', d: '尾巴捲著一朵雲，走累了就坐在上面。' },
+  deer: { n: '青芽鹿', el: 'wood', atk: .85, w: 3, sk: '回春', sd: '每三回合替你回復氣血', d: '角上的芽一天長一片，從不在同一邊。' },
+  turtle: { n: '負潮龜', el: 'water', atk: .8, w: 3, sk: '潮盾', sd: '每三回合升起水盾，替你擋傷害', d: '背上馱著一小片海，退潮時會打瞌睡。' },
+  bird: { n: '燼羽雀', el: 'fire', atk: 1, w: 3, sk: '餘燼', sd: '每三回合點火，連燒三回合', d: '落下的羽毛還會亮一陣子，別撿。' },
+  pangolin: { n: '滾石甲', el: 'earth', atk: .9, w: 3, sk: '震地', sd: '每三回合震得對手下一擊變輕', d: '害羞時捲成一顆石頭，生氣時也是。' },
+  leopard: { n: '霧影豹', el: 'metal', atk: 1.25, w: 1, sk: '霧襲', sd: '每三回合從霧裡撲出，傷害極高', d: '老獵人說牠早就不在了。牠只是不想被看見。' },
+};
+const PG = { claw: { n: '爪', w: '靈寵攻擊' }, cape: { n: '披', w: '替你減傷' }, charm: { n: '佩', w: '絕招威力' } };
+const Pets = {
+  STAGE: [[20, '靈獸'], [9, '成獸'], [1, '幼獸']],
+  stage: lv => lv >= 20 ? 2 : lv >= 9 ? 1 : 0,
+  stageName(lv) { return this.STAGE[2 - this.stage(lv)][1]; },
+  need: lv => Math.round(24 + 11 * lv ** 1.5),
+  cap: s => s.lv + 3,
+  active: s => s.pets.find(p => p.id === s.pet) || null,
+  any: s => s.pets.length > 0 || s.eggs.length > 0,
+  feedCost: p => 8 + p.lv * 4,
+  val: g => g ? g.v + g.p * (1 + g.r) : 0,
+  // 給一顆蛋：只給還沒有的種類，六種都齊了就不再給
+  egg(s, r = Math.random) {
+    const have = new Set([...s.pets, ...s.eggs].map(p => p.k)), pool = Object.keys(PETS).filter(k => !have.has(k)); if (!pool.length) return null;
+    const first = !have.size, c = first ? pool.filter(k => PETS[k].w > 1) : pool; let t = r() * c.reduce((a, k) => a + PETS[k].w, 0), k = c[0]; for (const q of c) { t -= PETS[q].w; if (t <= 0) { k = q; break; } }
+    const e = { id: 'e' + Date.now().toString(36) + Math.floor(r() * 1e4), k, need: first ? 500 : PETS[k].w > 1 ? 2000 : 3500, m: 0 }; s.eggs.push(e); return e;
+  },
+  // 走路：蛋累積距離，帶著的靈寵長經驗。回傳 {hatched, up}
+  walk(s, m) {
+    const out = { hatched: [], up: 0 }; if (!(m > 0)) return out;
+    for (const e of s.eggs) e.m = Math.min(e.need, e.m + m);
+    for (const e of s.eggs.filter(e => e.m >= e.need)) { s.eggs.splice(s.eggs.indexOf(e), 1); const p = { id: 'p' + e.id.slice(1), k: e.k, name: '', lv: 1, exp: 0, born: Day.key(), gear: { claw: null, cape: null, charm: null } }; s.pets.push(p); if (!this.active(s)) s.pet = p.id; out.hatched.push(p); }
+    const a = this.active(s); if (a && !out.hatched.includes(a)) { s.petM = (s.petM || 0) + m; const n = Math.floor(s.petM / 40); if (n) { s.petM -= n * 40; out.up = this.gain(s, a, n); } }
+    return out;
+  },
+  gain(s, p, n) { let up = 0; p.exp += Math.round(n); while (p.lv < this.cap(s) && p.exp >= this.need(p.lv)) { p.exp -= this.need(p.lv); p.lv++; up++; } if (p.lv >= this.cap(s)) p.exp = Math.min(p.exp, this.need(p.lv)); return up; },
+  feed(s, p) { const c = this.feedCost(p); if (s.stone < c || (p.lv >= this.cap(s) && p.exp >= this.need(p.lv))) return null; s.stone -= c; return { up: this.gain(s, p, this.need(p.lv) * .34) }; },
+  stats(s, p = this.active(s)) {
+    if (!p) return null; const sp = PETS[p.k], m = 1 + this.stage(p.lv) * .15, c = this.val(p.gear.cape);
+    return { k: p.k, el: sp.el, n: p.name || sp.n, sk: sp.sk, atk: (4 + p.lv * 1.35) * sp.atk * m + this.val(p.gear.claw) * .8, cut: Math.min(.4, c / (c + 45)), pow: 1 + this.val(p.gear.charm) / 40 };
+  },
+  gear(r, lv) { // 靈寵專用的爪和披
+    const u = r(), q = u < .05 ? 3 : u < .2 ? 2 : u < .55 ? 1 : 0, k = r() < .5 ? 'claw' : 'cape', pre = ['霜牙', '踏雪', '逐月', '伏雲', '裂石', '枕浪', '追風', '銜火'][Math.floor(r() * 8)];
+    return { k, n: pre + PG[k].n, r: q, v: Math.round((2 + lv * .8) * (1 + q * .45)), p: 0 };
+  },
+  price: g => 5 + g.v,
+  // 收進靈寵行囊，滿了把最差的換成靈石
+  stash(s, g) { s.pbag.push(g); if (s.pbag.length > 24) { const w = s.pbag.reduce((a, b) => this.val(b) < this.val(a) ? b : a); s.pbag.splice(s.pbag.indexOf(w), 1); s.stone += this.price(w); } },
+  wear(s, p, i) { const g = s.pbag[i]; if (!g || !(g.k in p.gear)) return; s.pbag.splice(i, 1); if (p.gear[g.k]) s.pbag.push(p.gear[g.k]); p.gear[g.k] = g; },
+  off(s, p, k) { if (p.gear[k]) { s.pbag.push(p.gear[k]); p.gear[k] = null; } },
+  best(s, p) { let n = 0; for (const k in PG) { let b = -1; s.pbag.forEach((g, i) => { if (g.k === k && this.val(g) > this.val(p.gear[k]) && (b < 0 || this.val(g) > this.val(s.pbag[b]))) b = i; }); if (b >= 0) { this.wear(s, p, b); n++; } } return n; },
+  // 開箱和斬妖的額外掉落
+  drop(s, seed, tier) {
+    const r = rng('pet' + seed), out = [];
+    if (!this.any(s) || r() < [.06, .1, .3, .3][tier]) { const e = s.eggs.length < 3 && this.egg(s); if (e) out.push({ t: 'egg', e }); }
+    if (this.any(s) && r() < [.25, .35, .75, .8][tier]) { const g = this.gear(r, s.lv + tier); this.stash(s, g); out.push({ t: 'pgear', g }); }
+    return out;
+  },
+};
 
 // 全部原創的向量圖；光從左上來
 const svg = (b, w = 120, h = 120) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${Math.round(w * 480 / h)}" height="480">${b}</svg>`;
@@ -526,6 +608,49 @@ const PIN = {
   sea: 'M4 24c6-14 20-18 30-8-8-3-12 2-9 8zM2 28c6-4 12 4 18 0s12-4 18 0v5c-6-4-12 4-18 0s-12-4-18 0z', tower: 'M12 5h16v9H12zM15 16h10l5 20h-6l-1-6h-6l-1 6h-6z', well: 'M20 3l3 5v12h-6V8zM8 20h24v4H8zM10 26h20v9H10z', custom: 'M9 4h4v33H9zM15 5h19l-6 7 6 7H15z',
 };
 
+// 靈寵和靈蛋，和俠客同一種畫法：深色漸層、發光的眼睛、紅巾
+const lg = (id, a, b, v) => `<linearGradient id="${id}" x1="0" y1="0" x2="${v ? 0 : 1}" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+const glow = c => `<radialGradient id="g"><stop offset="0" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`;
+const shade = (x, r) => `<ellipse cx="${x}" cy="186" rx="${r}" ry="8" fill="#10303a" opacity=".3"/>`;
+const EY = (x, y, d, c, w = 1) => `<ellipse cx="${x}" cy="${y}" rx="${15 * w}" ry="${10 * w}" fill="url(#g)"/><path d="M${x - d * 9 * w} ${y - 5 * w}L${x + d * 9 * w} ${y + 1 * w}C${x + d * 4 * w} ${y + 7 * w} ${x - d * 6 * w} ${y + 6 * w} ${x - d * 9 * w} ${y - 5 * w}z" fill="${c}"/>`;
+const SC = (x, y, w, f = -1) => `<path d="M${x + f * w * .6} ${y}c${f * 18} -8 ${f * 32} -6 ${f * 50} -18c${-f * 1} 16 ${-f * 10} 24 ${-f * 20} 28c${f * 8} 2 ${f * 14} 1 ${f * 20} -2c${-f * 10} 18 ${-f * 34} 20 ${-f * 50} 8z" fill="#e8402a"/><path d="M${x - w} ${y - 9}q${w} 13 ${2 * w} 0l4 13q-${w + 4} 15 -${2 * w + 8} 0z" fill="#e8402a"/><path d="M${x + w * .2} ${y - 3}q${w * .5} -1 ${w * .8} -6l4 13q-${w * .5} 6 -${w * .8 + 4} 7z" fill="#9c1f12"/>`;
+Object.assign(ART, {
+  pet_fox: svg(`<defs>${lg('a', '#ffffff', '#9cc3d2')}${lg('b', '#8fb4c6', '#3f6d86')}${lg('t', '#f4fdff', '#6fb2cc')}${glow('#8ff0ff')}</defs>${shade(100, 62)}
+<path d="M118 168c40 14 74-10 72-46-2-34-34-52-58-36 14-2 22 8 18 18-4 8-14 6-16 0-16 14-10 36-16 64z" fill="url(#t)"/><path d="M190 122c2 36-32 60-72 46l2-14c34 8 58-10 58-38 0-14-6-26-16-34 16 6 27 21 28 40z" fill="#4c8aa6"/><path d="M150 104c8 4 20 0 22-10M132 130c12 8 30 4 36-10" stroke="#4c8aa6" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M66 108c-14 24-18 56-14 78h80c10-26 2-60-22-78z" fill="url(#a)"/><path d="M104 104c26 16 38 54 28 82h-26c12-26 12-58-2-82z" fill="url(#b)"/><path d="M62 186v-30M88 186v-34M112 186v-26" stroke="#3f6d86" stroke-width="4" stroke-linecap="round"/>
+<path d="M36 20l12 46 34-20zM130 20l-12 46-34-20z" fill="url(#b)"/><path d="M44 34l8 26 16-10z" fill="#173847"/><path d="M122 34l-8 26-16-10z" fill="#0f2833"/>
+<path d="M83 38c-30 0-50 18-50 38 0 16 22 22 34 34 8 8 24 8 32 0 12-12 34-18 34-34 0-20-20-38-50-38z" fill="url(#a)"/><path d="M90 38c26 3 43 19 43 38 0 16-22 22-34 34-4 4-9 6-14 6 14-22 18-52 5-78z" fill="url(#b)"/><path d="M83 44l6 14-6 12-6-12z" fill="#f0bf4c"/>${EY(60, 78, 1, '#e6fdff')}${EY(106, 78, -1, '#e6fdff')}<path d="M77 100h12l-6 7z" fill="#0f2833"/>${SC(83, 126, 26)}`, 200, 200),
+  pet_deer: svg(`<defs>${lg('a', '#c98f52', '#7a4722')}${lg('b', '#8a5226', '#3f210d')}${lg('l', '#a6e07a', '#3f8f4a')}${glow('#b6ff8f')}</defs>${shade(100, 58)}
+<g transform="translate(8 12) scale(.94)"><path d="M58 118l-6 68h13l8-44zM80 128l-2 58h13l5-50z" fill="url(#a)"/><path d="M122 128l6 58h13l-3-60zM142 116l12 70h12l-10-76z" fill="url(#b)"/><path d="M51 176h14v10H51zM78 176h13v10H78zM127 176h14v10h-14zM152 176h14v10h-14z" fill="#231208"/>
+<path d="M54 96c-4 28 8 46 44 46 42 0 66-10 64-36-2-22-26-28-54-26z" fill="url(#a)"/><path d="M112 80c28 0 48 6 50 26 2 26-22 36-64 36 26-10 34-38 14-62z" fill="url(#b)"/><path d="M160 92c10-6 14-14 12-22-8 2-16 8-20 16z" fill="#f4ecd6"/><g fill="#f4e2bb"><circle cx="118" cy="96" r="4"/><circle cx="134" cy="92" r="3.500"/><circle cx="130" cy="108" r="4"/><circle cx="146" cy="104" r="3.500"/></g>
+<path d="M56 38C48 26 44 14 46 2M52 24C42 22 34 16 30 8M92 38c8-12 12-24 10-36M97 24c10-2 18-8 22-16" stroke="#5a3418" stroke-width="6.500" fill="none" stroke-linecap="round"/><path d="M46 8c-10-2-14-8-14-16 10 0 16 6 14 16zM30 14C20 16 12 12 8 4c10-4 20 0 22 10zM50 26c-4 8-12 12-20 10 2-8 10-14 20-10zM102 8c-2-10 4-16 14-16 0 8-4 14-14 16zM118 14c2-10 12-14 22-10-4 8-12 12-22 10zM99 26c10-4 18 2 20 10-8 2-16-2-20-10z" fill="url(#l)"/>
+<path d="M44 52C28 42 16 44 8 52c8 12 22 16 36 10zM104 52c16-10 28-8 36 0-8 12-22 16-36 10z" fill="url(#b)"/><path d="M74 34c-22 0-34 14-34 32 0 22 16 42 34 42s34-20 34-42c0-18-12-32-34-32z" fill="url(#a)"/><path d="M78 34c20 2 30 15 30 32 0 22-16 42-34 42 14-20 18-50 4-74z" fill="url(#b)"/><path d="M74 78c-10 0-15 8-14 16 2 8 8 14 14 14s12-6 14-14c1-8-4-16-14-16z" fill="#f4ecd6"/><path d="M68 88h12l-6 7z" fill="#231208"/>${EY(56, 68, 1, '#efffdc')}${EY(93, 68, -1, '#efffdc')}<path d="M74 40c6 6 6 12 0 18-6-6-6-12 0-18z" fill="url(#l)"/>${SC(78, 120, 24)}</g>`, 200, 200),
+  pet_turtle: svg(`<defs>${lg('a', '#63c6d0', '#1f7f90')}${lg('b', '#1f6f86', '#0b3245')}${lg('s', '#2f93b4', '#0e3f5c')}${lg('w', '#e9fdff', '#63c4dd')}${glow('#8ff0ff')}</defs>${shade(104, 74)}
+<path d="M60 150l-14 36h28l10-30zM150 150l16 36h-28l-10-30zM100 158l-6 28h26l-4-28z" fill="url(#b)"/><path d="M174 148c12 0 20 6 22 16-10 2-20-2-26-8z" fill="url(#a)"/>
+<path d="M44 150C40 92 72 62 116 62s72 36 66 88c-34 12-104 12-138 0z" fill="url(#s)"/><path d="M124 62c40 4 64 38 58 88-14 5-36 8-60 9 22-26 24-68 2-97z" fill="#0a2b40"/><path d="M92 84l28-4 18 20-12 24-32 2-16-22zM78 104l-28 8M94 126l-10 30M126 124l12 32M138 100l36 8M120 80l6-17M92 84L80 72" stroke="#7fd8e6" stroke-width="4" fill="none" stroke-linejoin="round"/><path d="M40 146c34 14 112 14 146 0l2 12c-38 14-112 14-150 0z" fill="#f0bf4c"/><path d="M126 156c24-1 46-4 60-10l2 12c-16 6-38 9-62 10z" fill="#a8741d"/>
+<path d="M74 72C70 40 94 14 128 18c-12 4-16 12-12 20 10-8 26-6 32 6-12-2-18 4-18 12 12-4 24 2 28 14-26-14-60-14-84 2z" fill="url(#w)"/><path d="M116 38c10-8 26-6 32 6-12-2-18 4-18 12 12-4 24 2 28 14-12-7-26-10-40-11 2-8 2-14-2-21z" fill="#4aa6c6"/><circle cx="146" cy="22" r="4" fill="#dff8ff"/><circle cx="62" cy="48" r="5" fill="#dff8ff"/>
+<path d="M44 92c-24 0-38 14-38 32 0 20 16 32 38 32s36-12 36-32c0-18-14-32-36-32z" fill="url(#a)"/><path d="M50 92c18 2 30 15 30 32 0 20-14 32-36 32 14-16 18-42 6-64z" fill="#166072"/>${EY(28, 118, 1, '#eaffff')}${EY(60, 118, -1, '#eaffff')}<path d="M32 138c8 5 18 5 26 0" stroke="#0b3245" stroke-width="4.500" fill="none" stroke-linecap="round"/><path d="M40 98l5 8-5 7-5-7z" fill="#f0bf4c"/>${SC(56, 160, 20, 1)}`, 200, 200),
+  pet_bird: svg(`<defs>${lg('a', '#ff8a3c', '#c0261a')}${lg('b', '#a81d18', '#4a0d14')}${lg('f', '#ffe27a', '#f0662a')}${glow('#ffe89a')}</defs>${shade(100, 44)}
+<path d="M112 128c26 14 44 34 48 58-14-6-24-8-34-4 2 4 2 6 2 10-16-8-26-26-32-46z" fill="url(#b)"/><path d="M116 134c16 10 28 24 34 40M108 142c6 14 12 24 18 32" stroke="#ffb44a" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M58 96C34 84 16 62 10 32c14 6 22 6 30 4-2-8-2-14 0-22 10 20 28 36 44 48z" fill="url(#a)"/><path d="M112 92c30-4 58-24 72-56-14 2-24 0-32-4 4-8 4-14 4-24-14 18-38 32-60 42z" fill="url(#b)"/><path d="M14 40c12 20 28 34 48 44M42 22c6 18 20 32 38 44M180 44c-16 20-38 34-64 42M152 16c-12 18-32 30-54 40" stroke="#ffd06a" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M84 72c-26 4-38 30-32 58 4 22 18 38 34 40 20-2 36-20 38-46 2-28-14-50-40-52z" fill="url(#a)"/><path d="M90 72c22 4 36 25 34 52-2 26-18 44-38 46 18-26 22-68 4-98z" fill="url(#b)"/><path d="M62 124c8 6 14 6 20 0 6 6 14 6 20 0M66 142c6 5 12 5 17 0 6 5 12 5 17 0" stroke="#ffd06a" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M72 166v18M66 186l6-6 7 6M98 166v18M92 186l6-6 7 6" stroke="#f0bf4c" stroke-width="6" fill="none" stroke-linecap="round"/>
+<path d="M84 46C70 34 70 18 82 4c0 10 6 14 10 16 0-8 4-14 12-18-2 12 4 18 2 30 6-2 8-6 10-10 4 14-6 26-20 30z" fill="url(#f)"/><path d="M84 36c-22 0-34 14-34 31s14 29 34 29 34-12 34-29-12-31-34-31z" fill="url(#a)"/><path d="M90 36c18 2 28 15 28 31 0 17-14 29-34 29 14-16 18-42 6-60z" fill="url(#b)"/>${EY(68, 64, 1, '#fff6d0')}${EY(101, 64, -1, '#fff6d0')}<path d="M73 74h23l-12 18z" fill="#f0bf4c"/><path d="M85 74h11l-12 18z" fill="#a8741d"/>${SC(85, 106, 24)}`, 200, 200),
+  pet_pangolin: svg(`<defs>${lg('a', '#e2b061', '#8a5620')}${lg('b', '#8a5620', '#3c210c')}${lg('f', '#f6dcae', '#c08e54')}${glow('#ffdf8a')}</defs>${shade(104, 72)}
+<path d="M142 146c20 2 36 14 54 30-20 14-50 14-70 4z" fill="url(#b)"/><path d="M150 152c8 6 12 14 12 26M166 158c6 5 8 10 8 18" stroke="#e2b061" stroke-width="3.500" fill="none"/>
+<path d="M44 158c-6-54 20-98 66-100 42 0 66 40 58 98-4 24-20 30-40 30H70c-14 0-24-10-26-28z" fill="url(#b)"/>
+${[[74, 84], [102, 70], [130, 82], [62, 110], [90, 98], [118, 98], [146, 110], [76, 126], [104, 122], [132, 126], [156, 140], [118, 150], [146, 160]].map(([x, y], i) => `<path d="M${x - 19} ${y - 8}q19 -20 38 0q-2 24 -19 34q-17 -10 -19 -34z" fill="url(#${x > 112 ? 'b' : 'a'})" stroke="#2a1607" stroke-width="3"/><path d="M${x - 9} ${y - 8}q3 14 9 20" stroke="#ffe3a8" stroke-width="2.500" stroke-opacity="${x > 112 ? .3 : .7}" fill="none"/>`).join('')}
+<path d="M64 158l-10 28h30l4-24zM116 166l2 20h28l-4-24z" fill="url(#f)"/><path d="M56 184l-4 6M64 186l-2 6M73 186v6M124 186l-2 6M132 186v6M140 185l2 6" stroke="#2a1607" stroke-width="5" stroke-linecap="round"/>
+<path d="M58 98c-24 0-38 14-40 34-2 12-10 20-14 30 16 6 40 6 58-4 18-8 28-20 28-34 0-16-12-26-32-26z" fill="url(#f)"/><path d="M64 98c16 2 26 11 26 26 0 14-10 26-28 34-10 5-22 8-34 8 26-16 44-40 36-68z" fill="#a8743a"/><path d="M26 106c6-14 20-22 36-22 14 0 26 8 30 22-18-8-46-8-66 0z" fill="url(#a)" stroke="#2a1607" stroke-width="3"/><path d="M3 162c4-4 10-4 14 0-2 5-10 6-14 0z" fill="#2a1607"/>${EY(34, 128, 1, '#fff3cd', .95)}${EY(66, 126, -1, '#fff3cd', .95)}${SC(74, 164, 20, 1)}`, 200, 200),
+  pet_leopard: svg(`<defs>${lg('a', '#5b6a86', '#27324a')}${lg('b', '#2b3650', '#0d1322')}${lg('m', '#eef6ff', '#8fa9cc')}${glow('#d6b0ff')}</defs>${shade(104, 74)}
+<path d="M150 112c26-4 40-24 34-50-2-12-14-16-20-8 8 2 8 10 6 16-4 14-16 20-30 20z" fill="url(#b)"/><path d="M182 66c-6-2-10 0-14 4M178 88c-6-2-10-2-14-6" stroke="#8fa9cc" stroke-width="4" stroke-linecap="round"/>
+<path d="M54 120l-16 66h24l14-44zM86 132l-6 54h22l8-50z" fill="url(#a)"/><path d="M128 128l8 58h22l-4-60zM148 110l22 76h20l-20-84z" fill="url(#b)"/>
+<path d="M48 92c-6 34 14 54 52 54 46 0 76-8 76-42 0-28-30-36-66-32z" fill="url(#a)"/><path d="M112 72c34-3 64 5 64 32 0 34-30 42-76 42 30-12 36-46 12-74z" fill="url(#b)"/><g fill="#10182a" stroke="#93a6c8" stroke-width="2.500"><path d="M104 84c8-6 18-4 20 4s-8 14-16 12-10-10-4-16zM134 84c8-4 16 0 16 8s-10 10-16 6-6-10 0-14zM118 108c8-4 18-2 18 6s-10 12-18 8-6-10 0-14zM150 108c6-4 14 0 12 8s-10 8-14 4-2-10 2-12z"/></g>
+<path d="M28 20l4 38 30-18zM114 20l-4 38-30-18z" fill="url(#b)"/><path d="M35 32l3 18 14-9zM107 32l-3 18-14-9z" fill="#b48be0"/>
+<path d="M71 34c-28 0-46 16-46 38 0 24 20 40 46 40s46-16 46-40c0-22-18-38-46-38z" fill="url(#a)"/><path d="M78 34c24 2 39 18 39 38 0 24-20 40-46 40 18-20 22-52 7-78z" fill="url(#b)"/><path d="M71 82c-12 0-20 6-20 14 0 9 9 16 20 16s20-7 20-16c0-8-8-14-20-14z" fill="url(#m)"/><path d="M64 84h14l-7 8z" fill="#0d1322"/><path d="M58 98l4 9 4-7zM84 98l-4 9-4-7z" fill="#fff"/><path d="M71 38v14M60 40l3 10M82 40l-3 10M30 66l10 4M112 66l-10 4M30 80l10 1M112 80l-10 1" stroke="#0d1322" stroke-width="4.500" stroke-linecap="round"/>${EY(50, 72, 1, '#f3e4ff', 1.1)}${EY(92, 72, -1, '#f3e4ff', 1.1)}${SC(74, 122, 28)}
+<path d="M10 188c4-14 22-16 30-6 8-12 28-10 32 2 10-10 28-8 34 2 10-12 32-10 36 2 8-10 26-8 32 2 6-6 16-4 20 0v8H10z" fill="url(#m)" opacity=".85"/>`, 200, 200),
+});
+for (const k in EL) ART['egg_' + k] = svg(`<defs>${lg('a', '#fffdf0', EL[k].c)}${glow(EL[k].c)}</defs><ellipse cx="100" cy="112" rx="98" ry="86" fill="url(#g)" opacity=".7"/>${shade(100, 50)}<path d="M100 22c-34 0-60 52-60 96 0 42 26 66 60 66s60-24 60-66c0-44-26-96-60-96z" fill="url(#a)"/><path d="M112 24c28 12 48 56 48 94 0 42-26 66-60 66 34-34 42-104 12-160z" fill="#10303a" fill-opacity=".28"/><path d="M58 110c10-10 22-10 28 0s-4 18-10 12M92 74c8-10 22-8 26 2s-6 16-12 10M104 142c10-10 24-8 28 2s-6 16-12 10" stroke="#cf3a24" stroke-width="5.500" fill="none" stroke-linecap="round"/><path d="M68 62c6-12 12-20 20-26" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/>`, 200, 200);
+
 // 地圖繪製：底圖（青綠山水）→ 街道圖（選用）→ 迷霧 → 標記 → 俠客
 const World = {
   OX: Geo.x(120.9), OY: Geo.y(23.8), towns: [],
@@ -564,11 +689,11 @@ class MapView {
   }
   _load(k) { // 先畫成點陣圖（手機上每格重畫向量圖太慢），順便加墨線、亮面和暗面
     const sh = ART[k].match(/<ellipse[^>]*opacity="\.\d+"\/>/)?.[0] || '', one = s => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s); });
-    const plain = /^(hero|strike|wisp)$/.test(k), head = ART[k].match(/^<svg[^>]*>/)[0];
+    const plain = /^(hero|strike|wisp|pet_|egg_)/.test(k), head = ART[k].match(/^<svg[^>]*>/)[0];
     Promise.all([one(ART[k].replace(sh, '')), one(head + sh + '</svg>')]).then(([i, s]) => {
       const mk = () => { const c = document.createElement('canvas'); c.width = i.width || 480; c.height = i.height || 480; return c; }, c = mk(), f = mk(), g = c.getContext('2d'), q = f.getContext('2d'), w = c.width, h = c.height;
       const px = plain ? 5 : 8, ink = () => { q.globalCompositeOperation = 'source-in'; q.fillStyle = '#08232c'; q.fillRect(0, 0, w, h); q.globalCompositeOperation = 'source-over'; };
-      g.drawImage(s, 0, 0, w, h); q.drawImage(i, 0, 0, w, h); ink(); for (let a = 0; a < 12; a++) g.drawImage(f, Math.cos(a * Math.PI / 6) * px, Math.sin(a * Math.PI / 6) * px);
+      g.drawImage(s, 0, 0, w, h); q.drawImage(i, 0, 0, w, h); ink(); if (!/^egg_/.test(k)) for (let a = 0; a < 12; a++) g.drawImage(f, Math.cos(a * Math.PI / 6) * px, Math.sin(a * Math.PI / 6) * px);
       q.clearRect(0, 0, w, h); q.drawImage(i, 0, 0, w, h);
       if (!plain) { // 左上打光，右下壓暗，讓平塗有體積
         q.globalCompositeOperation = 'source-atop'; let r = q.createRadialGradient(w * .34, h * .26, h * .05, w * .4, h * .36, h * .62); r.addColorStop(0, 'rgba(255,250,215,.26)'); r.addColorStop(.5, 'rgba(255,250,215,.05)'); r.addColorStop(1, 'rgba(255,250,215,0)'); q.fillStyle = r; q.fillRect(0, 0, w, h);
@@ -680,8 +805,16 @@ class MapView {
       if (st.me.acc > 25) { g.fillStyle = 'rgba(99,185,214,.18)'; g.beginPath(); g.arc(x, y, Math.min(300, st.me.acc / this.mpp), 0, 7); g.fill(); }
       const s = this.z > 12 ? 84 : 60, bob = st.moving ? Math.abs(Math.sin(T * 9)) * 5 : Math.sin(T * 2) * 1.2, im = this.img.hero;
       if (st.flying) { g.strokeStyle = '#eef4ee'; g.lineWidth = 5; g.lineCap = 'round'; g.beginPath(); g.moveTo(x - 32, y + 5); g.lineTo(x + 36, y - 3); g.stroke(); g.strokeStyle = '#e0ad3f'; g.beginPath(); g.moveTo(x - 32, y + 5); g.lineTo(x - 22, y + 4); g.stroke(); }
+      if (st.pet && this.img['pet_' + st.pet.k]?.complete) { // 靈寵跟在後面
+        const ps = s * [.56, .66, .76][st.pet.st], tx = x + (st.left ? 1 : -1) * s * .62, pb = st.moving ? Math.abs(Math.sin(T * 9 + 1.2)) * 6 : Math.sin(T * 2.3 + 1) * 1.2; this.aura(g, tx, y - ps * .45, ps, st.pet, T);
+        g.save(); g.translate(tx, y + 3); if (!st.left) g.scale(-1, 1); g.drawImage(this.img['pet_' + st.pet.k], -ps / 2, -ps * .93 - pb, ps, ps); g.restore();
+      }
       g.save(); g.translate(x, y); if (st.left) g.scale(-1, 1); if (st.moving) g.rotate(Math.sin(T * 9) * .05); if (im.complete) g.drawImage(im, -s / 2, -s * .93 - bob - (st.flying ? 6 : 0), s, s); g.restore();
     }
+  }
+  aura(g, x, y, s, p, T) { // 成獸、靈獸身邊的光
+    if (!p.st) return; const c = EL[PETS[p.k].el].c, r = g.createRadialGradient(x, y, s * .1, x, y, s * (.62 + p.st * .1)); r.addColorStop(0, c + 'aa'); r.addColorStop(1, c + '00'); g.fillStyle = r; g.beginPath(); g.arc(x, y, s * (.62 + p.st * .1), 0, 7); g.fill();
+    g.fillStyle = '#fff'; for (let i = 0; i < p.st * 4; i++) { const a = T * .9 + i * 6.28 / (p.st * 4), q = s * (.52 + .06 * Math.sin(T * 2 + i)); g.globalAlpha = .5 + .5 * Math.sin(T * 3 + i * 2); g.beginPath(); g.arc(x + Math.cos(a) * q, y + Math.sin(a) * q * .8, Math.max(1.3, s * .018), 0, 7); g.fill(); } g.globalAlpha = 1;
   }
   drawTrack(g, pts) {
     g.lineJoin = g.lineCap = 'round'; for (const [c, lw] of [['#f4ecd6', 7], ['#cf3a24', 3.5]]) for (const est of [0, 1]) {
@@ -735,7 +868,7 @@ function poster(g, w, h, T, img) {
   const o = Math.sin(T * .3) * 20; g.fillStyle = '#e3ebe5'; g.beginPath(); g.moveTo(-10, h); g.lineTo(-10, h * .8); for (let i = 0; i < 5; i++) { const x = i * w / 4 + o - 30; g.bezierCurveTo(x + w * .04, h * .74, x + w * .2, h * .74, x + w * .25, h * .8); } g.lineTo(w + 40, h); g.fill();
 }
 class BattleScene {
-  constructor(cv, map) { this.cv = cv; this.g = cv.getContext('2d'); this.map = map; this.fx = []; this.pose = 'hero'; this.hx = 0; this.fxo = 0; this.shake = 0; this.hurt = 0; this.dead = 0; }
+  constructor(cv, map) { this.cv = cv; this.g = cv.getContext('2d'); this.map = map; this.fx = []; this.pose = 'hero'; this.hx = 0; this.fxo = 0; this.px = 0; this.shake = 0; this.hurt = 0; this.dead = 0; }
   size() { const r = this.cv.getBoundingClientRect(); this.w = r.width || 390; this.h = r.height || 320; const d = Math.min(2, devicePixelRatio || 1); this.cv.width = this.w * d; this.cv.height = this.h * d; this.d = d; }
   pop(t, side, c, big) { this.fx.push({ t, side, c, big, a: performance.now() }); }
   draw(now, b, ter) {
@@ -749,7 +882,13 @@ class BattleScene {
     if (b.stun) this.map.text(g, '破綻', fx, base - bs * .98, 22, '#cf3a24', '#f4ecd6');
     // 俠客
     const p = this.map.img[this.pose], pw = s * (this.pose === 'strike' ? 328 / 240 : 1), hx = w * .25 + this.hx; if (p.complete) g.drawImage(p, hx - s / 2, base - s * .94 - 6, pw, s);
-    for (const f of this.fx) { const a = (now - f.a) / (f.t ? 900 : 320); if (a > 1) continue; const x = f.side ? fx : hx, y = base - s * .6;
+    if (b.pet && this.map.img['pet_' + b.pet.k]?.complete) { // 靈寵站在俠客前面
+      const st = b.pet.st, ps = s * [.5, .58, .66][st], x = w * .45 + this.px, y = h * .965; this.map.aura(g, x, y - ps * .45, ps, b.pet, T);
+      g.save(); g.translate(x, y); g.scale(-1, 1); const q = 1 + Math.sin(T * 2.8 + 1) * .02; g.scale(1 / q, q); g.drawImage(this.map.img['pet_' + b.pet.k], -ps / 2, -ps * .93, ps, ps); g.restore();
+    }
+    if (b.psh > 0) { const q = this.map.img.hero; g.strokeStyle = '#63b9d6'; g.lineWidth = 4; g.globalAlpha = .8; g.beginPath(); g.ellipse(hx, base - s * .46, s * .55, s * .56, 0, 0, 7); g.stroke(); g.globalAlpha = .14; g.fillStyle = '#63b9d6'; g.fill(); g.globalAlpha = 1; }
+    if (b.burn > 0) { g.fillStyle = '#f59a3c'; for (let i = 0; i < 9; i++) { const u = (T * .9 + i / 9) % 1; g.globalAlpha = 1 - u; g.beginPath(); g.arc(fx + Math.sin(i * 2.4 + T) * bs * .36, base - bs * .1 - u * bs * .9, 6 * (1 - u) + 1, 0, 7); g.fill(); } g.globalAlpha = 1; }
+    for (const f of this.fx) { const a = (now - f.a) / (f.t ? 900 : 320); if (a > 1) continue; const x = f.side === 2 ? w * .45 : f.side ? fx : hx, y = f.side === 2 ? base - s * .42 : base - s * .6;
       if (f.slash) { g.save(); g.translate(x, y + s * .1); g.rotate(-.6); g.globalAlpha = 1 - a; g.fillStyle = f.c; const R = s * (.35 + a * .4); g.beginPath(); g.arc(0, 0, R, -1.3, 1.3); g.arc(-R * .35, 0, R * .92, 1.1, -1.1, true); g.fill(); g.restore(); }
       else { g.globalAlpha = 1 - a ** 3; this.map.text(g, f.t, x, y - a * 46, f.big ? 38 : 27, f.c, '#10303a'); } g.globalAlpha = 1; }
     this.fx = this.fx.filter(f => now - f.a < 900); g.restore();
@@ -814,6 +953,7 @@ function fix(f) {
   const n = r.first ? A.fog.visit(f, di) : A.fog.line(r.from, r.to, di); A.pos = { lat: f.lat, lng: f.lng, acc: f.acc }; s.last = { lat: f.lat, lng: f.lng }; A.lastMove = r.dist > 0 || r.flying ? performance.now() : A.lastMove;
   log.m += r.dist; log.c += n; track(log, f, r);
   A.carry = (A.carry || 0) + r.dist; const k = Math.floor(A.carry / 12); if (k) { A.carry -= k * 12; if (!r.flying) Rules.heal(s, Math.min(k, 40)); }
+  if (r.dist > 0 && !r.flying) petWalk(r.dist);
   if (n && !r.flying) exp(Math.min(n, 60) * (f.sim ? .25 : 1));
   if (before != null && before < di) { const q = A.talk; if (!q || q.d !== before || Geo.dist(q, f) > 800) { A.talk = { lat: f.lat, lng: f.lng, d: before }; if (!first || A.mode === 'real') banner(`這裡你來過\n第一次是 ${Day.say(Day.fromIdx(before))}`); } }
   visits(D); if (A.follow) map.center(A.pos); scan(); hud(); save();
@@ -863,7 +1003,9 @@ function lootLi(o) {
   if (o.t === 'stone') return `<div class="li"><div><b>靈石 ${o.n}</b><span>鑄劍用得上</span></div></div>`; if (o.t === 'pill') return `<div class="li"><div><b>回春丹 ${o.n} 顆</b><span>戰鬥中回復一半氣血</span></div></div>`;
   if (o.t === 'art') return `<div class="li"><div><b>劍譜：${EL[o.el].art}（${EL[o.el].n}）</b><span>${o.nw ? '學會新劍式。' + EL[o.el].d : `更熟練了，威力加 ${o.lv * 10}%`}</span></div></div>`;
   if (o.t === 'relic') return `<div class="li"><div><b><span class="seal" style="display:inline-block">信物</span> ${esc(o.n)}</b><span>${esc(o.d)}</span></div></div>`;
-  const g = o.g, r = o.res; return `<div class="li"><div><b>${esc(g.n)}（${RARE[g.r]}品）</b><span>${{ sword: '攻擊', robe: '防禦', charm: '氣血' }[g.k]} ${g.k === 'charm' ? g.v * 4 : g.v}，${r.worn ? '已換上' : '不如身上的，'}${r.sold ? `${r.worn ? '，舊的' : ''}折成 ${r.c} 靈石` : ''}</span></div></div>`;
+  if (o.t === 'egg') return `<div class="li"><img src="${pic('egg_' + PETS[o.e.k].el)}" alt=""><div><b>靈蛋</b><span>走 ${Geo.fmt(o.e.need)}就會孵化，到「靈寵」看進度</span></div></div>`;
+  if (o.t === 'pgear') return `<div class="li"><div><b>${esc(o.g.n)}（${RARE[o.g.r]}品）</b><span>靈寵裝備，${PG[o.g.k].w} ${o.g.v}，到「靈寵」幫牠戴上</span></div></div>`;
+  const g = o.g, r = o.res; return `<div class="li"><div><b>${esc(g.n)}（${RARE[g.r]}品）</b><span>${{ sword: '攻擊', robe: '防禦', charm: '氣血' }[g.k]} ${g.k === 'charm' ? g.v * 4 : g.v}，${r.worn ? '已換上' : '不如身上的，'}${r.sold ? `${r.worn ? '，舊的' : ''}折成 ${r.c} 靈石` : r.kept ? `${r.worn ? '，舊的' : ''}留給靈寵戴` : ''}</span></div></div>`;
 }
 function open(e) {
   const s = A.s, D = today(), first = e.place && !s.chests[e.id], out = []; const P = e.place && PLACES.find(p => p.id === e.id);
@@ -876,7 +1018,7 @@ function open(e) {
 let B = null, busy = false, gp = 0;
 const wait = ms => new Promise(r => setTimeout(r, calm ? ms / 3 : ms));
 function fight(e) {
-  B = new Battle(A.s, e.foe.b, e.foe.lv, e.id + Date.now()); B.e = e; B.ter = World.at(A.pos.lat, A.pos.lng)?.ter || 'hill'; $('battle').hidden = false; arena.size(); arena.fx = []; arena.dead = 0; arena.pose = 'hero'; arena.hx = arena.fxo = 0; busy = false;
+  B = new Battle(A.s, e.foe.b, e.foe.lv, e.id + Date.now()); B.e = e; if (B.pet) B.pet.st = Pets.stage(Pets.active(A.s).lv); arena.px = 0; B.ter = World.at(A.pos.lat, A.pos.lng)?.ter || 'hill'; $('battle').hidden = false; arena.size(); arena.fx = []; arena.dead = 0; arena.pose = 'hero'; arena.hx = arena.fxo = 0; busy = false;
   A.s.beasts[e.foe.b] ||= 0; $('fName').textContent = `${B.b.n}　第 ${B.lv} 重`; const weak = Object.keys(EL).find(k => EL[k].beat === B.b.el); $('fEl').textContent = `屬${EL[B.b.el].n}，怕${EL[weak].n}`; bui();
 }
 function bui() {
@@ -890,6 +1032,11 @@ async function move(a) {
   for (const x of ev) {
     if (x.k === 'no') banner(x.m);
     else if (x.k === 'foe') { arena.pose = 'strike'; arena.hx = arena.w * .2; await wait(130); arena.hurt = performance.now() + 220; if (x.tag === 'skill' || x.tag === 'crit') arena.shake = performance.now() + 220; arena.fx.push({ slash: 1, side: 1, c: x.tag === 'skill' ? c : '#fff', a: performance.now() }); if (x.tag === 'skill') arena.fx.push({ slash: 1, side: 1, c: '#fff', a: performance.now() + 90 }); arena.pop((x.tag === 'crit' ? '會心 ' : '') + x.d, 1, x.mul > 1 ? '#ffd98a' : '#fff', x.tag !== 'graze'); await wait(330); arena.hx = 0; arena.pose = 'hero'; await wait(170); }
+    else if (x.k === 'petskill') { arena.pop(x.n, 2, EL[x.el].c); await wait(220); }
+    else if (x.k === 'pet') { arena.px = arena.w * .17; await wait(120); arena.hurt = performance.now() + 160; if (x.tag === 'skill') { arena.shake = performance.now() + 180; arena.fx.push({ slash: 1, side: 1, c: EL[x.el].c, a: performance.now() }); } arena.pop(String(x.d), 1, EL[x.el].c, x.tag === 'skill'); await wait(200); arena.px = 0; await wait(150); }
+    else if (x.k === 'burn') { arena.pop('燒 ' + x.d, 1, '#f59a3c'); await wait(220); }
+    else if (x.k === 'pshield') { arena.pop('潮盾 ' + x.d, 0, '#9fe0ea'); await wait(250); }
+    else if (x.k === 'absorb') arena.pop('擋下 ' + x.d, 0, '#9fe0ea');
     else if (x.k === 'break') arena.pop('破！', 1, '#ffd98a', 1);
     else if (x.k === 'heal') { arena.pop('+' + x.d, 0, '#8fe08a', 1); await wait(350); }
     else if (x.k === 'guard') { arena.pop('護體', 0, '#9fe0ea'); await wait(200); }
@@ -906,19 +1053,19 @@ function finish(b) {
   const s = A.s, e = b.e; $('battle').hidden = true; B = null;
   if (b.over === 'lose') { s.hp = Math.max(1, Math.round(Rules.stats(s).hp * .35)); hud(); save(true); return sheet('被打退了', `<img class="hero" src="${pic(b.key)}" alt=""><p>${b.b.n}把你趕了出來。東西沒丟，氣血剩三成。</p><p>走一段路會回復氣血，換個相剋的劍式再來。</p><div class="act"><button class="main" data-x>調息</button></div>`); }
   s.beasts[b.key] = (s.beasts[b.key] || 0) + 1; dayLog().b++; if (e.place) { const k = s.slain[e.id]; s.slain[e.id] = { d: today(), n: (k ? k.n : 0) + 1 }; } else mark(e.id);
-  const xp = Math.round((14 + b.lv * 6) * (b.b.boss ? 2.2 : 1)), up = exp(xp), out = Rules.loot(s, e.id + today() + s.beasts[b.key], b.b.boss ? 3 : 0); scan(); hud(); save(true);
+  const xp = Math.round((14 + b.lv * 6) * (b.b.boss ? 2.2 : 1)), up = exp(xp), pp = Pets.active(s), pu = pp ? Pets.gain(s, pp, xp * .5) : 0, out = Rules.loot(s, e.id + today() + s.beasts[b.key], b.b.boss ? 3 : 0); scan(); hud(); save(true);
   const c = e.place && A.ents.find(x => x.id === e.id);
-  sheet(`斬了${b.b.n}`, `<img class="hero" src="${pic('strike')}" alt=""><p>修為加 ${xp}${up ? `，突破到第 ${s.lv} 重，${Rules.realm(s.lv)}` : ''}。</p>${out.map(lootLi).join('')}<div class="act">${c?.show === 'chest' ? '<button class="main" id="nx">開牠守著的寶箱</button>' : '<button class="main" data-x>收劍</button>'}</div>`); if ($('nx')) $('nx').onclick = () => { close(); open(c); };
+  sheet(`斬了${b.b.n}`, `<img class="hero" src="${pic('strike')}" alt=""><p>修為加 ${xp}${up ? `，突破到第 ${s.lv} 重，${Rules.realm(s.lv)}` : ''}。${pu ? `${esc(petName(pp))}也升到第 ${pp.lv} 重。` : ''}</p>${out.map(lootLi).join('')}<div class="act">${c?.show === 'chest' ? '<button class="main" id="nx">開牠守著的寶箱</button>' : '<button class="main" data-x>收劍</button>'}</div>`); if ($('nx')) $('nx').onclick = () => { close(); open(c); };
 }
 
 /* ---------- 面板 ---------- */
 function sheet(t, html) { $('shT').textContent = t; $('shB').innerHTML = html; $('shB').scrollTop = 0; $('veil').hidden = $('sheet').hidden = false; for (const b of $('shB').querySelectorAll('[data-x]')) b.onclick = close; $('shX').focus({ preventScroll: true }); }
-function close() { $('veil').hidden = $('sheet').hidden = true; }
+function close() { $('veil').hidden = $('sheet').hidden = true; if (A.s) setTimeout(petHatch, 250); }
 $('shX').onclick = $('veil').onclick = close; addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 let banT; function banner(t) { $('banner').textContent = t; $('banner').classList.add('on'); clearTimeout(banT); banT = setTimeout(() => $('banner').classList.remove('on'), 4200); }
 function hud() {
   const s = A.s, P = Rules.stats(s); if (!pics.hero || !$('face').src) $('face').src = pic('hero'); $('realm').textContent = `${Rules.realm(s.lv)} 第 ${s.lv} 重`; $('hpBar').style.width = s.hp / P.hp * 100 + '%'; $('hpTxt').textContent = `${s.hp} / ${P.hp}`; $('xpBar').style.width = s.exp / Rules.need(s.lv) * 100 + '%';
-  const t = A.pos && World.at(A.pos.lat, A.pos.lng); $('town').textContent = t ? t.n : '';
+  petDot(); const t = A.pos && World.at(A.pos.lat, A.pos.lng); $('town').textContent = t ? t.n : '';
 }
 function place(e) {
   const s = A.s, v = s.visits[e.id], P = e.place && PLACES.find(p => p.id === e.id), t = World.at(e.lat, e.lng), foe = e.foe && BEASTS[e.foe.b], inr = e.d != null && e.d <= e.r;
@@ -990,7 +1137,7 @@ function frame(now) {
   if (!$('battle').hidden && B) { gp = .5 + .5 * Math.sin(now / (calm ? 900 : 560)); $('mark').style.left = gp * 100 + '%'; arena.draw(now, B, B.ter); }
   else if (!$('game').hidden) {
     if (A.src?.tick?.(dt)) { } const mv = now - A.lastMove < (A.mode === 'real' ? 2500 : 250);
-    if (now - drawn > (mv || pt.size ? 15 : 60)) { drawn = now; map.draw({ me: A.pos, ents: A.ents, near: A.near, time: now, moving: mv, flying: A.trk.flying || (A.mode === 'spirit' && A.src.speed > 500 && mv), left: A.left, target: A.src?.target }); }
+    if (now - drawn > (mv || pt.size ? 15 : 60)) { drawn = now; map.draw({ pet: petDraw(), me: A.pos, ents: A.ents, near: A.near, time: now, moving: mv, flying: A.trk.flying || (A.mode === 'spirit' && A.src.speed > 500 && mv), left: A.left, target: A.src?.target }); }
   } else if (now - drawn > 45) { drawn = now; const c = $('poster'), r = c.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1), W = Math.round(r.width * d), H = Math.round(r.height * d); if (W && (c.width !== W || c.height !== H)) { c.width = W; c.height = H; } const g = c.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); poster(g, r.width, r.height, calm ? 0 : now / 1000, map.img.hero); }
   requestAnimationFrame(frame);
 }
@@ -1000,6 +1147,44 @@ $('goReal').onclick = () => begin('real'); $('goSpirit').onclick = () => begin('
 if (!FRAMED) { const t = new Image(); t.onload = () => { A.tilesOk = true; if (A.s) { map.useTiles = A.s.set.tiles; map.sig = ''; } }; t.src = TILE_URL.replace('{z}/{y}/{x}', '7/55/106'); }
 if (!FRAMED && location.protocol === 'https:') navigator.serviceWorker?.register('sw.js').catch(() => { });
 notes(); requestAnimationFrame(frame);
+
+// 靈寵畫面
+const petName = p => p.name || PETS[p.k].n;
+const petDraw = () => { const p = A.s && Pets.active(A.s); return p ? { k: p.k, st: Pets.stage(p.lv) } : null; };
+const petQ = []; // 等著揭曉的孵化
+function petWalk(m) {
+  const r = Pets.walk(A.s, m), p = Pets.active(A.s); for (const h of r.hatched) petQ.push(h); if (r.hatched.length) save(true);
+  if (r.up && p) banner(`${petName(p)}升到第 ${p.lv} 重${[9, 20].includes(p.lv) ? `\n長成${Pets.stageName(p.lv)}了` : ''}`);
+  petHatch();
+}
+function petHatch() { // 沒在戰鬥、沒開面板時才跳出來
+  if (!petQ.length || !A.s || !$('battle').hidden || !$('sheet').hidden || $('game').hidden) return; const p = petQ.shift(); if (!A.s.pets.includes(p)) return; const sp = PETS[p.k];
+  sheet('靈蛋孵化了', `<img class="hero" src="${pic('pet_' + p.k)}" alt=""><p><b>${sp.n}，屬${EL[sp.el].n}。</b>${sp.d}</p><p>絕招「${sp.sk}」：${sp.sd}。</p>${A.s.pet === p.id ? '<p>牠會跟著你走，打架時也會出手。</p>' : ''}<div class="act"><button class="btn" id="hSee">看看牠</button><button class="main" data-x>一起上路</button></div>`); $('hSee').onclick = () => { close(); petSheet(p.id); };
+}
+function petDot() { const s = A.s, p = Pets.active(s); $('petDot').hidden = !(p && s.pbag.some(g => Pets.val(g) > Pets.val(p.gear[g.k]))); }
+const gearLine = g => `${PG[g.k].w} ${Pets.val(g)}`;
+function petSheet(id) {
+  const s = A.s, p = s.pets.find(x => x.id === id) || Pets.active(s) || s.pets[0]; let h = '';
+  const again = i => { const y = $('shB').scrollTop; save(true); hud(); petSheet(i || p?.id); $('shB').scrollTop = y; };
+  if (p) {
+    const sp = PETS[p.k], st = Pets.stats(s, p), nd = Pets.need(p.lv), capped = p.lv >= Pets.cap(s) && p.exp >= nd, on = s.pet === p.id, c = Pets.feedCost(p);
+    h += `<div class="petTop"><img src="${pic('pet_' + p.k)}" alt=""><div><b>${esc(petName(p))}</b>${Pets.stageName(p.lv)}，第 ${p.lv} 重，屬${EL[sp.el].n}<div class="bar"><i style="width:${Math.min(100, p.exp / nd * 100)}%"></i><em>${p.exp} / ${nd}</em></div><small>${capped ? '要你先突破，牠才能再升' : p.lv < 9 ? '第 9 重長成成獸' : p.lv < 20 ? '第 20 重化為靈獸' : '已化為靈獸'}</small></div></div>
+    <p>攻擊 ${Math.round(st.atk)}，替你減傷 ${Math.round(st.cut * 100)}%。絕招「${sp.sk}」：${sp.sd}。</p>
+    <div class="slots">${Object.keys(PG).map(k => { const g = p.gear[k]; return `<button data-slot="${k}" class="${g ? 'full' : ''}"><b>${g ? esc(g.n) : PG[k].n}</b><small>${g ? `${RARE[g.r]}品，${g.v}` : '空著'}</small><small>${PG[k].w}</small></button>`; }).join('')}</div>
+    <div class="act"><button class="btn" id="pFeed" ${s.stone < c || capped ? 'disabled' : ''}>餵靈石<small>${c} 顆，你有 ${s.stone}</small></button><button class="btn" id="pBest">自動戴最好的</button>${on ? '' : '<button class="main" id="pOn">帶牠出門</button>'}</div>
+    <label for="pName">取名字</label><div class="act" style="margin-top:4px"><input id="pName" maxlength="8" value="${esc(p.name)}" placeholder="${sp.n}" autocomplete="off"><button class="btn" id="pSave" style="flex:0 0 76px">改名</button></div>`;
+  } else if (!s.eggs.length) h += `<img class="hero" src="${pic('egg_water')}" alt=""><p><b>你還沒有靈寵。</b>下一個打開的寶箱裡一定有靈蛋，野外的、景點的都行。</p><p>帶著蛋走 500 公尺就會孵化。</p>`;
+  if (s.eggs.length) h += `<h3>靈蛋</h3>${s.eggs.map(e => `<div class="li"><img src="${pic('egg_' + PETS[e.k].el)}" alt=""><div><b>屬${EL[PETS[e.k].el].n}的靈蛋</b><div class="bar" style="background:#c3c9b2"><i style="width:${e.m / e.need * 100}%;background:var(--gold)"></i></div><span>再走 ${Geo.fmt(Math.max(1, e.need - e.m))}就會孵化</span></div></div>`).join('')}`;
+  if (s.pets.length > 1) h += `<h3>同伴</h3>${s.pets.map(q => `<button class="li" data-pet="${q.id}"><img src="${pic('pet_' + q.k)}" alt=""><div><b>${esc(petName(q))}${s.pet === q.id ? '　<span class="seal" style="display:inline-block">同行</span>' : ''}</b><span>${Pets.stageName(q.lv)}，第 ${q.lv} 重，屬${EL[PETS[q.k].el].n}</span></div></button>`).join('')}`;
+  if (p) h += `<h3>靈寵行囊</h3>${s.pbag.length ? s.pbag.map((g, i) => [g, i]).sort((a, b) => Pets.val(b[0]) - Pets.val(a[0])).map(([g, i]) => { const d = Pets.val(g) - Pets.val(p.gear[g.k]); return `<div class="li"><div><b>${esc(g.n)}（${RARE[g.r]}品）</b><span>${gearLine(g)}，${d > 0 ? `比現在多 ${d}` : d < 0 ? `比現在少 ${-d}` : '和現在一樣'}</span></div><button class="btn" data-w="${i}">戴上</button><button class="btn" data-s="${i}" style="min-width:60px">賣<small>${Pets.price(g)} 靈石</small></button></div>`; }).join('') : '<p>還是空的。開寶箱、斬妖會掉靈寵的爪和披，你換下來的佩也會留在這裡。</p>'}`;
+  sheet('靈寵', h); const q = (a, f) => { for (const b of $('shB').querySelectorAll(`[data-${a}]`)) b.onclick = () => f(b.dataset[a]); };
+  q('slot', k => { if (p.gear[k]) { Pets.off(s, p, k); again(); } else { const i = s.pbag.reduce((a, g, j) => g.k === k && (a < 0 || Pets.val(g) > Pets.val(s.pbag[a])) ? j : a, -1); if (i >= 0) { Pets.wear(s, p, i); again(); } else banner(`行囊裡沒有${PG[k].n}`); } });
+  q('w', i => { Pets.wear(s, p, +i); again(); }); q('s', i => { const [g] = s.pbag.splice(+i, 1); if (g) s.stone += Pets.price(g); again(); }); q('pet', i => petSheet(i));
+  if ($('pFeed')) $('pFeed').onclick = () => { const r = Pets.feed(s, p); again(); if (r?.up) banner(`${petName(p)}升到第 ${p.lv} 重`); };
+  if ($('pBest')) $('pBest').onclick = () => { const n = Pets.best(s, p); again(); if (!n) banner('已經是最好的了'); }; if ($('pOn')) $('pOn').onclick = () => { s.pet = p.id; again(); };
+  if ($('pSave')) $('pSave').onclick = () => { p.name = $('pName').value.trim().slice(0, 8); again(); };
+}
+$('bPet').onclick = () => petSheet();
 
 }
 </script>
