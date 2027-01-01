@@ -1640,12 +1640,16 @@ function bui(lite) {
   for (const i of ['aSlash', 'aGuard', 'aPill', 'aRun']) $(i).disabled = busy; if (B.D) $('aRun').disabled = false; if (s.pill < 1) $('aPill').disabled = true;
 }
 $('arts').onclick = ev => { const b = ev.target.closest('[data-a]'); if (b && !busy) { A.s.art = b.dataset.a; bui(); } };
+// 血條跟著畫面走：招式打中了才扣，不先洩漏結果。V 是血條現在顯示的氣血，演完再用 bui 對齊真正的數字
+let V = null;
+function vbar() { V.f = Math.max(0, Math.min(B.mhp, V.f)); V.m = Math.max(0, Math.min(B.P.hp, V.m)); $('fBar').style.width = V.f / B.mhp * 100 + '%'; $('fTxt').textContent = `${V.f} / ${B.mhp}`; $('mBar').style.width = V.m / B.P.hp * 100 + '%'; $('mTxt').textContent = `氣血 ${V.m} / ${B.P.hp}`; }
+function vhit(x, ms = 0) { const v = V, k = x.k; if (!v) return; const f = ['foe', 'pet', 'burn', 'dot', 'refl', 'scald'].includes(k) ? -1 : k === 'soak' ? 1 : 0, m = k === 'me' ? -1 : k === 'heal' ? 1 : 0; if (k === 'rise') v.f = B.hp; else if (!(x.d > 0) || !(f || m)) return; const go = () => { if (V !== v || !B) return; v.f += f * (x.d || 0); v.m += m * (x.d || 0); vbar(); }; ms ? setTimeout(go, calm ? ms / 3 : ms) : go(); }
 async function move(a) {
-  if (busy || !B || B.over) return; busy = true; const b = B, ev = b.act(a); bui(); if (a.t === 'mf' && ev[0]?.k === 'cast') qhit('mf'); if (ev.some(x => x.k === 'foe' && x.tag === 'crit')) qhit('crit');
+  if (busy || !B || B.over) return; busy = true; const b = B, v0 = { f: b.hp, m: A.s.hp }, h0 = $('hint').textContent, ev = b.act(a); bui(); if (!b.b.duel) { V = v0; vbar(); $('hint').textContent = h0; } if (a.t === 'mf' && ev[0]?.k === 'cast') qhit('mf'); if (ev.some(x => x.k === 'foe' && x.tag === 'crit')) qhit('crit');
   try {
-    await play(ev);
+    await play(ev); V = null;
     while (b.wait && !b.over && B === b) { const k = b.wait; arena.cut = { n: DUELS[k].n, c: '#cf3a24', a: performance.now() }; await wait(620); const g = await duel(k, PH[k]), e2 = b.after(g); bui(1); arena.pop(g ? '牠亂了陣腳' : '沒躲過', g ? 1 : 0, g ? '#ffd98a' : '#ff9b80', 1); await play(e2); }
-  } catch (e) { busy = false; if (e !== 'quit') throw e; return; }
+  } catch (e) { busy = false; V = null; if (e !== 'quit') throw e; return; }
   busy = false; if (B !== b) return; if (b.over) finish(b); else bui();
 }
 async function play(ev) {
@@ -1655,8 +1659,9 @@ async function play(ev) {
     if (B !== bt) throw 'quit';
     if (M) { // 打中、跳數字都對準特效的時間點，其他事等演完
       const hit = M.hit?.[hi]; if (['foe', 'peel', 'break'].includes(x.k) && hit != null) await till(hit); else if (['heal', 'pshield'].includes(x.k) && M.at) await till(M.at); else await done();
-      if (M) { if (x.k === 'foe') { hi++; const n = performance.now(); arena.hurt = n + 220; arena.shake = n + 200; arena.pop(x.d, 1, x.mul > 1 ? '#ffd98a' : '#fff', 1); } else if (x.k === 'peel') arena.pop(x.n ? `剝皮，剩 ${x.n}` : '皮剝光了', 1, '#ffd98a'); else if (x.k === 'break') arena.pop('破！', 1, '#ffd98a', 1); else if (x.k === 'heal') arena.pop('+' + x.d, 0, '#8fe08a', 1); else arena.pop('護盾 ' + x.d, 0, '#9fe0ea'); continue; }
+      if (M) { vhit(x); if (x.k === 'foe') { hi++; const n = performance.now(); arena.hurt = n + 220; arena.shake = n + 200; arena.pop(x.d, 1, x.mul > 1 ? '#ffd98a' : '#fff', 1); } else if (x.k === 'peel') arena.pop(x.n ? `剝皮，剩 ${x.n}` : '皮剝光了', 1, '#ffd98a'); else if (x.k === 'break') arena.pop('破！', 1, '#ffd98a', 1); else if (x.k === 'heal') arena.pop('+' + x.d, 0, '#8fe08a', 1); else arena.pop('護盾 ' + x.d, 0, '#9fe0ea'); continue; }
     }
+    vhit(x, { foe: 130, pet: 120, me: 140 }[x.k]);
     if (x.k === 'miss') { arena.pose = 'strike'; arena.hx = arena.w * .16; await wait(140); arena.pop(x.m, 1, '#dfe7e1'); await wait(260); arena.hx = 0; arena.pose = 'hero'; await wait(150); }
     else if (x.k === 'peel') { arena.pop(x.n ? `剝皮，剩 ${x.n}` : '皮剝光了', 1, '#ffd98a'); await wait(120); }
     else if (x.k === 'rise') { arena.pop('又站起來了', 1, '#ff9b80', 1); await wait(500); }
@@ -1786,8 +1791,8 @@ function tap(x, y) {
 /* ---------- 迴圈 ---------- */
 let last = 0, drawn = 0;
 function credit() { const k = map.shown || ''; if (A.cr === k) return; A.cr = k; const c = TILE_SRC[k]; $('credit').hidden = !c; if (c) { $('credit').textContent = c.by; $('credit').href = c.a; } }
-function frame(now) {
-  requestAnimationFrame(frame); // 先排下一格，這一格就算出錯，動畫也不會停
+function frame() {
+  requestAnimationFrame(frame); const now = performance.now(); // 先排下一格，這一格就算出錯，動畫也不會停。時間一律用同一個鐘，手機卡一下特效也不會對不上
   const dt = Math.min(.25, (now - last) / 1000 || 0); last = now;
   if (!$('battle').hidden && B) { if (B.D || DU.q.length) duTick(now); if (!B) return; gp = .5 + .5 * Math.sin(now / (calm ? 900 : B.w === 'drift' ? 400 : 560)); $('mark').style.left = gp * 100 + '%'; $('mark').className = B.w === 'dark' && Math.abs(gp - .5) < .34 ? 'gone' : ''; arena.draw(now, B, B.ter); }
   else if (!$('game').hidden) {
