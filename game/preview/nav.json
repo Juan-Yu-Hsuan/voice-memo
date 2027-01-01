@@ -1,0 +1,6 @@
+{
+ "on": 1,
+ "geo": "https://photon.komoot.io/api/",
+ "foot": "https://routing.openstreetmap.de/routed-foot/route/v1/driving/",
+ "bike": "https://routing.openstreetmap.de/routed-bike/route/v1/driving/"
+}
