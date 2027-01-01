@@ -68,7 +68,7 @@ nav button{width:54px;height:56px;background:var(--silk);border-radius:12px;font
 #game.nav #bQ{display:none}#game.nav #bT{top:calc(max(10px,env(safe-area-inset-top)) + 184px)}#game.nav #banner{top:calc(max(10px,env(safe-area-inset-top)) + 184px)}#game.nav #bU{top:calc(max(10px,env(safe-area-inset-top)) + 244px)}
 #game.hold nav button:not(#bMe):not(#bNav),#game.hold #bQ{display:none}#game.hold #bN{right:10px;max-width:none}#game.hold nav{top:calc(max(10px,env(safe-area-inset-top)) + 190px)}#game.hold #bN b{font-size:28px}#game.hold #bN small{font-size:18px}#game.hold #nI{width:72px;height:72px}#game.hold #nI svg{width:56px;height:56px}
 #bh{position:absolute;inset:0;z-index:5;background:rgba(8,36,44,.95);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px}#bh b{font-size:30px}#bh p{margin:0}
-.nq{display:flex;gap:8px}.nq .main{flex:none}.ni{flex:none;width:34px;height:34px;display:grid!important;place-items:center}.ni svg{width:28px;height:28px;fill:#14508f}#shB .legend a{color:inherit}
+.nq{display:flex;gap:8px}.nq .main{flex:none}.ni{flex:none;width:34px;height:34px;display:grid!important;place-items:center}.ni svg{width:28px;height:28px;fill:#14508f}.nby{font-size:14px}.nby a{color:inherit}
 #bU{position:absolute;left:50%;transform:translateX(-50%);top:calc(max(10px,env(safe-area-inset-top)) + 200px);background:#e0ad3f;color:#10303a;border-radius:12px;padding:9px 16px;font-weight:700;font-size:17px;box-shadow:0 2px 0 #8a6012;white-space:nowrap}
 #bT{position:absolute;left:10px;top:calc(max(10px,env(safe-area-inset-top)) + 142px);display:flex;align-items:center;gap:7px;background:#98250f;color:#fff;border-radius:12px;padding:3px 12px 3px 6px;text-align:left;box-shadow:0 2px 0 #5d1408;font-size:16px;line-height:1.2;max-width:calc(100% - 90px)}#bT img{width:38px;height:38px;object-fit:contain}#bT b{display:block}
 .team{margin:2px 0 12px}.team img{width:56px;height:56px;object-fit:contain;display:block;margin:0 auto 2px}.team b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.team .sel{outline:3px solid var(--red);outline-offset:1px}.team button:disabled{border-style:dashed;opacity:.8}
@@ -1530,8 +1530,8 @@ class MapView {
     const E = st.ents.map(e => ({ e, p: this.xy(e) })).filter(o => o.p[0] > -40 && o.p[0] < w + 40 && o.p[1] > -40 && o.p[1] < h + 60);
     if (this.z < 15) { const k = this.z > 9.3; for (const t of this.vis || []) { if (!k) continue; const x = (t.cx + World.OX - this.c.x) * this.S + w / 2, y = (t.cy + World.OY - this.c.y) * this.S + h / 2; const fs = this.z > 11 ? 19 : 14; if (free(x, y - fs / 3, fs * t.n.length / 2 + 3, fs * .7)) this.text(g, t.n, x, y, fs, '#2b5660', 'rgba(232,240,234,.85)'); } }
     E.sort((a, b) => a.e.lat < b.e.lat ? 1 : -1);
-    for (const { e, p } of E) this.ent(g, e, p[0], p[1], T, st.near === e, free, st.time);
     if (st.nav) this.route(g, st.nav, T);
+    for (const { e, p } of E) this.ent(g, e, p[0], p[1], T, st.near === e, free, st.time);
     if (st.tide && this.z >= 12.5) this.tide(g, st.tide, T);
     if (st.target) { const [x, y] = this.xy(st.target); g.strokeStyle = '#cf3a24'; g.lineWidth = 3; g.beginPath(); g.arc(x, y, 9 + Math.sin(T * 5) * 2, 0, 7); g.moveTo(x - 5, y); g.lineTo(x + 5, y); g.moveTo(x, y - 5); g.lineTo(x, y + 5); g.stroke(); }
     if (st.me) {
@@ -1943,7 +1943,7 @@ const PFX = (() => {
 for (const k in PFX) PFX[k].d = Math.round(PFX[k].d * .86); // 三隻一起上，節奏快一點
 
 // 主程式：把定位、迷霧、規則和畫面接起來
-const VER = 'd7c4f74f6c'; // 打包時自動填
+const VER = 'dccf4827ef'; // 打包時自動填
 const FONT = '"LXGW WenKai TC","Kaiti TC","PingFang TC",sans-serif';
 const TILE_SRC = { // 台灣用國土測繪中心，其他地方用開放街圖
   tw: { u: 'https://wmts.nlsc.gov.tw/wmts/EMAP/default/GoogleMapsCompatible/{z}/{y}/{x}', by: '國土測繪中心', a: 'https://maps.nlsc.gov.tw/' },
@@ -2269,7 +2269,7 @@ function frame() {
   if (!$('battle').hidden && B) { if (B.D || DU.q.length) duTick(now); if (!B) return; gp = .5 + .5 * Math.sin(now / (calm ? 900 : B.w === 'drift' ? 400 : 560)); $('mark').style.left = gp * 100 + '%'; $('mark').className = B.w === 'dark' && Math.abs(gp - .5) < .34 ? 'gone' : ''; arena.draw(now, B, B.ter); }
   else if (!$('game').hidden) {
     roamTick(dt); navWalk(); if (A.src?.tick?.(dt)) { } const mv = now - A.lastMove < (A.mode === 'real' ? 2500 : 250);
-    credit(); if (now - drawn > (mv || pt.size ? 15 : 60)) { drawn = now; map.draw({ pets: petDraw(), tide: hold() ? null : A.s?.tide.on, nav: A.nav && { P: A.nav.P, m: A.s.nav.m, to: A.s.nav.to, st: A.s.nav.st }, me: A.pos, ents: hold() ? [] : A.ents, near: A.near, time: now, moving: mv, flying: A.fast || (A.mode === 'spirit' && A.src.speed > 500 && mv), left: A.left, target: A.src?.target }); }
+    credit(); if (now - drawn > (mv || pt.size ? 15 : 60)) { drawn = now; map.draw({ pets: petDraw(), tide: hold() ? null : A.s?.tide.on, nav: A.nav && { P: A.nav.P, m: A.s.nav.m, to: A.s.nav.to, st: A.s.nav.st }, me: A.pos, ents: hold() ? [] : A.ents, near: A.near, time: now, moving: mv, flying: A.fast || (A.mode === 'spirit' && A.src.speed > 500 && mv), left: A.left, target: A.navAuto ? null : A.src?.target }); }
   } else if (now - drawn > 45) { drawn = now; const c = $('poster'), r = c.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1), W = Math.round(r.width * d), H = Math.round(r.height * d); if (W && (c.width !== W || c.height !== H)) { c.width = W; c.height = H; } const g = c.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); poster(g, r.width, r.height, calm ? 0 : now / 1000, map.img.hero); }
 }
 map.onload = () => { map.sig = ''; }; addEventListener('resize', () => { if (!$('game').hidden) map.resize(); if (!$('battle').hidden) arena.size(); });
@@ -2556,7 +2556,7 @@ let navCfgAt = -1e9, navGen = 0;
 async function navCfg() { // 服務的總開關放在自己的網站上，服務換地方或要停用時改那個檔就好
   if (FRAMED || performance.now() - navCfgAt < 600e3) return; try { const r = await fetch('nav.json?' + Date.now(), { cache: 'no-store' }); if (r.ok) { const j = await r.json(); for (const k in NavSvc) if (j[k] != null && (k === 'on' || /^https:\/\//.test(j[k]))) NavSvc[k] = j[k]; navCfgAt = performance.now(); } } catch { }
 }
-const NAVBY = `<p class="legend">地點：Photon。路線：<a href="https://routing.openstreetmap.de/about.html" target="_blank" rel="noopener">FOSSGIS</a>。地圖資料 <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap 貢獻者</a>，路畫錯了可以<a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">回報</a>。</p>`;
+const NAVBY = `<p class="nby">地點：Photon。路線：<a href="https://routing.openstreetmap.de/about.html" target="_blank" rel="noopener">FOSSGIS</a>。地圖資料 <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap 貢獻者</a>，路畫錯了可以<a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">回報</a>。</p>`;
 function navReady(next) { // 每次要連出去之前都先過這一關
   const s = A.s; if (FRAMED) { sheet('導航', '<p>這個試玩網址不能連到路線服務。請用主畫面上的踏霧行。</p>'); return false; } if (!A.pos) { banner('先等定位好了，再用導航'); return false; }
   if (s.navok) return true;
@@ -2679,6 +2679,7 @@ function dexOne(k) {
 }
 $('bDex').onclick = () => dexSheet();
 
+addEventListener('hashchange',()=>{if(location.hash==='#hold'){A.mode='real';A.navAuto=false;A.src.target=null;A.gate.fast=true;A.gate.rx=Date.now()+1e9;gateSee()}if(location.hash==='#ok'){A.gate.ok=true;gateSee()}});
 }
 </script>
 </body>
